@@ -1,0 +1,149 @@
+{
+ "voz": "voz/c5_v2.mp3",
+ "roteiro": "c5_roteiro.txt",
+ "saida": "criativo5_leu_nao_respondeu.mp4",
+ "segurar_fim": 1.5,
+ "musicas": {
+  "suspense": {
+   "arquivo": "../../vsl/musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.14
+  },
+  "vitoria": {
+   "arquivo": "../../vsl/musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.13
+  }
+ },
+ "frase_virada": "",
+ "frase_vitoria": "O que muda tudo",
+ "particulas": false,
+ "overlays": {
+  "g": {
+   "preset": "janela",
+   "titulo": "ATENÇÃO",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "ELA LEU E",
+     70
+    ],
+    [
+     "NÃO RESPONDEU?",
+     90,
+     "0xFF3B3B"
+    ]
+   ],
+   "y": 180,
+   "t0": 0.1
+  },
+  "t": {
+   "preset": "etiqueta",
+   "texto": "NÃO É UM TESTE. É PROTEÇÃO.",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "c": {
+   "preset": "etiqueta",
+   "texto": "SÓ CONFIRMA QUE NADA MUDOU",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "f": {
+   "preset": "etiqueta",
+   "texto": "EM QUE FASE ELA ESTÁ?",
+   "cor": "0xFFC93C",
+   "cor_texto": "0xFFE29A",
+   "y": 150
+  },
+  "v": {
+   "preset": "etiqueta",
+   "texto": "UMA CONVERSA DE VERDADE",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 150
+  },
+  "q": {
+   "preset": "etiqueta",
+   "texto": "DIAGNÓSTICO GRÁTIS · 6 PERGUNTAS",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 150
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE EM SAIBA MAIS",
+   "sub": "Leva 1 minuto",
+   "y": 1540
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "clips/criativo5_1_r_prq_02.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "g"
+    ],
+    "src_orig": "../../vsl/v2/flow/r_prq_02.mp4"
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo5_2_r_prq_05.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "t"
+    ],
+    "src_orig": "../../vsl/v2/flow/r_prq_05.mp4"
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo5_3_r_prq_08.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "c"
+    ],
+    "src_orig": "../../vsl/v2/flow/r_prq_08.mp4"
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo5_4_r_prq_07.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "f"
+    ],
+    "src_orig": "../../vsl/v2/flow/r_prq_07.mp4"
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo5_5_r_prq_06.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "v"
+    ],
+    "src_orig": "../../vsl/v2/flow/r_prq_06.mp4"
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_07_quiz.png",
+    "modo": "in",
+    "overlays": [
+     "q",
+     "cta"
+    ]
+   }
+  ]
+ ]
+}

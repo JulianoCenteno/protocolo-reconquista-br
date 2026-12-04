@@ -1,0 +1,166 @@
+{
+ "voz": "voz/c7_v1.mp3",
+ "roteiro": "c7_roteiro.txt",
+ "saida": "criativo7_pediu_espaco.mp4",
+ "segurar_fim": 1.5,
+ "musicas": {
+  "suspense": {
+   "arquivo": "../../vsl/musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.14
+  },
+  "vitoria": {
+   "arquivo": "../../vsl/musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.13
+  }
+ },
+ "frase_virada": "",
+ "frase_vitoria": "Espaço não é",
+ "particulas": false,
+ "overlays": {
+  "g": {
+   "preset": "janela",
+   "titulo": "ATENÇÃO",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "ELA PEDIU",
+     70
+    ],
+    [
+     "ESPAÇO?",
+     100,
+     "0xFF3B3B"
+    ]
+   ],
+   "y": 180,
+   "t0": 0.1
+  },
+  "n": {
+   "preset": "etiqueta",
+   "texto": "SURPRESA · FLORES · “SÓ 5 MINUTINHOS”",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "p": {
+   "preset": "etiqueta",
+   "texto": "PRESSÃO = MAIS DISTÂNCIA",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "m": {
+   "preset": "janela",
+   "titulo": "MODO DE PROTEÇÃO",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "APAGÃO",
+     100,
+     "0xFF3B3B"
+    ],
+    [
+     "EMOCIONAL",
+     80
+    ]
+   ],
+   "y": 180,
+   "t0": 0.1
+  },
+  "s": {
+   "preset": "etiqueta",
+   "texto": "ESPAÇO NÃO É SUMIR",
+   "cor": "0xFFC93C",
+   "cor_texto": "0xFFE29A",
+   "y": 150
+  },
+  "c": {
+   "preset": "etiqueta",
+   "texto": "UMA CONVERSA NOVA",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 150
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE EM SAIBA MAIS",
+   "sub": "Diagnóstico grátis · 6 perguntas",
+   "y": 1540
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "../ilustrado/imagens/c1_06c.png",
+    "modo": "in",
+    "overlays": [
+     "g"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo7_2_flow_c1_03.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "n"
+    ],
+    "src_orig": "../ilustrado/flow/flow_c1_03.mp4"
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo7_3_flow_c1_04.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "p"
+    ],
+    "src_orig": "../ilustrado/flow/flow_c1_04.mp4"
+   }
+  ],
+  [
+   {
+    "img": "../../vsl/imagens/prq_04.png",
+    "modo": "in_flash",
+    "overlays": [
+     "m"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo7_5_r_prq_07.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "s"
+    ],
+    "src_orig": "../../vsl/v2/flow/r_prq_07.mp4"
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo7_6_flow_c4_04.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "c"
+    ],
+    "src_orig": "../ilustrado/flow/flow_c4_04.mp4"
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_07_quiz.png",
+    "modo": "in",
+    "overlays": [
+     "cta"
+    ]
+   }
+  ]
+ ]
+}

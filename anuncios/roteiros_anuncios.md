@@ -97,3 +97,14 @@ Faça o diagnóstico gratuito de 6 perguntas (leva 1 minuto) e receba o seu plan
   no ElevenLabs, montagem com `montar.py` (legenda com palavra destacada em vermelho, música leve). ~0 crédito de Kling.
 - **Apresentadora (2 e 3):** novo enquadramento de podcast da mesma apresentadora (ChatGPT) + Kling Avatar só nas falas dela
   (~30 s cada ≈ 120 créditos/criativo; a conta tem 12, precisa recarregar) + B-roll editorial branco no ChatGPT.
+
+---
+
+## Lote 2 (produzidos em 04/12/2026, pasta `anuncios/novos/`)
+Reaproveitam o casal ilustrado e as cenas realistas animadas no Flow; narração nova (Bruna Costa).
+| # | Arquivo | Formato | Gancho | Duração |
+|---|---|---|---|---|
+| 5 | criativo5_leu_nao_respondeu.mp4 | realista | "Ela leu e não respondeu? Antes de mandar a próxima mensagem, escuta isso." | 34 s |
+| 6 | criativo6_duas_mensagens.mp4 | ilustrado | "Existem duas mensagens quase iguais…" (errada × certa na tela) | 38 s |
+| 7 | criativo7_pediu_espaco.mp4 | ilustrado + realista | "Se ela disse que precisa de espaço… não faça isso." | 38 s |
+Roteiros: `anuncios/novos/c5_roteiro.txt`, `c6_roteiro.txt`, `c7_roteiro.txt`.

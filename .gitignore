@@ -15,3 +15,7 @@ anuncios/ilustrado/*
 !anuncios/ilustrado/*.txt
 !anuncios/ilustrado/*.json
 anuncios/ilustrado/criativo*_*.json
+anuncios/novos/*
+!anuncios/novos/*.txt
+!anuncios/novos/*.json
+anuncios/novos/criativo*_*.json

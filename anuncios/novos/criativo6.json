@@ -1,0 +1,162 @@
+{
+ "voz": "voz/c6_v2.mp3",
+ "roteiro": "c6_roteiro.txt",
+ "saida": "criativo6_duas_mensagens.mp4",
+ "segurar_fim": 1.5,
+ "musicas": {
+  "suspense": {
+   "arquivo": "../../vsl/musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.14
+  },
+  "vitoria": {
+   "arquivo": "../../vsl/musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.13
+  }
+ },
+ "frase_virada": "",
+ "frase_vitoria": "A segunda não pede",
+ "particulas": false,
+ "overlays": {
+  "g": {
+   "preset": "janela",
+   "titulo": "SEGREDO",
+   "cor": "0xFFC93C",
+   "linhas": [
+    [
+     "2 MENSAGENS",
+     80
+    ],
+    [
+     "QUASE IGUAIS",
+     90,
+     "0xFFC93C"
+    ]
+   ],
+   "y": 180,
+   "t0": 0.1
+  },
+  "e": {
+   "preset": "janela",
+   "titulo": "MENSAGEM ERRADA",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "“oi, sumida”",
+     64
+    ],
+    [
+     "“tô com saudade”",
+     64
+    ],
+    [
+     "“o que tá fazendo?”",
+     64
+    ]
+   ],
+   "y": 180,
+   "t0": 0.1
+  },
+  "s": {
+   "preset": "etiqueta",
+   "texto": "SOA COMO COBRANÇA",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "r": {
+   "preset": "janela",
+   "titulo": "MENSAGEM CERTA",
+   "cor": "0x4DFF8A",
+   "linhas": [
+    [
+     "NÃO PEDE NADA",
+     72,
+     "0x4DFF8A"
+    ],
+    [
+     "mostra que você entendeu",
+     44
+    ]
+   ],
+   "y": 180,
+   "t0": 0.1
+  },
+  "m": {
+   "preset": "etiqueta",
+   "texto": "MENSAGEM RESTAURADORA",
+   "cor": "0xFFC93C",
+   "cor_texto": "0xFFE29A",
+   "y": 150
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE EM SAIBA MAIS",
+   "sub": "Diagnóstico grátis · 6 perguntas",
+   "y": 1540
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "clips/criativo6_1_flow_c1_02.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "g"
+    ],
+    "src_orig": "../ilustrado/flow/flow_c1_02.mp4"
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_05.png",
+    "modo": "in",
+    "overlays": [
+     "e"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_06b.png",
+    "modo": "in",
+    "overlays": [
+     "s"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo6_4_flow_c4_04.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "r"
+    ],
+    "src_orig": "../ilustrado/flow/flow_c4_04.mp4"
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo6_5_flow_c4_05.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "m"
+    ],
+    "src_orig": "../ilustrado/flow/flow_c4_05.mp4"
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_07_quiz.png",
+    "modo": "in",
+    "overlays": [
+     "cta"
+    ]
+   }
+  ]
+ ]
+}
