@@ -120,3 +120,18 @@ Ganchos de curiosidade/interrupção (sem promessa de volta, sem depoimento), 17
 | 10 | criativo10_qual_seu_caso.mp4 | "QUAL É O SEU CASO? visualiza e não responde · demora horas · responde seco" | 22 s |
 | 11 | criativo11_pare_de_rolar.mp4 | "PARE DE ROLAR — terminaram faz pouco tempo?" | 22 s |
 Montagem: `python anuncios/curtos/montar_curtos.py` (gera config, mede as cenas e ajusta os clipes).
+
+---
+
+## Estáticos (imagem) — 04/12/2026, pasta `anuncios/estaticos/`
+Gerados em código (texto nítido), cada um em feed 4:5 (1080x1350) e stories 9:16 (1080x1920).
+**Estilo nativo/clickbait** (`saida_clickbait/`, gerador `gerar_clickbait.js`) — prioridade para teste de CTR:
+| # | Formato | Gancho |
+|---|---|---|
+| K1 | print de conversa | "NÃO APERTA ENVIAR" sobre "oi, sumida… tô com saudade" |
+| K2 | tela de bloqueio 02:13 | "Ela viu. E não respondeu." |
+| K3 | meme 2 quadros | "O que você manda:" (textão) / "O que ela sente:" (pare) |
+| K4 | enquete de stories | "EM QUE FASE ELA ESTÁ?" A/B/C |
+| K5 | legenda de meme | "eu às 2h da manhã relendo a conversa dela pela 47ª vez" |
+| K6 | lista com curiosidade | "3 MENSAGENS QUE FAZEM ELA TE IGNORAR DE VEZ" (3ª borrada) |
+**Estilo anúncio limpo** (`saida/`, gerador `gerar_estaticos.js`): E1–E6 (não mande isso, qual é o seu caso, POV 2h, modo de proteção, pare de rolar, plano de 15 dias R$ 19,90).

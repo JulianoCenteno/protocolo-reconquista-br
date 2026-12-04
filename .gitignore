@@ -23,3 +23,5 @@ anuncios/curtos/*
 !anuncios/curtos/*.txt
 !anuncios/curtos/cfg_*.json
 !anuncios/curtos/montar_curtos.py
+anuncios/estaticos/saida*/
+anuncios/estaticos/prancha_*.jpg
