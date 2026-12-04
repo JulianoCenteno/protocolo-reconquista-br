@@ -209,6 +209,9 @@ h2{font-size:23px;font-weight:800;margin:12px 0 8px}
 .video .ph b{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--red);color:#fff;font-size:26px;margin:0 auto 10px;box-shadow:0 0 0 10px rgba(239,68,68,.15)}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video video{object-fit:contain;background:#000}
+/* VSL: a altura vem do PRÓPRIO vídeo (formato natural 720x1280), sem caixa de proporção fixa → nunca corta */
+.video.vsl{display:block;aspect-ratio:auto;height:auto;line-height:0}
+.video.vsl video{position:relative;inset:auto;display:block;width:100%;height:auto;max-height:none}
 .vsl{cursor:pointer;-webkit-user-select:none;user-select:none}
 .vsl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.15);z-index:3}
 .vsl-bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s linear}
@@ -856,7 +859,7 @@ offer(){
     <h2 style="margin-top:12px">Seu protocolo para reconquistar sua ex em <span class="hl">até 1 semana</span> está pronto!</h2>
     <p class="sub">Perfil <b style="color:#fff">${p.name}</b> · Índice <b style="color:var(--green)">${p.score}%</b> · <b style="color:var(--gold)">🪙 ${money(S.xp)}</b></p></div>
     ${CONFIG.vslEmbed?`<div class="video">${CONFIG.vslEmbed}</div>`
-      :CONFIG.vslVideo?`<div class="video vsl" id="vsl"><video id="vv" src="${CONFIG.vslVideo}" poster="${CONFIG.vslPoster||''}" playsinline webkit-playsinline muted autoplay preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
+      :CONFIG.vslVideo?`<div class="video vsl" id="vsl"><video id="vv" src="${CONFIG.vslVideo}" poster="${CONFIG.vslPoster||''}" width="720" height="1280" playsinline webkit-playsinline muted autoplay preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
         <div class="vsl-pa"><b>▶</b></div><div class="vsl-bar"><i></i></div>
         <button class="vsl-un" type="button"><span class="ic">🔇</span><span class="tx">Seu vídeo já começou</span><b>Toque para ouvir</b></button></div>`
       :`<div class="video"><div class="ph"><b>▶</b>Assista ao vídeo para ver como acessar<br>o seu protocolo personalizado 👇</div></div>`}
