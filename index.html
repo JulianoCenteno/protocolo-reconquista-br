@@ -768,7 +768,7 @@ proof(){
     <span class="kicker">🗺️ Seu mapa da missão</span>
     <h2>Assim funciona o seu <span class="hl">Protocolo da Reconquista</span></h2>
     <p class="sub">Três fases, passo a passo, ajustadas ao seu perfil.</p>
-    ${testimonialsBlock('')}
+    ${testimonialsBlock('',false,0,3)}
     <div class="loot">${ph.map(([e,f,t,d])=>`<div class="lootc show" style="border-color:rgba(239,68,68,.35);background:linear-gradient(90deg,rgba(239,68,68,.1),rgba(239,68,68,.02))"><div class="ic" style="background:#1c1010">${e}</div><div><s style="text-decoration:none;color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase">${f}</s><b>${t}</b><span style="font-size:13px;color:var(--mute)">${d}</span></div></div>`).join('')}</div>
     <button class="cta pulse">Quero começar minha missão!</button>
   </section>`);
@@ -786,7 +786,7 @@ build(){
       <div class="stat"><div class="row"><span id="bm">${mods[0]}</span><span id="bp">0%</span></div><div class="bar" style="height:12px"><i id="bb" style="background:linear-gradient(90deg,var(--red),var(--gold));transition:none"></i></div></div>
       <div class="checks">${mods.map(t=>`<div class="check"><span class="bx"></span>${t}</div>`).join('')}</div>
     </div>
-    ${testimonialsBlock('',true)}
+    ${testimonialsBlock('',true,3,7)}
     <div class="badges" id="bd"></div>
   </section>`);
   wireTestimonials(n);
@@ -869,7 +869,7 @@ offer(){
         <div class="tli"><b>7 dias</b><p>O caminho para o reencontro está aberto.</p></div>
       </div>
     </div>
-    ${testimonialsBlock('Deslize para o lado 👉')}
+    ${testimonialsBlock('Deslize para o lado 👉',false,7,10)}
 
     <div class="panel">
       <h2 style="font-size:19px;margin-top:0">Hoje você vai receber:</h2>
@@ -917,7 +917,7 @@ offer(){
       ${FAQ.map(([q,a])=>`<div class="faq"><button>${q}<span>＋</span></button><div class="a">${a}</div></div>`).join('')}
     </div>
 
-    ${testimonialsBlock('Depoimentos 👉')}
+    ${testimonialsBlock('Depoimentos 👉',false,7,10)}
     <a class="cta pulse" data-checkout>Acessar meu protocolo agora!</a>
     <div class="badges">${S.badges.map(b=>`<span>${b}</span>`).join('')}</div>
     <p class="foot">${CONFIG.brand} · Os resultados podem variar de pessoa para pessoa.</p>
@@ -938,11 +938,13 @@ offer(){
 },
 };
 
-function testimonialsBlock(title,auto){
+// de/ate: quais depoimentos este carrossel mostra (índices 0..9). Ex.: (0,3) = depoimentos 01 a 03.
+function testimonialsBlock(title,auto,de=0,ate=99){
   const list=CONFIG.testimonials||[];if(!list.length)return '';
+  const itens=list.map((src,k)=>({src,k})).slice(de,ate);if(!itens.length)return '';
   return `<div class="tst" data-auto="${auto?1:0}" style="display:none;margin-top:18px">
     ${title?`<h2 style="font-size:19px;text-align:center">${title}</h2>`:''}
-    <div class="car">${list.map((src,k)=>`<div class="sl" data-n="${String(k+1).padStart(2,'0')}" data-base="${encodeURI(src)}" style="min-height:0;display:none"><img src="${encodeURI(src)}.${(CONFIG.testimonialExts||['jpg'])[0]}" alt="Depoimento ${k+1}" data-e="0"></div>`).join('')}</div>
+    <div class="car">${itens.map(({src,k})=>`<div class="sl" data-n="${String(k+1).padStart(2,'0')}" data-base="${encodeURI(src)}" style="min-height:0;display:none"><img src="${encodeURI(src)}.${(CONFIG.testimonialExts||['jpg'])[0]}" alt="Depoimento ${k+1}" data-e="0"></div>`).join('')}</div>
     <div class="dots"></div>
   </div>`;
 }
