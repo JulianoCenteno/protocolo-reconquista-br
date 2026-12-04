@@ -13,7 +13,7 @@ Cópia adaptada do funil em espanhol (o histórico ES continua abaixo). Feita em
 ## VSL (vídeo de vendas) no próprio quiz
 - Vídeo: `video/vsl.mp4` (720p, ~16 MB) + capa `video/vsl-capa.jpg`. Roteiro em `vsl/roteiro_vsl.md`.
 - Player próprio (`wireVSL` no index.html): começa mudo com "toque para ouvir", sem pular, retoma de onde parou,
-  esconde a oferta até `CONFIG.vslRevealAt` (136 s, quando o preço é falado).
+  esconde a oferta até `CONFIG.vslRevealAt` (140 s: "mas hoje…", quando o card R$ 19,90 entra).
 - Métricas no Pixel (trackCustom): VSLView, VSLPlaySound, VSLProgress {pct}, VSLPitch, VSLComplete. Opcional: `CONFIG.vslMetricsUrl`.
 - Material bruto da VSL (Kling, ElevenLabs, imagens) fica só no computador, em `vsl/` (ignorado pelo git).
   Montagem: skill `criativos-video` (`montar.py vsl/vsl_final.json`).
