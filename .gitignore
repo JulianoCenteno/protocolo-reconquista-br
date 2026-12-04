@@ -9,3 +9,9 @@ vsl/*
 ebooks-src/out-*.html
 vsl/_palavras.json
 vsl/vsl_protocolo_*.json
+criativos/
+# material bruto dos anúncios fica só no computador; versiona só roteiros e configs
+anuncios/ilustrado/*
+!anuncios/ilustrado/*.txt
+!anuncios/ilustrado/*.json
+anuncios/ilustrado/criativo*_*.json

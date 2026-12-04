@@ -1,0 +1,183 @@
+{
+ "voz": "voz/c1_v2.mp3",
+ "roteiro": "c1_roteiro.txt",
+ "saida": "criativo1_nunca_peca.mp4",
+ "segurar_fim": 1.5,
+ "musicas": {
+  "suspense": {
+   "arquivo": "../../vsl/musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.14
+  },
+  "vitoria": {
+   "arquivo": "../../vsl/musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.13
+  }
+ },
+ "frase_virada": "Nunca peça",
+ "frase_vitoria": "Quer dizer que você",
+ "particulas": false,
+ "overlays": {
+  "gancho": {
+   "preset": "janela",
+   "titulo": "ATENÇÃO",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "NUNCA PEÇA PRA",
+     70
+    ],
+    [
+     "ELA VOLTAR",
+     100,
+     "0xFF3B3B"
+    ]
+   ],
+   "y": 180,
+   "t0": 0.1
+  },
+  "medo": {
+   "preset": "etiqueta",
+   "texto": "SENTIR MEDO DE PERDER",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "impulso": {
+   "preset": "etiqueta",
+   "texto": "MENSAGEM NO IMPULSO",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "hora": {
+   "preset": "etiqueta",
+   "texto": "HORA ERRADA = MAIS DISTÂNCIA",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "acabou": {
+   "preset": "etiqueta",
+   "texto": "NÃO QUER DIZER QUE ACABOU",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 150
+  },
+  "fase": {
+   "preset": "etiqueta",
+   "texto": "EM QUE FASE ELA ESTÁ?",
+   "cor": "0xFFC93C",
+   "cor_texto": "0xFFE29A",
+   "y": 150
+  },
+  "quiz": {
+   "preset": "etiqueta",
+   "texto": "6 PERGUNTAS · DIAGNÓSTICO GRÁTIS",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 150
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE EM SAIBA MAIS",
+   "sub": "Diagnóstico grátis · leva 1 minuto",
+   "y": 1540
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "imagens/c1_01.png",
+    "modo": "in",
+    "overlays": [
+     "gancho"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "flow/flow_c1_02_l.mp4",
+    "modo": "video",
+    "overlays": [
+     "medo"
+    ],
+    "inicio": 0
+   }
+  ],
+  [
+   {
+    "img": "flow/flow_c1_03_l.mp4",
+    "modo": "video",
+    "overlays": [
+     "impulso"
+    ],
+    "inicio": 0
+   }
+  ],
+  [
+   {
+    "img": "flow/flow_c1_04_l.mp4",
+    "modo": "video",
+    "overlays": [
+     "hora"
+    ],
+    "inicio": 0
+   }
+  ],
+  [
+   {
+    "img": "imagens/c1_05.png",
+    "modo": "in",
+    "overlays": [
+     "acabou"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "imagens/c1_06a.png",
+    "modo": "in",
+    "frac": 0.34,
+    "overlays": [
+     "fase"
+    ]
+   },
+   {
+    "img": "imagens/c1_06b.png",
+    "modo": "in",
+    "frac": 0.33,
+    "overlays": [
+     "fase"
+    ]
+   },
+   {
+    "img": "imagens/c1_06c.png",
+    "modo": "in",
+    "frac": 0.33,
+    "overlays": [
+     "fase"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "imagens/c1_07_quiz.png",
+    "modo": "in",
+    "overlays": [
+     "quiz"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "imagens/c1_07_quiz.png",
+    "modo": "out",
+    "overlays": [
+     "cta"
+    ]
+   }
+  ]
+ ]
+}

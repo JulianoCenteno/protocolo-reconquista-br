@@ -1,0 +1,149 @@
+{
+ "voz": "voz/c4_v2.mp3",
+ "roteiro": "c4_roteiro.txt",
+ "saida": "criativo4_mesmo_homem.mp4",
+ "segurar_fim": 1.5,
+ "musicas": {
+  "suspense": {
+   "arquivo": "../../vsl/musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.14
+  },
+  "vitoria": {
+   "arquivo": "../../vsl/musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.13
+  }
+ },
+ "frase_virada": "Quanto mais",
+ "frase_vitoria": "O ponto de virada",
+ "particulas": false,
+ "overlays": {
+  "gancho": {
+   "preset": "janela",
+   "titulo": "PRESTA ATENÇÃO",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "QUANTO MAIS",
+     70
+    ],
+    [
+     "VOCÊ INSISTE…",
+     90,
+     "0xFF3B3B"
+    ]
+   ],
+   "y": 180,
+   "t0": 0.1
+  },
+  "bonita": {
+   "preset": "etiqueta",
+   "texto": "A MENSAGEM MAIS BONITA DO MUNDO",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "mesmo": {
+   "preset": "etiqueta",
+   "texto": "O MESMO HOMEM QUE ELA DEIXOU",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "virada": {
+   "preset": "etiqueta",
+   "texto": "O PONTO DE VIRADA",
+   "cor": "0xFFC93C",
+   "cor_texto": "0xFFE29A",
+   "y": 150
+  },
+  "sozinha": {
+   "preset": "etiqueta",
+   "texto": "ELA PERCEBE SOZINHA",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 150
+  },
+  "quiz": {
+   "preset": "etiqueta",
+   "texto": "6 PERGUNTAS · SEU PASSO A PASSO",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 150
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE EM SAIBA MAIS",
+   "sub": "Sem joguinho · sem manipulação",
+   "y": 1540
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "imagens/c4_01.png",
+    "modo": "in",
+    "overlays": [
+     "gancho"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "imagens/c4_02.png",
+    "modo": "in",
+    "overlays": [
+     "bonita"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "imagens/c4_03.png",
+    "modo": "in",
+    "overlays": [
+     "mesmo"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "flow/flow_c4_04_l.mp4",
+    "modo": "video",
+    "overlays": [
+     "virada"
+    ],
+    "inicio": 0
+   }
+  ],
+  [
+   {
+    "img": "flow/flow_c4_05_l.mp4",
+    "modo": "video",
+    "overlays": [
+     "sozinha"
+    ],
+    "inicio": 0
+   }
+  ],
+  [
+   {
+    "img": "imagens/c1_07_quiz.png",
+    "modo": "in",
+    "overlays": [
+     "quiz"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "imagens/c1_07_quiz.png",
+    "modo": "out",
+    "overlays": [
+     "cta"
+    ]
+   }
+  ]
+ ]
+}
