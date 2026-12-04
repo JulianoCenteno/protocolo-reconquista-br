@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocolo da Reconquista — Missão</title>
+<meta name="description" content="Descubra o seu Protocolo da Reconquista personalizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<!--
+  ⚙️ PIXELS / UTMIFY: cole aqui seus scripts do Facebook Pixel e da UTMify
+  (os mesmos que você já usa). O quiz dispara eventos automaticamente:
+  fbq('trackCustom','QuizStep',{step}) em cada etapa,
+  fbq('track','InitiateCheckout') ao clicar no checkout e, na VSL:
+  VSLView, VSLPlaySound, VSLProgress {pct:10|25|50|75|90|100}, VSLPitch (chegou no preço), VSLComplete.
+-->
+<style>
+:root{
+  --bg:#09090b; --bg2:#111114; --card:#16161a; --line:#26262c;
+  --txt:#fafafa; --mute:#a1a1aa; --dim:#71717a;
+  --red:#ef4444; --red2:#dc2626; --redglow:rgba(239,68,68,.35);
+  --gold:#fbbf24; --gold2:#f59e0b;
+  --green:#22c55e; --green2:#16a34a; --green3:#15803d;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+body{min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(600px 400px at 50% -120px,rgba(239,68,68,.18),transparent 70%),
+             radial-gradient(500px 300px at 100% 110%,rgba(251,191,36,.06),transparent 70%)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{max-width:100%;display:block}
+.app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 16px 48px}
+
+/* ---------- HUD ---------- */
+.hud{position:sticky;top:0;z-index:20;padding:12px 0 10px;background:linear-gradient(var(--bg) 70%,transparent)}
+.hud-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.brand img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(239,68,68,.6))}
+.brand .dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--red),#7f1d1d);display:grid;place-items:center;font-size:15px}
+.chips{display:flex;gap:6px;align-items:center}
+.chip{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:700;white-space:nowrap}
+.chip.xp{color:var(--gold);border-color:rgba(251,191,36,.35)}
+.chip.xp.bump{animation:bump .5s}
+.mute{width:30px;height:30px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;display:grid;place-items:center}
+.map{display:flex;align-items:center;margin-top:12px;gap:0}
+.node{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--dim);transition:.35s}
+.node.done{background:var(--red);border-color:var(--red);color:#fff}
+.node.now{border-color:var(--red);color:#fff;box-shadow:0 0 0 4px var(--redglow);animation:pulse 1.6s infinite}
+.node.chest{font-size:13px}
+.link{flex:1;height:4px;background:var(--line);position:relative;overflow:hidden}
+.link i{position:absolute;inset:0;width:0;background:var(--red);transition:width .5s}
+.hud.hide{display:none}
+
+/* ---------- Screens ---------- */
+.screen{display:none;padding-top:14px;animation:in .8s cubic-bezier(.2,.8,.2,1)}
+.screen.on{display:block}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);padding:5px 10px;border-radius:999px}
+.kicker.gold{color:var(--gold);background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.3)}
+h1,h2{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.01em;line-height:1.12}
+h1{font-size:30px;font-weight:800;margin:14px 0 10px}
+h2{font-size:23px;font-weight:800;margin:12px 0 8px}
+.hl{color:var(--red)}
+.u{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.sub{color:var(--mute);font-size:15px}
+.center{text-align:center}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim);font-weight:600;margin-bottom:2px}
+.qmeta b{color:var(--gold)}
+
+/* options */
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 16px;border-radius:var(--r);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(239,68,68,.04));border:1.5px solid rgba(239,68,68,.28);font-size:15px;font-weight:600;transition:transform .12s,border-color .2s,background .2s;overflow:hidden}
+.opt:hover{border-color:rgba(239,68,68,.6)}
+.opt:active{transform:scale(.98)}
+.opt .em{font-size:22px;flex:none;width:30px;text-align:center}
+.opt .tx{flex:1}
+.opt .xpb{flex:none;font-size:11px;font-weight:800;color:var(--gold);opacity:.75}
+.opt.pick{border-color:var(--red);background:rgba(239,68,68,.22);animation:pickPop .35s}
+.opt.pick .xpb{opacity:1}
+.opt.fade{opacity:.35}
+.opt::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg)}
+.opt.pick::after{animation:shine .6s}
+.opts.yn{grid-template-columns:1fr 1fr}
+.opts.yn .opt{justify-content:center;font-size:17px;padding:18px}
+
+/* image grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.card-opt{border-radius:var(--r);overflow:hidden;background:var(--card);border:1.5px solid var(--line);text-align:left;transition:.2s}
+.card-opt .ph{aspect-ratio:1/1;position:relative;background:radial-gradient(circle at 50% 40%,#2a1515,#120c0c);display:grid;place-items:center;font-size:44px}
+.card-opt .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-opt .cap{padding:10px 11px 12px;font-size:13px;font-weight:600;line-height:1.3}
+.card-opt.pick{border-color:var(--red);box-shadow:0 0 0 3px var(--redglow);animation:pickPop .35s}
+.card-opt.fade{opacity:.35}
+
+/* buttons */
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:18px 18px;border-radius:14px;font-weight:900;font-size:16px;letter-spacing:.01em;text-transform:uppercase;color:#fff;text-decoration:none;text-align:center;
+  background:linear-gradient(180deg,var(--green) 0%,var(--green2) 55%,var(--green3) 100%);box-shadow:0 6px 0 #14532d,0 12px 30px rgba(34,197,94,.3);transition:transform .1s,box-shadow .1s;margin-top:18px;position:relative;overflow:hidden}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #14532d,0 6px 16px rgba(34,197,94,.3)}
+.cta.pulse{animation:ctaPulse 1.8s infinite}
+.cta.red{background:linear-gradient(180deg,#f87171,var(--red) 50%,var(--red2));box-shadow:0 6px 0 #7f1d1d,0 12px 30px rgba(239,68,68,.3)}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:shine 2.8s infinite}
+.safe{display:flex;gap:8px;align-items:flex-start;justify-content:center;margin-top:16px;font-size:12px;color:var(--green);text-align:center}
+
+/* panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px}
+.panel.glow{border-color:rgba(239,68,68,.4);box-shadow:0 0 40px rgba(239,68,68,.12)}
+.panel.gold{border-color:rgba(251,191,36,.35);box-shadow:0 0 40px rgba(251,191,36,.08)}
+.panel p+p{margin-top:10px}
+.panel p{font-size:15px;color:#e4e4e7}
+
+/* intro hero */
+.hero-badge{width:96px;height:96px;margin:16px auto 0;border-radius:28px;display:grid;place-items:center;font-size:46px;background:radial-gradient(circle at 30% 25%,#f87171,#991b1b);box-shadow:0 0 0 6px rgba(239,68,68,.12),0 0 60px rgba(239,68,68,.45);animation:float 3s ease-in-out infinite}
+.hero-logo{position:relative;width:170px;height:150px;margin:22px auto 0;display:grid;place-items:center}
+.hero-logo::before{content:"";position:absolute;inset:-30px;background:radial-gradient(circle,rgba(239,68,68,.42) 0%,rgba(239,68,68,.14) 40%,transparent 70%);animation:glow 3s ease-in-out infinite}
+.hero-logo img{position:relative;width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(239,68,68,.45)) drop-shadow(0 8px 18px rgba(0,0,0,.7));animation:float 3.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.65;transform:scale(1.08)}}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:11px;color:var(--mute);font-weight:600}
+.perk b{display:block;font-size:20px;margin-bottom:2px}
+
+/* analyzing */
+.ring{width:170px;height:170px;margin:18px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-size:42px;font-weight:800}
+.checks{display:grid;gap:10px;margin-top:18px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim);transition:.3s}
+.check .bx{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none;transition:.3s}
+.check.ok{color:var(--txt)}
+.check.ok .bx{background:var(--green);border-color:var(--green)}
+.check.run .bx{border-color:var(--red);border-top-color:transparent;animation:spin .8s linear infinite}
+.counter{margin-top:22px;text-align:center;font-size:14px;color:var(--mute)}
+.counter b{color:var(--txt);font-size:18px}
+
+/* result */
+.gauge{position:relative;width:240px;height:140px;margin:14px auto 0}
+.gauge .num{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:"Bricolage Grotesque",sans-serif;font-size:50px;font-weight:800;line-height:1}
+.gauge .num small{font-size:22px}
+.gauge .lab{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.profile{display:flex;gap:14px;align-items:center}
+.profile .av{width:58px;height:58px;border-radius:16px;flex:none;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#3f1d1d,#1c1010);border:1px solid rgba(239,68,68,.4)}
+.profile .t small{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
+.profile .t div{font-family:"Bricolage Grotesque",sans-serif;font-size:21px;font-weight:800;line-height:1.1}
+.stats{display:grid;gap:10px;margin-top:14px}
+.stat .row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px}
+.stat .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.stat .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.expert{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.expert .ph{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;background:linear-gradient(135deg,#ef4444,#7f1d1d);display:grid;place-items:center;font-size:24px;border:2px solid var(--red);position:relative}
+.expert .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.expert b{display:block;font-size:15px}
+.expert span{font-size:12px;color:var(--mute)}
+
+/* testimonials carousel */
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:14px -16px 0;padding-left:16px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car .sl{flex:0 0 78%;scroll-snap-align:center;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);min-height:240px;position:relative;display:grid;place-items:center}
+.car .sl img{width:100%;height:auto}
+.car .sl .miss{padding:20px;text-align:center;color:var(--dim);font-size:13px}
+.car .sl .miss b{display:block;font-size:30px;margin-bottom:6px}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:9px;background:var(--line);transition:.3s}
+.dots i.on{width:18px;background:var(--red)}
+
+/* chest */
+#loot{scroll-margin-top:150px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;perspective:900px}
+.card{aspect-ratio:3/4;padding:0;border:0;background:none;cursor:pointer;transition:transform .25s,opacity .4s}
+.card:hover{transform:translateY(-4px)}
+.card .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.card.flip .in{transform:rotateY(180deg)}
+.card .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center}
+.card .back{background:repeating-linear-gradient(45deg,#2a0d0d 0 8px,#1c0909 8px 16px);border:2px solid rgba(251,191,36,.55);box-shadow:inset 0 0 0 4px #120707,inset 0 0 0 5px rgba(251,191,36,.3),0 6px 18px rgba(0,0,0,.5)}
+.card .back span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px;color:#111;background:radial-gradient(circle,var(--gold),var(--gold2));box-shadow:0 0 18px rgba(251,191,36,.5)}
+.cards:not(.done) .card:not(.chosen) .back{animation:cardIdle 2.4s ease-in-out infinite}
+.card:nth-child(2) .back{animation-delay:.3s!important}.card:nth-child(3) .back{animation-delay:.6s!important}.card:nth-child(4) .back{animation-delay:.9s!important}.card:nth-child(5) .back{animation-delay:1.2s!important}.card:nth-child(6) .back{animation-delay:1.5s!important}
+@keyframes cardIdle{50%{box-shadow:inset 0 0 0 4px #120707,inset 0 0 0 5px rgba(251,191,36,.6),0 0 22px rgba(251,191,36,.35)}}
+.card .front{transform:rotateY(180deg);background:var(--card);border:2px solid var(--line)}
+.card .front b{font-size:30px;line-height:1}
+.card .front strong{font-family:"Bricolage Grotesque",sans-serif;font-size:14px;line-height:1.1}
+.card .front small{font-size:10px;color:var(--mute);line-height:1.2}
+.card.win .front{background:radial-gradient(circle at 50% 30%,#3a2a05,#140f04);border-color:var(--gold);box-shadow:0 0 30px rgba(251,191,36,.55)}
+.card.win .front strong{color:var(--gold);font-size:16px}
+.card.lose .front strong{color:var(--red)}
+.card.dim{opacity:.55}
+.card.chosen{transform:scale(1.08);z-index:2;opacity:1}
+.chest-wrap{text-align:center;margin-top:16px}
+.chest{font-size:110px;line-height:1;display:inline-block;filter:drop-shadow(0 0 30px rgba(251,191,36,.45));transition:transform .15s;user-select:none}
+.chest.shake{animation:shake .45s}
+.chest.open{animation:openChest .6s forwards}
+.taps{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.taps i{width:38px;height:6px;border-radius:9px;background:var(--line);transition:.3s}
+.taps i.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.loot{display:grid;gap:10px;margin-top:18px}
+.lootc{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:linear-gradient(90deg,rgba(251,191,36,.1),rgba(251,191,36,.02));border:1px solid rgba(251,191,36,.3);text-align:left;opacity:0;transform:translateY(14px) scale(.96);transition:.45s cubic-bezier(.2,.8,.2,1)}
+.lootc.show{opacity:1;transform:none}
+.lootc .ic{width:52px;height:65px;border-radius:12px;flex:none;background:#1f1a0e;display:grid;place-items:center;font-size:26px;overflow:hidden;position:relative}
+.lootc .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.lootc b{display:block;font-size:14px;line-height:1.25}
+.lootc s{color:var(--dim);font-size:12px}
+.lootc em{font-style:normal;color:var(--green);font-weight:800;font-size:12px;margin-left:4px}
+.total{margin-top:16px;font-size:14px;color:var(--mute);text-align:center}
+.total b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:40px;color:var(--gold);line-height:1.1}
+
+/* offer */
+.video{aspect-ratio:9/16;max-height:520px;width:100%;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line);display:grid;place-items:center;margin-top:14px;position:relative}
+.video .ph{text-align:center;color:var(--dim);font-size:13px}
+.video .ph b{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--red);color:#fff;font-size:26px;margin:0 auto 10px;box-shadow:0 0 0 10px rgba(239,68,68,.15)}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video video{object-fit:cover;background:#000}
+.vsl{cursor:pointer;-webkit-user-select:none;user-select:none}
+.vsl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.15);z-index:3}
+.vsl-bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s linear}
+.vsl-un{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:78%;padding:18px 14px;border-radius:16px;
+  background:rgba(220,38,38,.92);color:#fff;text-align:center;font-weight:800;font-size:15px;line-height:1.3;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:ctaPulse 1.6s infinite}
+.vsl-un b{display:block;font-size:20px;margin-top:4px}
+.vsl-un .ic{font-size:34px;display:block;margin-bottom:6px}
+.vsl-pa{position:absolute;inset:0;z-index:2;display:none;place-items:center;background:rgba(0,0,0,.35)}
+.vsl-pa b{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:rgba(239,68,68,.95);color:#fff;font-size:30px;padding-left:5px}
+.vsl.paused .vsl-pa{display:grid}
+.tl{position:relative;margin-top:6px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--red),var(--green))}
+.tli{position:relative;padding:8px 0}
+.tli::before{content:"";position:absolute;left:-23px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.tli:last-child::before{border-color:var(--green);background:var(--green)}
+.tli b{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
+.tli p{font-size:14px;margin-top:2px}
+.list{list-style:none;display:grid;gap:9px;margin-top:10px}
+.list li{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.list li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:rgba(34,197,94,.15);color:var(--green);font-weight:900;font-size:12px;display:grid;place-items:center;margin-top:1px}
+.bonus{display:flex;gap:12px;padding:14px 0;border-top:1px dashed var(--line)}
+.bonus:first-of-type{border-top:0}
+.bonus .ic{width:64px;height:80px;border-radius:12px;flex:none;background:#1f1a0e;display:grid;place-items:center;font-size:28px;overflow:hidden;position:relative;border:1px solid rgba(251,191,36,.3)}
+.bonus .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bonus .tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.08em;color:#111;background:var(--gold);padding:2px 7px;border-radius:5px;margin-bottom:4px}
+.bonus b{display:block;font-size:15px;line-height:1.25}
+.bonus .pr{font-size:12px;color:var(--dim);margin:2px 0 4px}
+.bonus .pr em{font-style:normal;color:var(--green);font-weight:800}
+.bonus p{font-size:13px;color:var(--mute)}
+.price{text-align:center;padding:22px 18px;border-radius:20px;margin-top:16px;background:linear-gradient(180deg,#14140f,#0e0e10);border:2px solid var(--green);box-shadow:0 0 50px rgba(34,197,94,.15);position:relative}
+.price .rib{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--green);color:#052e16;font-size:11px;font-weight:900;letter-spacing:.08em;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.price .old{color:var(--dim);text-decoration:line-through;font-size:18px;font-weight:700}
+.price .new{font-family:"Bricolage Grotesque",sans-serif;font-size:58px;font-weight:800;line-height:1;margin:4px 0;color:var(--green)}
+.price .what{font-weight:700;font-size:15px}
+.price .once{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.05em;margin-top:6px}
+.guar{display:flex;gap:14px;align-items:center}
+.guar .seal{width:74px;height:74px;flex:none;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;font-size:11px;line-height:1.1;color:#111;background:radial-gradient(circle,var(--gold),var(--gold2));box-shadow:0 0 0 4px rgba(251,191,36,.2)}
+.guar .seal b{display:block;font-size:24px}
+.faq{border-top:1px solid var(--line)}
+.faq:first-of-type{border-top:0}
+.faq button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:14px 0;font-weight:700;font-size:14px;gap:10px}
+.faq button span{color:var(--red);transition:.25s;flex:none}
+.faq.open button span{transform:rotate(45deg)}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .35s;font-size:14px;color:var(--mute)}
+.faq.open .a{max-height:200px;padding-bottom:14px}
+.for{display:grid;gap:10px;margin-top:10px}
+.for div{padding:12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.for b{display:block;color:var(--txt);font-size:14px;margin-bottom:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.badges span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);color:var(--gold)}
+.foot{margin-top:28px;text-align:center;font-size:11px;color:var(--dim)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
+.sticky.show{transform:none;visibility:visible}
+.sticky .cta{max-width:448px;margin:0 auto;padding:15px;font-size:14px}
+
+/* toasts & fx */
+.toast{position:fixed;left:50%;top:14px;z-index:60;transform:translate(-50%,-140%);display:flex;gap:10px;align-items:center;padding:10px 16px 10px 10px;border-radius:14px;background:#1a1408;border:1px solid var(--gold);box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 30px rgba(251,191,36,.25);transition:transform .45s cubic-bezier(.2,1.4,.4,1);max-width:92vw}
+.toast.show{transform:translate(-50%,0)}
+.toast .i{width:38px;height:38px;border-radius:10px;background:radial-gradient(circle,var(--gold),var(--gold2));display:grid;place-items:center;font-size:20px;flex:none}
+.toast small{display:block;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.toast b{font-size:14px}
+.float-xp{position:fixed;z-index:55;pointer-events:none;font-weight:900;color:var(--gold);font-size:18px;text-shadow:0 0 12px rgba(251,191,36,.7);animation:floatUp 1s forwards}
+.lvl{position:fixed;inset:0;z-index:58;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s}
+.lvl.show{opacity:1}
+.lvl div{text-align:center;transform:scale(.6);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.lvl.show div{transform:scale(1)}
+.lvl small{display:block;font-size:12px;font-weight:900;letter-spacing:.3em;color:var(--gold)}
+.lvl b{font-family:"Bricolage Grotesque",sans-serif;font-size:64px;font-weight:800;text-shadow:0 0 40px rgba(239,68,68,.8)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:57}
+.stretch{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(251,191,36,.03));border:1px solid rgba(251,191,36,.35);font-size:13px;font-weight:800;color:var(--gold);animation:in .6s}
+.mirror{margin-top:10px;padding:10px 12px;border-left:3px solid var(--red);background:rgba(239,68,68,.06);border-radius:0 10px 10px 0;font-size:13.5px;color:#e4e4e7}
+.teaser{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:14px;background:var(--card);border:1px dashed rgba(239,68,68,.45)}
+.teaser .av{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#1c1010;flex:none}
+.teaser small{display:block;font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
+.teaser .blur{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;filter:blur(6px);user-select:none}
+.teaser .lock{margin-left:auto;font-size:18px}
+.valid{position:fixed;inset:0;z-index:59;display:grid;place-items:center;background:rgba(9,9,11,.82);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s;pointer-events:none}
+.valid.show{opacity:1;pointer-events:auto}
+.valid .box{max-width:340px;margin:0 20px;text-align:center;padding:24px 20px;border-radius:20px;background:var(--card);border:1px solid rgba(239,68,68,.4);box-shadow:0 0 60px rgba(239,68,68,.2);transform:scale(.92);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.valid.show .box{transform:none}
+.valid .box b{display:block;font-size:34px;margin-bottom:8px}
+.valid .box h3{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;margin-bottom:6px}
+.valid .box p{font-size:14px;color:var(--mute)}
+.exit .box .cta{margin-top:16px}
+.exit .box .leave{margin-top:12px;font-size:13px;color:var(--dim);text-decoration:underline}
+
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(239,68,68,.08)}}
+@keyframes bump{40%{transform:scale(1.18)}}
+@keyframes pickPop{40%{transform:scale(1.03)}}
+@keyframes shine{to{left:130%}}
+@keyframes ctaPulse{50%{transform:scale(1.025)}}
+@keyframes float{50%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{20%{transform:rotate(-12deg) scale(1.05)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@keyframes openChest{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-6deg)}100%{transform:scale(.85);opacity:.9}}
+@keyframes floatUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-60px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast"><div class="i" id="toastI">🏆</div><div><small>Conquista desbloqueada</small><b id="toastT"></b></div></div>
+<div class="valid" id="valid"><div class="box"><b id="vI">🤝</b><h3 id="vT"></h3><p id="vP"></p></div></div>
+<div class="valid exit" id="exitM"><div class="box"><b>⚠️</b><h3>Espera! Seu diagnóstico está em <span id="exPct">50</span>%</h3><p>Se você sair agora, vai perder seu progresso e as recompensas que já ganhou (<b id="exMoney" style="color:var(--gold);display:inline;font-size:inherit"></b>).</p><button class="cta pulse" id="exStay">Continuar minha missão</button><button class="leave" id="exLeave">Sair mesmo assim</button></div></div>
+<div class="lvl" id="lvl"><div><small>NÍVEL</small><b id="lvlN">2</b></div></div>
+
+<div class="app">
+  <header class="hud hide" id="hud">
+    <div class="hud-row">
+      <div class="brand" id="brand"></div>
+      <div class="chips">
+        <div class="chip xp" id="xpChip">🪙 <span id="xp">R$ 0,00</span></div>
+        <div class="chip" id="lvChip">Nv <span id="lv">1</span>/6</div>
+        <button class="mute" id="mute" aria-label="Som">🔊</button>
+      </div>
+    </div>
+    <div class="map" id="map"></div>
+  </header>
+  <main id="screens"></main>
+</div>
+
+<div class="sticky" id="sticky"><a class="cta pulse" data-checkout>Quero meu protocolo — <span data-price></span>!</a></div>
+
+<script>
+/* =====================================================================
+   ⚙️ CONFIG — edite aqui textos, imagens, links e preços
+   As imagens usam os caminhos do seu site atual. Se uma imagem não
+   carregar, aparece um emoji no lugar.
+   ===================================================================== */
+const CONFIG = {
+  brand: "Protocolo da Reconquista",
+  logo: "images/site/logo.webp",
+  checkoutUrl: "COLE-AQUI-CHECKOUT-PRINCIPAL",   // as UTMs da URL são adicionadas automaticamente (quando for um link válido)
+  priceOld: "R$ 297",
+  price: "R$ 19,90",
+  socialCount: 5732,
+  // Vídeo de vendas (VSL) hospedado no próprio site, com player e métricas próprios.
+  vslVideo: "video/vsl.mp4",
+  vslPoster: "video/vsl-capa.jpg",
+  // Segundo DO VÍDEO em que o preço é falado: a oferta e os botões aparecem a partir daí (0 = mostrar tudo na hora).
+  // Quem já chegou nesse ponto uma vez vê a oferta direto ao voltar.
+  vslRevealAt: 136,
+  // Opcional: URL que recebe as métricas do vídeo via POST (ex.: Supabase/planilha). "" = só Pixel.
+  vslMetricsUrl: "",
+  // Alternativa: cole aqui o <iframe> de um player externo (vturb, panda...). Se preencher, substitui o player próprio.
+  vslEmbed: "",
+  // Só para player externo: segundos (de relógio) antes de mostrar a oferta.
+  revealDelaySec: 0,
+  // Página de "back redirect" (quando a pessoa tenta sair). "" para desativar.
+  backRedirectUrl: "back/",
+  // Música de fundo: deixe "" para usar a trilha gerada,
+  // ou coloque o caminho de um MP3 próprio (ex: "audio/musica.mp3")
+  musicUrl: "",
+  musicVolume: 0.5,
+  painImages: [
+    "images/quiz-source/dolor-1-soledad.webp",
+    "images/quiz-source/dolor-2-arrepentimiento.webp",
+    "images/quiz-source/dolor-3-miedo.webp",
+    "images/quiz-source/dolor-4-feliz.webp",
+  ],
+  // Depoimentos: suba as imagens na pasta images/depoimentos/ com estes nomes.
+  // As que não existirem somem sozinhas. Você pode adicionar ou tirar linhas.
+  // true = mostra quadros "Depoimento N" onde faltam imagens (para ver onde vão).
+  // Mude para false quando subir as imagens.
+  testimonialPlaceholders: true,
+  testimonials: [
+    "images/depoimentos/depoimento-1.webp",
+    "images/depoimentos/depoimento-2.webp",
+    "images/depoimentos/depoimento-3.webp",
+    "images/depoimentos/depoimento-4.webp",
+    "images/depoimentos/depoimento-5.webp",
+    "images/depoimentos/depoimento-6.webp",
+  ],
+  goalImage: "images/quiz-source/analisis.webp",
+  guaranteeImage: "images/quiz-source/garantia.webp",
+  bonusImages: [1,2,3,4,5,6,7].map(n=>`images/bonos/bono-${n}.webp`),
+  mockup: "images/quiz-source/mockup.webp",
+};
+
+const BONUSES = [
+  {e:"💬",t:"Guia de Mensagens Estratégicas",v:27,d:"Mensagens prontas para falar com ela do jeito certo, sem parecer desesperado, e saber conduzir a conversa da melhor forma possível."},
+  {e:"🚫",t:"O Que Fazer se Ela Te Bloqueou",v:17,d:"O que um bloqueio realmente significa, como respeitá-lo sem perder sua dignidade e o que fazer enquanto isso para estar pronto se ela voltar a abrir a porta."},
+  {e:"👀",t:"Como Ler os Sinais de Interesse",v:37,d:"Como ler os sinais emocionais dela para saber o momento certo de avançar, sem queimar sua chance."},
+  {e:"⚠️",t:"Erros que Matam a Reconquista",v:37,d:"Coisas que parecem inofensivas, mas que destroem qualquer chance."},
+  {e:"💪",t:"Transformação Masculina",v:35,d:"Um guia de transformação para você virar a melhor versão de si mesmo, a ponto de ela pensar: \"Como eu deixei ele ir?\""},
+  {e:"🔥",t:"Intimidade e Conexão no Casal",v:47,d:"Como reconstruir a proximidade, o carinho e a paixão quando os dois querem tentar de novo."},
+  {e:"🎁",t:"Presente Surpresa: Kit de Emergência Emocional",v:97,d:"Não é um livro. Não é um curso. Não é nada do que você está pensando. É o seu apoio para os momentos em que bater a vontade de fazer besteira."},
+];
+
+const DELIVERABLES = [
+  "App Protocolo da Reconquista: protocolo personalizado em lições práticas com exercícios",
+  "Rota de 15 Dias passo a passo","A Mensagem Restauradora","Técnica do Magnetismo",
+  "Frases para o Reencontro","Vida Própria: a mudança que ela nota","Mensagens que Reconectam",
+  "A Desculpa Invisível","As 6 Palavras Proibidas","O Truque do Mistério Irresistível",
+];
+
+const FAQ = [
+  ["O protocolo funciona para qualquer situação de reconquista?","Sim, ele traz estratégias que se adaptam a vários tipos de reconquista, seja sua namorada, esposa ou noiva."],
+  ["E se a minha ex já estiver com outra pessoa?","O foco é em você: virar um homem mais seguro e atraente e manter uma porta aberta com respeito. A escolha é sempre dela, e o protocolo te ajuda a lidar com isso de cabeça erguida."],
+  ["Em quanto tempo vejo resultado?","Os resultados variam, mas você pode começar a notar mudanças nos primeiros dias se seguir o plano direitinho."],
+  ["Posso usar as estratégias sem ter contato com a minha ex?","Sim. O protocolo inclui uma reaproximação gradual, para você não parecer desesperado."],
+  ["E se eu não conseguir reconquistar minha ex?","O protocolo traz as melhores práticas, mas cada situação é única. Ele te ajuda a passar pela reconquista de um jeito saudável."],
+  ["E se a minha ex me ignorar?","As lições do app ensinam como lidar com o silêncio sem pressionar e como chamar a atenção dela do jeito certo."],
+  ["Como eu acesso o protocolo depois da compra?","Depois da confirmação do pagamento, você recebe um e-mail com seu acesso ao nosso aplicativo exclusivo."],
+  ["E se eu tiver dúvidas durante o programa?","Você vai ter suporte direto para tirar todas as suas dúvidas!"],
+];
+
+/* ===================== QUIZ FLOW ===================== */
+// level: nó do mapa ao qual a etapa pertence
+const STEPS = [
+  {id:"intro", type:"intro"},
+  {id:"tiempo", type:"q", level:1, xp:50,
+   title:'Quanto tempo faz que vocês pararam de <span class="hl">se falar com frequência</span>?',
+   pre:"🔍 Com base nas suas respostas, vamos criar o seu Protocolo Personalizado",
+   opts:[["⚡","Menos de uma semana"],["📅","Entre 1 e 4 semanas"],["🗓️","Entre 1 e 3 meses"],["⏳","Mais de 3 meses"]],
+   badge:["🏁","Primeiro passo dado"]},
+  {id:"motivo", type:"q", level:2, xp:60,
+   mirror:a=>["Menos de uma semana: você está no melhor momento para agir. Agora preciso entender <b>o que aconteceu</b>.","Entre 1 e 4 semanas: a janela está aberta. Agora me diz <b>por que terminou</b>.","Entre 1 e 3 meses: ainda existe uma memória emocional forte. Para ajustar seu plano, preciso saber <b>o motivo</b>.","Mais de 3 meses: seu caso pede uma abordagem especial. Vamos começar pelo <b>motivo</b>."][a.tiempo],
+   title:'Por que <span class="hl">ela</span> terminou com você?',
+   opts:[["🌪️","Brigamos muito e a relação foi se desgastando"],["💥","Cometi um erro grave: uma traição ou uma mentira"],["🧊","Ela disse que não sentia mais o mesmo por mim"],["❓","Não sei ao certo, ela simplesmente foi embora"],["🔙","Fui eu que terminei, mas me arrependi"]]},
+  {id:"dolor", type:"grid", level:3, xp:70,
+   mirror:a=>["As brigas desgastam, mas o sentimento costuma continuar ali.","Um erro não define o fim. Muitos homens com uma história parecida conseguiram virar o jogo.","Quando ela diz que 'não sente mais o mesmo', quase sempre é um apagão temporário.","Não saber por que ela foi embora é o que mais dói. Vamos descobrir.","Se arrepender é sinal de que ainda existe algo para salvar."][a.motivo],
+   validate:["🤝","Você não está sozinho","Essa é uma das respostas mais escolhidas pelos homens que completam a missão. O que você sente é normal, e tem solução."],
+   title:'O que está te <span class="hl">destruindo por dentro</span> desde o término?',
+   opts:[["🌑","A solidão e o vazio enorme que ela deixou"],["😣","Saber que eu poderia ter evitado tudo isso"],["😰","O medo de que ela já esteja com outro"],["💔","Imaginar que ela está feliz e seguiu em frente sem mim"]],
+   badge:["🧠","Autoconhecimento"]},
+  {id:"miedo", type:"q", level:4, xp:80, teaser:true,
+   validate:["💪","Esse medo é o seu motor","Reconhecer é o primeiro passo. Seu protocolo foi feito justamente para você agir do jeito certo."],
+   title:'Se você não agir agora, o que acha que <span class="hl">vai acontecer</span>?',
+   opts:[["😔","Ela vai esquecer tudo o que a gente viveu"],["💔","Ela vai se apaixonar por outro e nunca mais vai olhar para mim"],["⏳","O tempo vai passar e a janela vai se fechar para sempre"],["😫","Não sei, e esse é exatamente o meu maior medo"]],
+   badge:["🔥","Coragem: você encarou seu medo"]},
+  {id:"analisis", type:"analyze", level:4},
+  {id:"resultado", type:"result", level:4},
+  {id:"deseo", type:"q", level:5, xp:90,
+   mirror:a=>"Seu perfil <b>"+profile().name+"</b> responde muito bem aos estímulos emocionais certos.",
+   title:'Além das mensagens e do seu protocolo, quer que eu te mostre como fazer ela <span class="hl">voltar a ter vontade de ficar com você</span>?',
+   opts:[["❤️‍🔥","Sim, quero que ela sinta de verdade a minha falta"],["🚀","Sim, mas quero algo direto e que funcione rápido"]]},
+  {id:"prueba", type:"proof", level:5},
+  {id:"compromiso", type:"q", level:6, xp:100,
+   title:'Quer ver, em um vídeo de 3 minutos, o <span class="hl">passo a passo exato</span> para reconquistar ela nos próximos dias?',
+   pre:"Última pergunta: você se compromete a assistir até o final e aplicar hoje?",
+   opts:[["✅","Sim, quero ver e aplicar agora mesmo"],["🤔","Sim, mas quero entender melhor como funciona"]],
+   badge:["🎯","Comprometido com a missão"]},
+  {id:"creando", type:"build", level:6},
+  {id:"cofre", type:"chest", level:7},
+  {id:"oferta", type:"offer", level:7},
+];
+const LEVELS = 6; // + nó do baú
+
+/* ===================== STATE ===================== */
+const S = {i:0, xp:0, ans:{}, sound:true, badges:[]};
+const $ = s=>document.querySelector(s);
+const el = (h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+
+function checkoutHref(){
+  try{
+    const u=new URL(CONFIG.checkoutUrl); const p=new URLSearchParams(location.search);
+    p.forEach((v,k)=>u.searchParams.set(k,v)); return u.toString();
+  }catch(e){return CONFIG.checkoutUrl}
+}
+function track(ev,data){try{window.fbq&&fbq(ev==='checkout'?'track':'trackCustom',ev==='checkout'?'InitiateCheckout':'QuizStep',data||{})}catch(e){}}
+function img(src,fallback,cls){return `<img src="${encodeURI(src)}" alt="" ${cls?`class="${cls}"`:''} onerror="this.remove()">`+''}
+
+/* ---------- audio ---------- */
+let AC;
+function beep(f=660,d=.08,type='sine',v=.06){
+  if(!S.sound) return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);const t=AC.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}
+}
+function noise(d=.25,v=.05,from=1800,to=300){
+  if(!S.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);
+  const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=b;f.type='bandpass';const t=AC.currentTime;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.value=v;src.connect(f);f.connect(g);g.connect(AC.destination);src.start()}catch(e){}
+}
+const seq=(notes,gap=110,type='triangle',v=.07,d=.16)=>notes.forEach((f,i)=>setTimeout(()=>beep(f,d,type,v),i*gap));
+const sfx={pick:()=>{beep(520,.07);setTimeout(()=>beep(780,.09),70)},
+  badge:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.12,'triangle',.07),i*90)),
+  tap:()=>beep(300,.06,'square',.04), coin:()=>{beep(988,.05,'square',.04);setTimeout(()=>beep(1319,.12,'square',.04),50)},
+  whoosh:()=>noise(.28,.06,2400,400),
+  question:()=>{noise(.22,.05,2000,500);setTimeout(()=>seq([440,554],90,'sine',.05,.12),120)},
+  levelup:()=>seq([523,659,784,1046,1319],85,'square',.045,.18),
+  scan:()=>{for(let i=0;i<14;i++)setTimeout(()=>beep(880+(i%2)*220,.04,'sine',.03),i*280)},
+  reveal:()=>{noise(.5,.05,300,3000);setTimeout(()=>seq([392,523,659,784,1046],120,'triangle',.08,.3),350)},
+  proof:()=>seq([659,784,988],120,'sine',.06,.2),
+  forge:()=>{for(let i=0;i<8;i++)setTimeout(()=>{beep(180,.05,'square',.04);noise(.06,.04,3000,1500)},i*480)},
+  chest:()=>{noise(.3,.05,800,200);setTimeout(()=>seq([330,415,494],140,'triangle',.06,.2),200)},
+  open:()=>{noise(.6,.07,400,4000);seq([523,659,784,1046,1319,1568],70,'square',.05,.2)},
+  offer:()=>{seq([784,988,1175,1568],100,'triangle',.07,.25);setTimeout(()=>{beep(2093,.08,'square',.04);beep(2637,.2,'square',.03)},450)}};
+/* ---------- MÚSICA DE FUNDO (generativa, cinematográfica) ---------- */
+const MUSIC=(()=>{
+  let on=false,ctx,master,rev,timer,step=0,next=0,level=0,audioEl;
+  const BPM=68, EIGHTH=60/BPM/2;
+  const N=m=>440*Math.pow(2,(m-69)/12);
+  // Am – F – C – G  (i–VI–III–VII), voicings em midi
+  const CH=[[57,60,64,69],[53,57,60,65],[48,55,60,64],[55,59,62,67]];
+  const BASS=[45,41,48,43];
+  const ARP=[[69,72,76,72,81,76,72,76],[69,72,77,72,81,77,72,77],[67,72,76,72,79,76,72,76],[67,71,74,71,79,74,71,74]];
+  const MEL=[[76,null,74,null,72,null,null,null],[72,null,null,74,77,null,76,null],[76,null,79,null,76,null,74,null],[74,null,71,null,74,null,null,null]];
+  function impulse(sec){const r=ctx.sampleRate,l=r*sec,b=ctx.createBuffer(2,l,r);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.6)}return b}
+  function setup(){
+    ctx=AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+    rev=ctx.createConvolver();rev.buffer=impulse(4.2);const rg=ctx.createGain();rg.gain.value=.55;rev.connect(rg);rg.connect(master);
+  }
+  const out=(node,dry=.6,wet=.8)=>{const d=ctx.createGain(),w=ctx.createGain();d.gain.value=dry;w.gain.value=wet;node.connect(d);node.connect(w);d.connect(master);w.connect(rev)};
+  function pad(notes,t,dur){
+    const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(1100+level*250,t+dur*.5);f.frequency.linearRampToValueAtTime(600,t+dur);f.Q.value=.6;
+    const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055,t+1.4);g.gain.setValueAtTime(.055,t+dur-.3);g.gain.linearRampToValueAtTime(0,t+dur+1.8);
+    f.connect(g);out(g,.5,.9);
+    notes.forEach(m=>[-7,0,7].forEach(dt=>{const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=N(m);o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+dur+2)}));
+  }
+  function piano(m,t,v=.12,len=2.2){
+    const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(v*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;f.connect(g);out(g,.55,.75);
+    [[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([h,ty,a])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=ty;o.frequency.value=N(m)*h;og.gain.value=a;o.connect(og);og.connect(f);o.start(t);o.stop(t+len)});
+  }
+  function bass(m,t,dur){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=N(m-12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.08);g.gain.setValueAtTime(.16,t+dur-.4);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1)}
+  function pulse(t,v=.22){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);g.connect(master);o.start(t);o.stop(t+.4)}
+  function shimmer(t){const n=ctx.sampleRate*.3,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='highpass';f.frequency.value=7000;g.gain.value=.05;s.connect(f);f.connect(g);out(g,.4,.6);s.start(t)}
+  function schedule(h){
+    const lim=h??ctx.currentTime+.4;
+    while(next<lim){
+      const bar=Math.floor(step/8)%4, e=step%8, t=next;
+      if(e===0){pad(CH[bar],t,EIGHTH*8); if(level>=1)bass(BASS[bar],t,EIGHTH*8);}
+      if(level>=1&&step%2===0) piano(ARP[bar][e],t,.05,1.6);
+      if(level>=0&&MEL[bar][e]&&Math.floor(step/32)%2===1) piano(MEL[bar][e],t,.10,2.6);
+      if(level>=2&&(e===0||e===4)) pulse(t,e===0?.2:.12);
+      if(level>=3&&e%2===1) shimmer(t);
+      step++; next+=EIGHTH;
+    }
+  }
+  return {
+    start(){
+      if(on)return; on=true;
+      if(CONFIG.musicUrl){audioEl=audioEl||new Audio(CONFIG.musicUrl);audioEl.loop=true;audioEl.volume=CONFIG.musicVolume;audioEl.play().catch(()=>{});return}
+      try{ if(!ctx)setup(); ctx.resume&&ctx.resume(); next=ctx.currentTime+.1;
+        master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(CONFIG.musicVolume,ctx.currentTime+3);
+        timer=setInterval(schedule,100);schedule();
+      }catch(e){}
+    },
+    stop(){
+      if(!on)return; on=false;
+      if(audioEl){audioEl.pause();return}
+      try{master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.8);setTimeout(()=>{if(!on)clearInterval(timer)},900)}catch(e){}
+    },
+    setLevel(l){level=l},
+    _render(c,secs,lv){ctx=c;master=ctx.createGain();master.gain.value=CONFIG.musicVolume;master.connect(ctx.destination);rev=ctx.createConvolver();rev.buffer=impulse(4.2);const rg=ctx.createGain();rg.gain.value=.55;rev.connect(rg);rg.connect(master);step=0;next=0;const seg=secs/lv.length;lv.forEach((L,i)=>{level=L;schedule((i+1)*seg)})},
+    duck(v=.35,ms=1200){ if(!on||!master||audioEl)return; const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(CONFIG.musicVolume*v,t+.08);master.gain.linearRampToValueAtTime(CONFIG.musicVolume,t+ms/1000)}
+  };
+})();
+const MUSIC_LEVEL={intro:0,q:1,grid:1,analyze:2,result:2,proof:1,build:2,chest:3,offer:2};
+const SCREEN_SFX={q:'question',grid:'question',analyze:'scan',result:'reveal',proof:'proof',build:'forge',chest:'chest',offer:'offer'};
+$('#mute').onclick=()=>{S.sound=!S.sound;$('#mute').textContent=S.sound?'🔊':'🔇';if(S.sound){MUSIC.start();sfx.pick()}else MUSIC.stop()};
+
+/* ---------- confetti ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf;
+function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',resize);resize();
+function confetti(n=90,x=innerWidth/2,y=innerHeight/3,colors=['#ef4444','#fbbf24','#22c55e','#fff']){
+  for(let k=0;k<n;k++)parts.push({x,y,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,s:Math.random()*6+3,c:colors[k%colors.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:120});
+  if(!raf)loop();
+}
+function loop(){
+  cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life-->0);
+  parts.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.life/40);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+  raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,innerWidth,innerHeight),null);
+}
+
+/* ---------- HUD ---------- */
+function buildHud(){
+  $('#brand').innerHTML=`<span class="dot" id="bdot">❤️</span>`+`<span>Missão<br>Reconquista</span>`;
+  const im=new Image();im.onload=()=>{$('#bdot').replaceWith(im)};im.src=CONFIG.logo;
+  const m=$('#map');m.innerHTML='';
+  for(let n=1;n<=LEVELS+1;n++){
+    if(n>1)m.appendChild(el('<div class="link"><i></i></div>'));
+    m.appendChild(el(`<div class="node ${n===LEVELS+1?'chest':''}" data-n="${n}">${n===LEVELS+1?'🎁':n}</div>`));
+  }
+}
+function setLevel(l){
+  document.querySelectorAll('.node').forEach(nd=>{const n=+nd.dataset.n;nd.classList.toggle('done',n<l);nd.classList.toggle('now',n===l)});
+  document.querySelectorAll('.link i').forEach((li,k)=>li.style.width=(k+2<=l?'100%':'0'));
+  $('#lv').textContent=Math.min(l,LEVELS);
+}
+const money=n=>'R$ '+(n/10).toFixed(2).replace('.',',');
+function addXP(n,from){
+  const start=S.xp;S.xp+=n;const t0=performance.now();
+  (function tick(t){const k=Math.min(1,(t-t0)/600);$('#xp').textContent=money(Math.round(start+n*k));if(k<1)requestAnimationFrame(tick)})(t0);
+  $('#xpChip').classList.remove('bump');void $('#xpChip').offsetWidth;$('#xpChip').classList.add('bump');
+  if(from){const r=from.getBoundingClientRect();sfx.coin();const f=el(`<div class="float-xp">🪙 +${money(n)}</div>`);f.style.left=(r.right-80)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+}
+let toastQ=Promise.resolve();
+function badge(icon,text){
+  S.badges.push(icon+' '+text);
+  toastQ=toastQ.then(()=>new Promise(res=>{
+    $('#toastI').textContent=icon;$('#toastT').textContent=text;$('#toast').classList.add('show');sfx.badge();
+    setTimeout(()=>{$('#toast').classList.remove('show');setTimeout(res,350)},2100);
+  }));
+}
+function levelUp(n){
+  $('#lvlN').textContent=n;$('#lvl').classList.add('show');confetti(60);MUSIC.duck();sfx.levelup();
+  setTimeout(()=>$('#lvl').classList.remove('show'),900);
+}
+
+/* ---------- navigation ---------- */
+function go(i){
+  S.i=i;const st=STEPS[i];const box=$('#screens');box.innerHTML='';
+  $('#hud').classList.toggle('hide',st.type==='intro');
+  $('#sticky').classList.remove('show');
+  let lvlUp=false;
+  if(st.level){const prev=STEPS[i-1]&&STEPS[i-1].level; setLevel(st.level); if(prev&&st.level>prev&&st.level<=LEVELS){levelUp(st.level);lvlUp=true}}
+  MUSIC.setLevel(MUSIC_LEVEL[st.type]??1);
+  if(SCREEN_SFX[st.type]) setTimeout(()=>sfx[SCREEN_SFX[st.type]](), lvlUp?650:0);
+  const node=R[st.type](st,i);node.classList.add('screen','on');box.appendChild(node);
+  scrollTo({top:0,behavior:'instant'});track('step',{step:st.id});
+}
+const next=()=>go(S.i+1);
+
+/* ---------- engagement helpers ---------- */
+const Q_TYPES=['q','grid'];
+function questionsLeft(i){return STEPS.slice(i+1).filter(s=>Q_TYPES.includes(s.type)).length}
+function quizPct(){const qs=STEPS.filter(s=>Q_TYPES.includes(s.type)).length;const done=STEPS.slice(0,S.i).filter(s=>Q_TYPES.includes(s.type)).length;return Math.max(10,Math.round(done/qs*100))}
+function stretchBanner(i){const l=questionsLeft(i);if(l===0)return '<div class="stretch">🏁 Última pergunta! Seu diagnóstico está a um clique</div>';if(l<=2)return `<div class="stretch">⚡ Faltam só ${l+1} perguntas para o seu diagnóstico!</div>`;return ''}
+function teaserCard(){return `<div class="teaser"><div class="av">🔒</div><div><small>Seu perfil já tem nome</small><div class="blur">${profile().name}</div></div><span class="lock">✨</span></div><p class="sub" style="font-size:12px;margin-top:6px;text-align:center">Revelado ao terminar o nível 4</p>`}
+// recompensa surpresa em uma pergunta aleatória
+S.surprise=['motivo','dolor','miedo'][Math.floor(Math.random()*3)];
+function showValidation([icon,title,text],cb){
+  $('#vI').textContent=icon;$('#vT').textContent=title;$('#vP').textContent=text;
+  $('#valid').classList.add('show');sfx.proof();
+  setTimeout(()=>{$('#valid').classList.remove('show');setTimeout(cb,300)},2300);
+}
+// exit intent
+S.exitShown=false;
+function exitEligible(){const t=STEPS[S.i]&&STEPS[S.i].type;return !S.exitShown&&t&&!['intro','offer'].includes(t)}
+function showExit(){if(!exitEligible())return;S.exitShown=true;$('#exPct').textContent=quizPct();$('#exMoney').textContent=money(S.xp);$('#exitM').classList.add('show');sfx.chest()}
+$('#exStay').onclick=()=>{$('#exitM').classList.remove('show');sfx.pick()};
+function goBackRedirect(){if(!CONFIG.backRedirectUrl){try{history.go(-2)}catch(e){}return}track('step',{step:'back_redirect'});location.href=CONFIG.backRedirectUrl+location.search}
+$('#exLeave').onclick=()=>{$('#exitM').classList.remove('show');goBackRedirect()};
+document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0)showExit()});
+try{history.pushState({q:1},'',location.href);addEventListener('popstate',()=>{if(exitEligible()){history.pushState({q:1},'',location.href);showExit()}else goBackRedirect()})}catch(e){}
+
+/* ---------- answer handling ---------- */
+function onPick(st,btn,idx,all){
+  if(btn.dataset.lock)return;all.forEach(b=>{b.dataset.lock=1;if(b!==btn)b.classList.add('fade')});
+  btn.classList.add('pick');sfx.pick();
+  S.ans[st.id]=idx;addXP(st.xp||40,btn);
+  if(st.badge)badge(...st.badge);
+  if(S.surprise===st.id){setTimeout(()=>{addXP(50,btn);badge('🎰','Bônus surpresa! +'+money(50));const r=btn.getBoundingClientRect();confetti(50,r.left+r.width/2,r.top,['#fbbf24','#f59e0b','#fff'])},500)}
+  if(st.validate)setTimeout(()=>showValidation(st.validate,next),1100);
+  else setTimeout(next,1400);
+}
+
+/* ===================== RENDERERS ===================== */
+const R={
+intro(){
+  const n=el(`<section class="center">
+    <div class="hero-logo"><img src="${CONFIG.logo}" alt="Protocolo da Reconquista" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❤️‍🔥',style:'font-size:70px'}))"></div>
+    <div style="margin-top:18px"><span class="kicker">🎮 Missão Reconquista · 6 níveis</span></div>
+    <h1>Quer saber o que <span class="hl">ela realmente quer</span> para voltar com você… mas que <span class="u">nunca vai admitir</span>?</h1>
+    <p class="sub">Responda 6 perguntas, ganhe <b style="color:var(--gold)">reais</b> em cada nível e desbloqueie o seu <b style="color:#fff">Protocolo Personalizado</b> + um baú com 7 recompensas.</p>
+    <div class="perks">
+      <div class="perk"><b>🪙</b>Ganhe reais</div>
+      <div class="perk"><b>🧩</b>Diagnóstico pessoal</div>
+      <div class="perk"><b>🎁</b>7 recompensas</div>
+    </div>
+    <div class="opts yn"><button class="opt"><span class="tx">👍 Sim</span></button><button class="opt"><span class="tx">👎 Não</span></button></div>
+    <p class="safe">🔒 Suas respostas são anônimas e totalmente confidenciais.</p>
+    <p class="counter" style="margin-top:6px;font-size:12px">🎧 Aumente o volume: esta experiência tem música e som</p>
+    <p class="counter" style="margin-top:10px">🔥 <b>${CONFIG.socialCount.toLocaleString('pt-BR')}</b> homens já completaram a missão</p>
+  </section>`);
+  n.querySelectorAll('.opt').forEach((b,k)=>b.onclick=()=>{S.ans.intro=k;b.classList.add('pick');sfx.pick();sfx.whoosh();if(S.sound)MUSIC.start();setTimeout(startMission,500)});
+  return n;
+},
+q(st,i){
+  const n=el(`<section>
+    <div class="qmeta"><span>NÍVEL ${st.level} DE ${LEVELS}</span><span>Prêmio: <b>🪙 +${money(st.xp)}</b></span></div>
+    ${stretchBanner(i)}
+    ${st.mirror?`<div class="mirror">${st.mirror(S.ans)}</div>`:''}
+    ${st.pre?`<p class="sub" style="margin-top:10px">${st.pre}</p>`:''}
+    <h2>${st.title}</h2>
+    <div class="opts">${st.opts.map(([e,t])=>`<button class="opt"><span class="em">${e}</span><span class="tx">${t}</span></button>`).join('')}</div>
+    ${st.teaser?teaserCard():''}
+  </section>`);
+  const all=[...n.querySelectorAll('.opt')];all.forEach((b,k)=>b.onclick=()=>onPick(st,b,k,all));
+  return n;
+},
+grid(st,i){
+  const n=el(`<section>
+    <div class="qmeta"><span>NÍVEL ${st.level} DE ${LEVELS}</span><span>Prêmio: <b>🪙 +${money(st.xp)}</b></span></div>
+    ${stretchBanner(i)}
+    ${st.mirror?`<div class="mirror">${st.mirror(S.ans)}</div>`:''}
+    <h2>${st.title}</h2>
+    <div class="grid">${st.opts.map(([e,t],k)=>`<button class="card-opt"><div class="ph">${e}${img(CONFIG.painImages[k]||'')}</div><div class="cap">${t}</div></button>`).join('')}</div>
+  </section>`);
+  const all=[...n.querySelectorAll('.card-opt')];all.forEach((b,k)=>b.onclick=()=>onPick(st,b,k,all));
+  return n;
+},
+analyze(){
+  const items=["Analisando o tempo desde o término","Identificando o motivo real do fim","Mapeando seu perfil emocional","Calculando seu Índice de Reconquista"];
+  const n=el(`<section class="center">
+    <span class="kicker">⌛ Processando seu perfil</span>
+    <div style="margin:16px auto 0;width:120px;height:120px;border-radius:50%;overflow:hidden;border:3px solid var(--red);box-shadow:0 0 40px var(--redglow);background:#000;display:grid;place-items:center;font-size:40px;position:relative;animation:pulse 1.6s infinite">🫀<img src="${CONFIG.goalImage}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()"></div>
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#26262c" stroke-width="12" fill="none"/><circle id="rg" cx="85" cy="85" r="74" stroke="url(#gr)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs></svg><div class="val"><span id="pc">0</span>%</div></div>
+    <div class="checks" style="text-align:left">${items.map(t=>`<div class="check"><span class="bx"></span>${t}</div>`).join('')}</div>
+    <p class="counter">Mais de <b id="cnt">0</b> homens já completaram a missão e receberam o seu Protocolo Personalizado</p>
+  </section>`);
+  const dur=4200,t0=performance.now(),checks=[...n.querySelectorAll('.check')];
+  (function tick(t){
+    const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,2);
+    const pc=n.querySelector('#pc');if(!pc)return;
+    pc.textContent=Math.round(e*100);n.querySelector('#rg').style.strokeDashoffset=465*(1-e);
+    n.querySelector('#cnt').textContent=Math.round(e*CONFIG.socialCount).toLocaleString('pt-BR');
+    checks.forEach((c,j)=>{const a=j/checks.length,b=(j+1)/checks.length;c.classList.toggle('run',e>=a&&e<b);if(e>=b&&!c.classList.contains('ok')){c.classList.add('ok');c.querySelector('.bx').textContent='✓';sfx.tap()}});
+    if(k<1)requestAnimationFrame(tick);else{addXP(50);setTimeout(next,500)}
+  })(t0);
+  return n;
+},
+result(){
+  const p=profile();
+  const n=el(`<section>
+    <div class="center"><span class="kicker gold">✨ Diagnóstico desbloqueado</span>
+    <h2 style="margin-top:12px">Seu Índice de Reconquista <span class="hl">seguindo o protocolo</span></h2></div>
+    <div class="gauge">
+      <svg viewBox="0 0 240 130" width="240" height="130"><path d="M20 120 A100 100 0 0 1 220 120" stroke="#26262c" stroke-width="18" fill="none" stroke-linecap="round"/><path id="gArc" d="M20 120 A100 100 0 0 1 220 120" stroke="url(#gg)" stroke-width="18" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#ef4444"/><stop offset=".6" stop-color="#fbbf24"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs></svg>
+      <div class="num"><span id="gN">0</span><small>%</small></div><div class="lab">Alto potencial</div>
+    </div>
+    <div class="panel glow" style="margin-top:30px">
+      <div class="profile"><div class="av">${p.icon}</div><div class="t"><small>Seu perfil</small><div>${p.name}</div></div></div>
+      <p style="margin-top:12px">${p.text}</p>
+      <div class="stats">
+        <div class="stat"><div class="row"><span>Conexão emocional restante</span><span>${p.s1}%</span></div><div class="bar"><i style="background:var(--gold)" data-w="${p.s1}"></i></div></div>
+        <div class="stat"><div class="row"><span>Janela de oportunidade</span><span>${p.s2}%</span></div><div class="bar"><i style="background:var(--red)" data-w="${p.s2}"></i></div></div>
+        <div class="stat"><div class="row"><span>Potencial com o protocolo</span><span>${p.score}%</span></div><div class="bar"><i style="background:var(--green)" data-w="${p.score}"></i></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="expert"><div class="ph">🧠</div><div><b>Por que ela não voltou</b><span>O que o seu diagnóstico revela</span></div></div>
+      <p><b>Ela não voltou porque você está usando a estratégia errada.</b></p>
+      <p>Toda relação tem dois lados: o racional e o emocional. E tudo o que você fez até agora para reconquistá-la só reforçou na cabeça dela que terminar foi o melhor.</p>
+      <p>É como se o lado emocional dela estivesse desligado: um <span class="hl"><b>apagão emocional</b></span>.</p>
+      <p>A boa notícia: esse lado pode voltar a acender com o estímulo certo — mensagens estratégicas que despertam boas lembranças e curiosidade sobre quem você é hoje.</p>
+      <p style="color:var(--mute);font-size:13px">E fica tranquilo: se ela te bloqueou, você vai aprender a respeitar isso e o que fazer enquanto isso, sem insistir.</p>
+    </div>
+    <button class="cta pulse">Continuar missão ➜ Nível 5</button>
+  </section>`);
+  setTimeout(()=>{n.querySelector('#gArc').style.strokeDashoffset=314*(1-p.score/100);
+    const t0=performance.now();(function tk(t){const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);const g=n.querySelector('#gN');if(!g)return;g.textContent=Math.round(e*p.score);if(k<1)requestAnimationFrame(tk)})(t0);
+    n.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');confetti(70);badge('📊','Perfil revelado: '+p.name)},250);
+  n.querySelector('.cta').onclick=next;
+  return n;
+},
+proof(){
+  const ph=[
+    ["🧊","Fase 1 · Dias 1–2","Quebrar o apagão emocional","Você para de cometer os erros que afastam ela e muda a imagem que ela tem de você."],
+    ["🧲","Fase 2 · Dias 3–5","Despertar a curiosidade","Mensagens leves que despertam boas lembranças e curiosidade sobre quem você é hoje."],
+    ["❤️‍🔥","Fase 3 · Dias 6–7","Reencontro","Como conduzir a conversa e o encontro sem parecer desesperado."],
+  ];
+  const n=el(`<section>
+    <span class="kicker">🗺️ Seu mapa da missão</span>
+    <h2>Assim funciona o seu <span class="hl">Protocolo da Reconquista</span></h2>
+    <p class="sub">Três fases, passo a passo, ajustadas ao seu perfil.</p>
+    ${testimonialsBlock('')}
+    <div class="loot">${ph.map(([e,f,t,d])=>`<div class="lootc show" style="border-color:rgba(239,68,68,.35);background:linear-gradient(90deg,rgba(239,68,68,.1),rgba(239,68,68,.02))"><div class="ic" style="background:#1c1010">${e}</div><div><s style="text-decoration:none;color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase">${f}</s><b>${t}</b><span style="font-size:13px;color:var(--mute)">${d}</span></div></div>`).join('')}</div>
+    <button class="cta pulse">Quero começar minha missão!</button>
+  </section>`);
+  wireTestimonials(n);
+  n.querySelectorAll('.lootc').forEach((c,k)=>{c.classList.remove('show');setTimeout(()=>{c.classList.add('show');sfx.coin()},250+k*350)});
+  n.querySelector('.cta').onclick=()=>{addXP(40);next()};
+  return n;
+},
+build(){
+  const mods=["Analisando suas respostas","Selecionando mensagens para o seu perfil","Ajustando a Rota de 15 Dias","Preparando suas recompensas"];
+  const n=el(`<section class="center">
+    <span class="kicker">⏳ Criando seu protocolo personalizado</span>
+    <h2 style="margin-top:14px">Forjando o seu <span class="hl">Protocolo da Reconquista</span>…</h2>
+    <div class="panel" style="text-align:left">
+      <div class="stat"><div class="row"><span id="bm">${mods[0]}</span><span id="bp">0%</span></div><div class="bar" style="height:12px"><i id="bb" style="background:linear-gradient(90deg,var(--red),var(--gold));transition:none"></i></div></div>
+      <div class="checks">${mods.map(t=>`<div class="check"><span class="bx"></span>${t}</div>`).join('')}</div>
+    </div>
+    ${testimonialsBlock('',true)}
+    <div class="badges" id="bd"></div>
+  </section>`);
+  wireTestimonials(n);
+  n.querySelector('#bd').innerHTML=S.badges.map(b=>`<span>${b}</span>`).join('');
+  const dur=6000,t0=performance.now(),checks=[...n.querySelectorAll('.check')];
+  (function tick(t){
+    const k=Math.min(1,(t-t0)/dur);const bb=n.querySelector('#bb');if(!bb)return;
+    bb.style.width=(k*100)+'%';n.querySelector('#bp').textContent=Math.round(k*100)+'%';
+    const j=Math.min(mods.length-1,Math.floor(k*mods.length));n.querySelector('#bm').textContent=mods[j];
+    checks.forEach((c,q)=>{c.classList.toggle('run',q===j&&k<1);if((q<j||k>=1)&&!c.classList.contains('ok')){c.classList.add('ok');c.querySelector('.bx').textContent='✓';sfx.tap()}});
+    if(k<1)requestAnimationFrame(tick);else{badge('🛡️','Protocolo gerado');setTimeout(next,700)}
+  })(t0);
+  return n;
+},
+chest(){
+  const PRIZES=[
+    {e:"💸",t:"Perde tudo",d:"Seus reais e bônus somem",c:"lose"},
+    {e:"🎁",t:"1 bônus",d:"Só o Guia de Mensagens",c:"meh"},
+    {e:"🪙",t:"Só R$ 10",d:"Sem bônus",c:"meh"},
+    {e:"🎁",t:"2 bônus",d:"Só 2 dos 7",c:"meh"},
+    {e:"😶",t:"Nada",d:"Carta vazia",c:"lose"},
+  ].sort(()=>Math.random()-.5);
+  const n=el(`<section class="center">
+    <span class="kicker gold">🃏 Nível final · Recompensa</span>
+    <h2 style="margin-top:12px">Missão completa! <span class="hl">Escolha uma carta</span></h2>
+    <p class="sub" id="chHint">Uma destas cartas desbloqueia <b style="color:var(--gold)">TODOS os bônus</b>. Confie na sua intuição 👇</p>
+    <div class="cards" id="cards">${[0,1,2,3,4,5].map(k=>`<button class="card" data-k="${k}"><div class="in"><div class="face back"><span>?</span></div><div class="face front"></div></div></button>`).join('')}</div>
+    <div class="loot" id="loot"></div>
+    <div class="total" id="tot" style="display:none">Valor total desbloqueado<b id="totN">R$ 0</b></div>
+    <button class="cta pulse" id="chGo" style="display:none">Ver meu protocolo ➜</button>
+  </section>`);
+  const cards=[...n.querySelectorAll('.card')];let picked=false;
+  const front=(c,p)=>{c.querySelector('.front').innerHTML=`<b>${p.e}</b><strong>${p.t}</strong><small>${p.d}</small>`;c.classList.add(p.c)};
+  cards.forEach(c=>c.onclick=()=>{
+    if(picked)return;picked=true;sfx.tap();
+    cards.forEach(o=>{if(o!==c)o.classList.add('dim')});
+    front(c,{e:"🏆",t:"JACKPOT!",d:"Os 7 bônus + Presente Surpresa",c:"win"});
+    c.classList.add('chosen');
+    setTimeout(()=>{c.classList.add('flip');noise(.25,.06,1500,4000)},350);
+    setTimeout(()=>{
+      MUSIC.duck(.3,2200);sfx.open();
+      const r=c.getBoundingClientRect();confetti(180,r.left+r.width/2,r.top+r.height/2,['#fbbf24','#f59e0b','#fff','#22c55e','#ef4444']);
+      n.querySelector('#chHint').innerHTML='🎉 <b style="color:var(--gold)">Você escolheu a carta vencedora!</b> Veja o que tinha nas outras…';
+    },1000);
+    let j=0;cards.filter(o=>o!==c).forEach((o,i)=>{front(o,PRIZES[j++]);setTimeout(()=>{o.classList.add('flip');beep(260-i*20,.08,'triangle',.05)},1900+i*260)});
+    setTimeout(()=>{
+      badge('💎','Carta ganadora: JACKPOT');
+      const loot=n.querySelector('#loot');let sum=0;n.querySelector('#tot').style.display='block';
+      BONUSES.forEach((b,k)=>{
+        const el2=el(`<div class="lootc"><div class="ic">${b.e}${img(CONFIG.bonusImages[k]||'')}</div><div><b>${k<6?'Bônus '+(k+1)+': ':''}${b.t}</b><s>R$ ${b.v},00</s><em>GRÁTIS</em></div></div>`);
+        loot.appendChild(el2);
+        setTimeout(()=>{el2.classList.add('show');sfx.coin();sum+=b.v;n.querySelector('#totN').textContent='R$ '+sum;addXP(20)},300+k*380);
+      });
+      setTimeout(()=>{n.querySelector('#chGo').style.display='flex';n.querySelector('#loot').scrollIntoView({behavior:'smooth',block:'start'})},300);
+    },3700);
+  });
+  n.querySelector('#chGo').onclick=next;
+  return n;
+},
+offer(){
+  const p=profile();
+  const n=el(`<section>
+    <div class="center"><span class="kicker" style="color:var(--green);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.08)">✅ Protocolo gerado com sucesso</span>
+    <h2 style="margin-top:12px">Seu protocolo para reconquistar sua ex em <span class="hl">até 1 semana</span> está pronto!</h2>
+    <p class="sub">Perfil <b style="color:#fff">${p.name}</b> · Índice <b style="color:var(--green)">${p.score}%</b> · <b style="color:var(--gold)">🪙 ${money(S.xp)}</b></p></div>
+    ${CONFIG.vslEmbed?`<div class="video">${CONFIG.vslEmbed}</div>`
+      :CONFIG.vslVideo?`<div class="video vsl" id="vsl"><video id="vv" src="${CONFIG.vslVideo}" poster="${CONFIG.vslPoster||''}" playsinline webkit-playsinline muted autoplay preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
+        <div class="vsl-pa"><b>▶</b></div><div class="vsl-bar"><i></i></div>
+        <button class="vsl-un" type="button"><span class="ic">🔇</span><span class="tx">Seu vídeo já começou</span><b>Toque para ouvir</b></button></div>`
+      :`<div class="video"><div class="ph"><b>▶</b>Assista ao vídeo para ver como acessar<br>o seu protocolo personalizado 👇</div></div>`}
+    <a class="cta pulse" data-checkout>Quero meu protocolo personalizado!</a>
+    <div id="rest">
+
+    <div class="panel">
+      <h2 style="font-size:19px;margin-top:0">Sua rota 👇</h2>
+      <div class="tl">
+        <div class="tli"><b>Hoje</b><p>Você está aqui…</p></div>
+        <div class="tli"><b>48 horas</b><p>Ela começa a notar a sua mudança.</p></div>
+        <div class="tli"><b>5 dias</b><p>Ela volta a lembrar dos momentos bons com você.</p></div>
+        <div class="tli"><b>7 dias</b><p>O caminho para o reencontro está aberto.</p></div>
+      </div>
+    </div>
+    ${testimonialsBlock('Deslize para o lado 👉')}
+
+    <div class="panel">
+      <h2 style="font-size:19px;margin-top:0">Hoje você vai receber:</h2>
+      <ul class="list">${DELIVERABLES.map(d=>`<li>${d}</li>`).join('')}</ul>
+    </div>
+
+    <div class="panel gold">
+      <div class="center"><span class="kicker gold">🎁 Seu prêmio do baú</span><h2 style="font-size:19px">7 bônus exclusivos de presente</h2></div>
+      ${BONUSES.map((b,k)=>`<div class="bonus"><div class="ic">${b.e}${img(CONFIG.bonusImages[k]||'')}</div><div><span class="tag">DESBLOQUEADO</span><b>${k<6?'Bônus '+(k+1)+': ':''}${b.t}</b><div class="pr"><s>De R$ ${b.v},00</s> → <em>GRÁTIS</em></div><p>${b.d}</p></div></div>`).join('')}
+      <p class="center" style="margin-top:10px;font-size:14px">Todos esses bônus somam mais de <b style="color:var(--gold)">R$ 297</b> e hoje vêm <b>GRÁTIS</b> com o seu protocolo.</p>
+    </div>
+
+    <div class="price">
+      <div class="rib">✓ GARANTIA DE 60 DIAS</div>
+      <div class="old">${CONFIG.priceOld}</div>
+      <div class="new">${CONFIG.price}</div>
+      <div class="what">Protocolo da Reconquista + 7 Bônus</div>
+      <div class="once">PAGAMENTO ÚNICO — SEM MENSALIDADE NEM RENOVAÇÃO</div>
+      <a class="cta pulse" data-checkout>Começar a reconquista agora!</a>
+    </div>
+    <div class="panel center" style="border-color:rgba(239,68,68,.4)">
+      <span class="kicker">♾️ Acesso vitalício</span>
+      <p style="margin-top:10px">Pagamento único de <b>${CONFIG.price}</b> · Pix ou cartão · acesso imediato e vitalício.</p>
+    </div>
+
+    <div class="panel guar">
+      <div class="seal" style="position:relative;overflow:hidden;background:none;box-shadow:none;width:96px;height:96px"><img src="${CONFIG.guaranteeImage}" alt="Garantia de 60 dias" style="width:100%;height:100%;object-fit:contain" onerror="this.parentNode.innerHTML='<div><b>60</b>DIAS</div>';this.parentNode.removeAttribute('style')"></div>
+      <p style="font-size:14px">Você tem 60 dias completos para aplicar o Protocolo. Se, por qualquer motivo, não ficar satisfeito nesse prazo, é só mandar um e-mail ou WhatsApp e devolvemos 100% do seu dinheiro.</p>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:19px;margin-top:0">Para quem é o Protocolo?</h2>
+      <div class="for">
+        <div><b>Quem quer reconquistar o amor perdido</b>Se você quer reconquistar sua ex, este protocolo mostra o caminho.</div>
+        <div><b>Quem não sabe como recomeçar</b>Aprenda as melhores estratégias para se reconectar emocionalmente.</div>
+        <div><b>Quem precisa de um plano</b>Métodos claros e eficazes, passo a passo.</div>
+        <div><b>Quem enfrenta distância ou bloqueio</b>Como respeitar o espaço dela e quebrar barreiras emocionais sem pressionar.</div>
+        <div><b>Quem se sente perdido</b>Um passo a passo prático para começar com segurança.</div>
+        <div><b>Quem quer ser inesquecível</b>Como se destacar e tocar o coração dela.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:19px;margin-top:0">Dúvidas frequentes</h2>
+      ${FAQ.map(([q,a])=>`<div class="faq"><button>${q}<span>＋</span></button><div class="a">${a}</div></div>`).join('')}
+    </div>
+
+    ${testimonialsBlock('Depoimentos 👉')}
+    <a class="cta pulse" data-checkout>Acessar meu protocolo agora!</a>
+    <div class="badges">${S.badges.map(b=>`<span>${b}</span>`).join('')}</div>
+    <p class="foot">${CONFIG.brand} · Os resultados podem variar de pessoa para pessoa.</p>
+    </div>
+  </section>`);
+  const rest=n.querySelector('#rest');
+  if(!CONFIG.vslEmbed&&CONFIG.vslVideo) wireVSL(n);
+  else if(CONFIG.revealDelaySec>0){rest.style.display='none';n.querySelector('.cta').style.display='none';
+    setTimeout(()=>{rest.style.display='';n.querySelector('.cta').style.display='';},CONFIG.revealDelaySec*1000);}
+  wireTestimonials(n);
+  n.querySelectorAll('.faq button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));
+  wireCheckout(n);
+  const sticky=$('#sticky');sticky.querySelector('[data-price]').textContent=CONFIG.price;wireCheckout(sticky);
+  const firstCta=n.querySelector('[data-checkout]');
+  const io=new IntersectionObserver(([e])=>sticky.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0));
+  setTimeout(()=>io.observe(firstCta),300);
+  return n;
+},
+};
+
+function testimonialsBlock(title,auto){
+  const list=CONFIG.testimonials||[];if(!list.length)return '';
+  return `<div class="tst" data-auto="${auto?1:0}" style="display:none;margin-top:18px">
+    ${title?`<h2 style="font-size:19px;text-align:center">${title}</h2>`:''}
+    <div class="car">${list.map((src,k)=>`<div class="sl" data-n="${k+1}" style="min-height:0;display:none"><img src="${encodeURI(src)}" alt=""></div>`).join('')}</div>
+    <div class="dots"></div>
+  </div>`;
+}
+function wireTestimonials(root){
+  root.querySelectorAll('.tst').forEach(box=>{
+    const car=box.querySelector('.car'),dots=box.querySelector('.dots');
+    const refresh=()=>{const vis=[...car.children].filter(c=>c.style.display!=='none');box.style.display=vis.length?'block':'none';dots.innerHTML=vis.length>1?vis.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join(''):''};
+    car.querySelectorAll('img').forEach(im=>{im.onload=()=>{im.parentNode.style.display='grid';refresh()};im.onerror=()=>{const sl=im.parentNode;
+      if(CONFIG.testimonialPlaceholders){sl.innerHTML=`<div class="miss" style="padding:24px;text-align:center;color:var(--dim);font-size:13px;border:2px dashed var(--line);border-radius:12px;margin:10px;min-height:220px;display:grid;place-items:center"><div><b style="display:block;font-size:30px;margin-bottom:6px">📱</b>Depoimento ${sl.dataset.n}<br><small>images/depoimentos/depoimento-${sl.dataset.n}.webp</small></div></div>`;sl.style.display='block';refresh()}else sl.remove()}});
+    if(box.dataset.auto==='1'){let i=0;const iv=setInterval(()=>{if(!document.body.contains(box)){clearInterval(iv);return}const vis=[...car.children].filter(c=>c.style.display!=='none');if(vis.length<2)return;i=(i+1)%vis.length;car.scrollTo({left:vis[i].offsetLeft-car.offsetLeft-16,behavior:'smooth'})},1400)}
+    car.addEventListener('scroll',()=>{const f=[...car.children].find(c=>c.style.display!=='none');if(!f)return;const k=Math.round(car.scrollLeft/(f.offsetWidth+12));dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))});
+  });
+}
+/* ---------- VSL: player próprio + métricas ----------
+   Eventos no Pixel (trackCustom): VSLView, VSLPlaySound, VSLProgress {pct:10..100}, VSLPitch, VSLComplete.
+   Cada evento dispara uma vez por pessoa (lembra no aparelho). Se CONFIG.vslMetricsUrl estiver preenchido,
+   também envia {ev, pct, t, sid, utm...} por POST (sendBeacon). */
+function wireVSL(n){
+  const box=n.querySelector('#vsl'),v=n.querySelector('#vv'),bar=n.querySelector('.vsl-bar i'),un=n.querySelector('.vsl-un'),
+        rest=n.querySelector('#rest'),cta=n.querySelector('.cta');
+  const LS=k=>{try{return localStorage.getItem('prq_vsl_'+k)}catch(e){return null}}, SS=(k,x)=>{try{localStorage.setItem('prq_vsl_'+k,x)}catch(e){}};
+  const sid=LS('sid')||(()=>{const s=Date.now().toString(36)+Math.random().toString(36).slice(2,7);SS('sid',s);return s})();
+  const sent=new Set((LS('ev')||'').split(',').filter(Boolean));
+  const utm={};new URLSearchParams(location.search).forEach((x,k)=>{if(/^utm_|^src$|^fbclid$/.test(k))utm[k]=x});
+  const ev=(name,data={},once=true)=>{
+    const key=name+(data.pct!=null?data.pct:'');if(once&&sent.has(key))return;sent.add(key);SS('ev',[...sent].join(','));
+    try{window.fbq&&fbq('trackCustom',name,{...data,video:'vsl_br_v1'})}catch(e){}
+    try{(window.dataLayer=window.dataLayer||[]).push({event:name,...data})}catch(e){}
+    if(CONFIG.vslMetricsUrl){try{navigator.sendBeacon(CONFIG.vslMetricsUrl,JSON.stringify({ev:name,...data,sid,t:Math.round(v.currentTime),ts:Date.now(),...utm}))}catch(e){}}
+  };
+  // oferta escondida até o vídeo chegar no preço (ou se a pessoa já chegou antes)
+  let revealed=!(CONFIG.vslRevealAt>0)||LS('rev')==='1';
+  const reveal=()=>{if(revealed&&rest.style.display!=='none')return;revealed=true;SS('rev','1');rest.style.display='';cta.style.display='';ev('VSLPitch',{t:Math.round(v.currentTime)})};
+  if(!revealed){rest.style.display='none';cta.style.display='none'}
+  ev('VSLView',{},false);
+  // começa mudo (autoplay permitido); ao tocar: liga o som do início (ou de onde parou)
+  const saved=+LS('t')||0;
+  if(saved>10){un.querySelector('.tx').textContent='Você já começou a assistir';un.querySelector('b').textContent='Toque para continuar'}
+  let sound=false,maxT=0;
+  un.onclick=e=>{e.stopPropagation();sound=true;un.remove();
+    try{MUSIC.stop()}catch(_){}
+    const d=v.duration,alvo=saved>10&&(!(d>0)||saved<d-5)?saved:0;maxT=alvo;v.currentTime=alvo;
+    v.muted=false;v.play().catch(()=>{});box.classList.remove('paused');
+    ev('VSLPlaySound',{resume:saved>10?1:0})};
+  // toque no vídeo = pausa / continua (sem barra de controle, sem pular)
+  box.onclick=()=>{if(!sound)return un.click();if(v.paused){v.play().catch(()=>{});box.classList.remove('paused')}else{v.pause();box.classList.add('paused')}};
+  v.addEventListener('seeking',()=>{if(sound&&v.currentTime>maxT+1.5)v.currentTime=maxT});
+  let lastSave=0;
+  v.addEventListener('timeupdate',()=>{
+    if(!sound)return;const t=v.currentTime,d=v.duration||1;
+    if(t>maxT)maxT=t;
+    bar.style.width=(Math.sqrt(Math.min(1,t/d))*100).toFixed(1)+'%'; // barra "rápida" no começo
+    if(t-lastSave>2||t<lastSave){lastSave=t;SS('t',Math.floor(t))}
+    [10,25,50,75,90].forEach(p=>{if(t/d*100>=p)ev('VSLProgress',{pct:p})});
+    if(!revealed&&t>=CONFIG.vslRevealAt)reveal();
+  });
+  v.addEventListener('ended',()=>{ev('VSLProgress',{pct:100});ev('VSLComplete');SS('t',0);reveal();box.classList.add('paused')});
+  v.addEventListener('error',()=>{rest.style.display='';cta.style.display='';revealed=true}); // se o vídeo falhar, nunca esconder a oferta
+  // se a pessoa sair da aba, pausa (e retoma ao voltar)
+  document.addEventListener('visibilitychange',()=>{if(!sound||!v.isConnected)return;if(document.hidden){v.pause()}else if(!box.classList.contains('paused')){v.play().catch(()=>{})}});
+}
+
+function wireCheckout(root){root.querySelectorAll('[data-checkout]').forEach(a=>{a.href=checkoutHref();a.target='_top';a.onclick=()=>track('checkout')})}
+
+function startMission(){
+  const box=$('#screens');box.innerHTML='';
+  const n=el(`<section class="screen on center" style="padding-top:22vh">
+    <div class="hero-badge" style="width:80px;height:80px;font-size:38px">🎮</div>
+    <h2 style="margin-top:18px">Preparando sua missão…</h2>
+    <p class="sub" id="ldTx">Carregando seu diagnóstico personalizado</p>
+    <div class="stat" style="max-width:280px;margin:18px auto 0"><div class="bar" style="height:10px"><i id="ldB" style="background:linear-gradient(90deg,var(--red),var(--gold));transition:width 2.4s cubic-bezier(.4,0,.2,1)"></i></div></div>
+    <p class="counter" style="margin-top:14px">🪙 Você ganha reais a cada resposta</p>
+  </section>`);
+  box.appendChild(n);sfx.question();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>n.querySelector('#ldB').style.width='100%'));
+  setTimeout(()=>{n.querySelector('#ldTx').textContent='Pronto! Começando o nível 1';sfx.coin()},1700);
+  setTimeout(()=>{buildHud();$('#hud').classList.remove('hide');next();setTimeout(()=>addXP(25,$('#xpChip')),600)},2700);
+}
+
+/* ---------- perfil personalizado ---------- */
+function profile(){
+  const t=S.ans.tiempo??1, m=S.ans.motivo??3;
+  const base=[91,88,83,77][t];
+  const adj=[0,-4,-2,-1,3][m];
+  const score=Math.max(70,Math.min(94,base+adj));
+  const P=[
+    {icon:"🌪️",name:"O Desgastado",text:"A relação não terminou por falta de amor, e sim por desgaste. Isso é bom: o sentimento continua ali, só está coberto pelas brigas. Seu protocolo começa limpando essa imagem negativa."},
+    {icon:"🔥",name:"O Arrependido",text:"Você cometeu um erro, e ela está se protegendo. Insistir em pedidos de desculpa só reforça a dor. Seu protocolo usa a Desculpa Invisível para reconstruir a confiança sem pressão."},
+    {icon:"🧊",name:"O Apagão Emocional",text:"Quando ela diz que 'não sente mais o mesmo', o lado emocional dela está desligado, não morto. Seu protocolo foca em reacender essa faísca com os estímulos certos."},
+    {icon:"🌫️",name:"O Desnorteado",text:"Não saber por que ela foi embora é o que mais dói. Seu protocolo começa mostrando os sinais que ela deixou e o que realmente aconteceu na cabeça dela."},
+    {icon:"🔙",name:"O Que Soltou",text:"Foi você quem terminou, e isso pode ser uma vantagem: quando o término vem de você, muitas vezes ainda existe carinho do lado dela. Seu protocolo te mostra como voltar sem parecer inseguro."},
+  ][m];
+  const tt=["Menos de uma semana: a janela está totalmente aberta.","Entre 1 e 4 semanas: o momento ideal para agir.","Entre 1 e 3 meses: ainda existe memória emocional forte, mas é preciso agir já.","Mais de 3 meses: o caminho é mais longo, mas seu protocolo está ajustado para isso."][t];
+  return {...P,score,text:P.text+' <br><br><b>⏱️ '+tt+'</b>',s1:Math.min(95,score-6+(m===4?6:0)),s2:[94,82,64,48][t]};
+}
+
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden)AC&&AC.suspend();else if(S.sound)AC&&AC.resume()}catch(e){}});
+go(0);
+</script>
+</body>
+</html>

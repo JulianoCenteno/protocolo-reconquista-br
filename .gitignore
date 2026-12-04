@@ -1,0 +1,11 @@
+node_modules/
+package-lock.json
+# material bruto da VSL fica só no computador (vídeos, áudios, imagens); versiona só scripts e roteiros
+vsl/*
+!vsl/*.js
+!vsl/*.md
+!vsl/*.json
+!vsl/roteiro.txt
+ebooks-src/out-*.html
+vsl/_palavras.json
+vsl/vsl_protocolo_*.json
