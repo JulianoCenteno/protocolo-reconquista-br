@@ -155,8 +155,11 @@ h2{font-size:23px;font-weight:800;margin:12px 0 8px}
 /* testimonials carousel */
 .car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:14px -16px 0;padding-left:16px;scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
-.car .sl{flex:0 0 78%;scroll-snap-align:center;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);min-height:240px;position:relative;display:grid;place-items:center}
-.car .sl img{width:100%;height:auto}
+/* cards adaptativos: todos com a mesma altura; a largura acompanha a proporção de cada imagem (nada corta, nada fica gigante) */
+.car{--tst-h:min(60vh,500px);align-items:center}
+.car .sl{flex:0 0 auto;max-width:86%;scroll-snap-align:center;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);position:relative;display:grid;place-items:center}
+.car .sl img{display:block;width:auto;height:auto;max-height:var(--tst-h);max-width:100%}
+.car .sl:has(.miss){flex-basis:78%;min-height:240px}
 .car .sl .miss{padding:20px;text-align:center;color:var(--dim);font-size:13px}
 .car .sl .miss b{display:block;font-size:30px;margin-bottom:6px}
 .dots{display:flex;justify-content:center;gap:6px}
@@ -957,7 +960,7 @@ function wireTestimonials(root){
       if(e<exts.length){im.dataset.e=e;im.src=sl.dataset.base+'.'+exts[e];return} // tenta a próxima extensão
       if(CONFIG.testimonialPlaceholders){sl.innerHTML=`<div class="miss" style="padding:24px;text-align:center;color:var(--dim);font-size:13px;border:2px dashed var(--line);border-radius:12px;margin:10px;min-height:220px;display:grid;place-items:center"><div><b style="display:block;font-size:30px;margin-bottom:6px">📱</b><b style="font-size:16px;color:var(--txt)">Depoimento ${sl.dataset.n}</b><small style="display:block;margin-top:6px">images/depoimentos/depoimento-${sl.dataset.n}.jpg</small></div></div>`;sl.style.display='block';refresh()}else sl.remove()}});
     if(box.dataset.auto==='1'){let i=0;const iv=setInterval(()=>{if(!document.body.contains(box)){clearInterval(iv);return}const vis=[...car.children].filter(c=>c.style.display!=='none');if(vis.length<2)return;i=(i+1)%vis.length;car.scrollTo({left:vis[i].offsetLeft-car.offsetLeft-16,behavior:'smooth'})},1400)}
-    car.addEventListener('scroll',()=>{const f=[...car.children].find(c=>c.style.display!=='none');if(!f)return;const k=Math.round(car.scrollLeft/(f.offsetWidth+12));dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))});
+    car.addEventListener('scroll',()=>{const vis=[...car.children].filter(c=>c.style.display!=='none');if(!vis.length)return;const meio=car.scrollLeft+car.clientWidth/2;let k=0,best=1e9;vis.forEach((c,j)=>{const d=Math.abs(c.offsetLeft-car.offsetLeft+c.offsetWidth/2-meio);if(d<best){best=d;k=j}});dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))});
   });
 }
 /* ---------- VSL: player próprio + métricas ----------
