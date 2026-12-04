@@ -1,0 +1,106 @@
+{
+ "voz": "voz/c11_v1.mp3",
+ "roteiro": "c11_roteiro.txt",
+ "saida": "criativo11_pare_de_rolar.mp4",
+ "segurar_fim": 1.3,
+ "musicas": {
+  "suspense": {
+   "arquivo": "../../vsl/musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.15
+  },
+  "vitoria": {
+   "arquivo": "../../vsl/musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.13
+  }
+ },
+ "frase_virada": "",
+ "frase_vitoria": "Antes de dar",
+ "particulas": false,
+ "overlays": {
+  "g": {
+   "preset": "janela",
+   "titulo": "",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "PARE",
+     120,
+     "0xFF3B3B"
+    ],
+    [
+     "DE ROLAR",
+     100
+    ],
+    [
+     "terminaram faz pouco tempo?",
+     46
+    ]
+   ],
+   "y": 180,
+   "t0": 0.0,
+   "pisca": true
+  },
+  "r": {
+   "preset": "etiqueta",
+   "texto": "TENTAR RESOLVER TUDO DE UMA VEZ",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "c": {
+   "preset": "etiqueta",
+   "texto": "SÓ CONFIRMA QUE TERMINAR FOI CERTO",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE EM SAIBA MAIS",
+   "sub": "Diagnóstico grátis · 1 minuto",
+   "y": 1540
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "../ilustrado/imagens/c1_01.png",
+    "modo": "in_flash",
+    "overlays": [
+     "g"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo11_pare_de_rolar_2.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "r"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo11_pare_de_rolar_3.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "c"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_07_quiz.png",
+    "modo": "in",
+    "overlays": [
+     "cta"
+    ]
+   }
+  ]
+ ]
+}

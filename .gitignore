@@ -19,3 +19,7 @@ anuncios/novos/*
 !anuncios/novos/*.txt
 !anuncios/novos/*.json
 anuncios/novos/criativo*_*.json
+anuncios/curtos/*
+!anuncios/curtos/*.txt
+!anuncios/curtos/cfg_*.json
+!anuncios/curtos/montar_curtos.py

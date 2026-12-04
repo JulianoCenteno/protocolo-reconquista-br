@@ -1,0 +1,126 @@
+{
+ "voz": "voz/c10_v1.mp3",
+ "roteiro": "c10_roteiro.txt",
+ "saida": "criativo10_qual_seu_caso.mp4",
+ "segurar_fim": 1.3,
+ "musicas": {
+  "suspense": {
+   "arquivo": "../../vsl/musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.15
+  },
+  "vitoria": {
+   "arquivo": "../../vsl/musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.13
+  }
+ },
+ "frase_virada": "",
+ "frase_vitoria": "Responde seis",
+ "particulas": false,
+ "overlays": {
+  "g": {
+   "preset": "janela",
+   "titulo": "",
+   "cor": "0xFFC93C",
+   "linhas": [
+    [
+     "QUAL É O",
+     80
+    ],
+    [
+     "SEU CASO?",
+     100,
+     "0xFFC93C"
+    ],
+    [
+     "visualiza e não responde",
+     46
+    ],
+    [
+     "demora horas · responde seco",
+     46
+    ]
+   ],
+   "y": 180,
+   "t0": 0.0,
+   "pisca": false
+  },
+  "f": {
+   "preset": "etiqueta",
+   "texto": "CADA FASE, UM PASSO DIFERENTE",
+   "cor": "0xFFC93C",
+   "cor_texto": "0xFFE29A",
+   "y": 150
+  },
+  "e": {
+   "preset": "etiqueta",
+   "texto": "CERTO NA FASE ERRADA = AFASTA",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE EM SAIBA MAIS",
+   "sub": "Grátis · 6 perguntas",
+   "y": 1540
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "../ilustrado/imagens/c1_05.png",
+    "modo": "in",
+    "overlays": [
+     "g"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_06a.png",
+    "modo": "in",
+    "overlays": [
+     "f"
+    ],
+    "frac": 0.34
+   },
+   {
+    "img": "../ilustrado/imagens/c1_06b.png",
+    "modo": "in",
+    "overlays": [
+     "f"
+    ],
+    "frac": 0.33
+   },
+   {
+    "img": "../ilustrado/imagens/c1_06c.png",
+    "modo": "in",
+    "overlays": [
+     "f"
+    ],
+    "frac": 0.33
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo10_qual_seu_caso_3.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "e"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_07_quiz.png",
+    "modo": "in",
+    "overlays": [
+     "cta"
+    ]
+   }
+  ]
+ ]
+}

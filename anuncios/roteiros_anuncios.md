@@ -108,3 +108,15 @@ Reaproveitam o casal ilustrado e as cenas realistas animadas no Flow; narração
 | 6 | criativo6_duas_mensagens.mp4 | ilustrado | "Existem duas mensagens quase iguais…" (errada × certa na tela) | 38 s |
 | 7 | criativo7_pediu_espaco.mp4 | ilustrado + realista | "Se ela disse que precisa de espaço… não faça isso." | 38 s |
 Roteiros: `anuncios/novos/c5_roteiro.txt`, `c6_roteiro.txt`, `c7_roteiro.txt`.
+
+---
+
+## Lote 3 — curtos de alto CTR (04/12/2026, pasta `anuncios/curtos/`)
+Ganchos de curiosidade/interrupção (sem promessa de volta, sem depoimento), 17–22 s, CTA para o diagnóstico grátis.
+| # | Arquivo | Gancho na tela | Duração |
+|---|---|---|---|
+| 8 | criativo8_2h_da_manha.mp4 | "POV: 2H DA MANHÃ" (narração sem a palavra POV: a voz soletrava) | 19 s |
+| 9 | criativo9_nao_manda.mp4 | "NÃO MANDE “oi, sumida”" | 18 s |
+| 10 | criativo10_qual_seu_caso.mp4 | "QUAL É O SEU CASO? visualiza e não responde · demora horas · responde seco" | 22 s |
+| 11 | criativo11_pare_de_rolar.mp4 | "PARE DE ROLAR — terminaram faz pouco tempo?" | 22 s |
+Montagem: `python anuncios/curtos/montar_curtos.py` (gera config, mede as cenas e ajusta os clipes).

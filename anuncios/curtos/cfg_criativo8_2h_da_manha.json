@@ -1,0 +1,119 @@
+{
+ "voz": "voz/c8c_v1.mp3",
+ "roteiro": "c8_roteiro.txt",
+ "saida": "criativo8_2h_da_manha.mp4",
+ "segurar_fim": 1.3,
+ "musicas": {
+  "suspense": {
+   "arquivo": "../../vsl/musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.15
+  },
+  "vitoria": {
+   "arquivo": "../../vsl/musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.13
+  }
+ },
+ "frase_virada": "",
+ "frase_vitoria": "Faz o diagnóstico",
+ "particulas": false,
+ "overlays": {
+  "g": {
+   "preset": "janela",
+   "titulo": "",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "POV:",
+     70,
+     "0xFFC93C"
+    ],
+    [
+     "2H DA MANHÃ",
+     110
+    ],
+    [
+     "abriu a conversa dela de novo",
+     44
+    ]
+   ],
+   "y": 180,
+   "t0": 0.0,
+   "pisca": true
+  },
+  "d": {
+   "preset": "etiqueta",
+   "texto": "DIGITOU. APAGOU. DIGITOU.",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "p": {
+   "preset": "janela",
+   "titulo": "",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "PARA.",
+     120,
+     "0xFF3B3B"
+    ],
+    [
+     "vai te aproximar ou te afastar?",
+     44
+    ]
+   ],
+   "y": 180,
+   "t0": 0.0,
+   "pisca": false
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE EM SAIBA MAIS",
+   "sub": "Diagnóstico grátis · 1 minuto",
+   "y": 1540
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "clips/criativo8_2h_da_manha_1.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "g"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo8_2h_da_manha_2.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "d"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo8_2h_da_manha_3.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "p"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_07_quiz.png",
+    "modo": "in",
+    "overlays": [
+     "cta"
+    ]
+   }
+  ]
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "voz": "voz/c9_v1.mp3",
+ "roteiro": "c9_roteiro.txt",
+ "saida": "criativo9_nao_manda.mp4",
+ "segurar_fim": 1.3,
+ "musicas": {
+  "suspense": {
+   "arquivo": "../../vsl/musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.15
+  },
+  "vitoria": {
+   "arquivo": "../../vsl/musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.13
+  }
+ },
+ "frase_virada": "",
+ "frase_vitoria": "Existe um jeito",
+ "particulas": false,
+ "overlays": {
+  "g": {
+   "preset": "janela",
+   "titulo": "",
+   "cor": "0xFF3B3B",
+   "linhas": [
+    [
+     "NÃO MANDE",
+     100,
+     "0xFF3B3B"
+    ],
+    [
+     "“oi, sumida”",
+     90
+    ]
+   ],
+   "y": 180,
+   "t0": 0.0,
+   "pisca": true
+  },
+  "f": {
+   "preset": "etiqueta",
+   "texto": "A QUE MAIS FAZ ELA SE FECHAR",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "j": {
+   "preset": "etiqueta",
+   "texto": "DEPENDE DA FASE DELA",
+   "cor": "0xFFC93C",
+   "cor_texto": "0xFFE29A",
+   "y": 150
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE EM SAIBA MAIS",
+   "sub": "Descubra a fase dela · 1 minuto",
+   "y": 1540
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "clips/criativo9_nao_manda_1.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "g"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_06b.png",
+    "modo": "soco",
+    "overlays": [
+     "f"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "clips/criativo9_nao_manda_3.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "j"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../ilustrado/imagens/c1_07_quiz.png",
+    "modo": "in",
+    "overlays": [
+     "cta"
+    ]
+   }
+  ]
+ ]
+}
