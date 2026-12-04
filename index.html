@@ -373,19 +373,13 @@ const CONFIG = {
     "images/quiz-source/dolor-3-miedo.webp",
     "images/quiz-source/dolor-4-feliz.webp",
   ],
-  // Depoimentos: suba as imagens na pasta images/depoimentos/ com estes nomes.
-  // As que não existirem somem sozinhas. Você pode adicionar ou tirar linhas.
-  // true = mostra quadros "Depoimento N" onde faltam imagens (para ver onde vão).
-  // Mude para false quando subir as imagens.
+  // Depoimentos: suba as imagens na pasta images/depoimentos/ com os nomes
+  // depoimento-01, depoimento-02 … depoimento-10 (.jpg, .jpeg, .png ou .webp — qualquer um serve).
+  // true = mostra quadros "Depoimento 01" onde ainda falta imagem (para ver onde vão).
+  // Mude para false quando subir as imagens: os que faltarem somem sozinhos.
   testimonialPlaceholders: true,
-  testimonials: [
-    "images/depoimentos/depoimento-1.webp",
-    "images/depoimentos/depoimento-2.webp",
-    "images/depoimentos/depoimento-3.webp",
-    "images/depoimentos/depoimento-4.webp",
-    "images/depoimentos/depoimento-5.webp",
-    "images/depoimentos/depoimento-6.webp",
-  ],
+  testimonials: Array.from({length:10},(_,k)=>`images/depoimentos/depoimento-${String(k+1).padStart(2,'0')}`),
+  testimonialExts: ["jpg","jpeg","png","webp"],
   goalImage: "images/quiz-source/analisis.webp",
   guaranteeImage: "images/quiz-source/garantia.webp",
   bonusImages: [1,2,3,4,5,6,7].map(n=>`images/bonos/bono-${n}.webp`),
@@ -948,7 +942,7 @@ function testimonialsBlock(title,auto){
   const list=CONFIG.testimonials||[];if(!list.length)return '';
   return `<div class="tst" data-auto="${auto?1:0}" style="display:none;margin-top:18px">
     ${title?`<h2 style="font-size:19px;text-align:center">${title}</h2>`:''}
-    <div class="car">${list.map((src,k)=>`<div class="sl" data-n="${k+1}" style="min-height:0;display:none"><img src="${encodeURI(src)}" alt=""></div>`).join('')}</div>
+    <div class="car">${list.map((src,k)=>`<div class="sl" data-n="${String(k+1).padStart(2,'0')}" data-base="${encodeURI(src)}" style="min-height:0;display:none"><img src="${encodeURI(src)}.${(CONFIG.testimonialExts||['jpg'])[0]}" alt="Depoimento ${k+1}" data-e="0"></div>`).join('')}</div>
     <div class="dots"></div>
   </div>`;
 }
@@ -956,8 +950,10 @@ function wireTestimonials(root){
   root.querySelectorAll('.tst').forEach(box=>{
     const car=box.querySelector('.car'),dots=box.querySelector('.dots');
     const refresh=()=>{const vis=[...car.children].filter(c=>c.style.display!=='none');box.style.display=vis.length?'block':'none';dots.innerHTML=vis.length>1?vis.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join(''):''};
-    car.querySelectorAll('img').forEach(im=>{im.onload=()=>{im.parentNode.style.display='grid';refresh()};im.onerror=()=>{const sl=im.parentNode;
-      if(CONFIG.testimonialPlaceholders){sl.innerHTML=`<div class="miss" style="padding:24px;text-align:center;color:var(--dim);font-size:13px;border:2px dashed var(--line);border-radius:12px;margin:10px;min-height:220px;display:grid;place-items:center"><div><b style="display:block;font-size:30px;margin-bottom:6px">📱</b>Depoimento ${sl.dataset.n}<br><small>images/depoimentos/depoimento-${sl.dataset.n}.webp</small></div></div>`;sl.style.display='block';refresh()}else sl.remove()}});
+    const exts=CONFIG.testimonialExts||['jpg'];
+    car.querySelectorAll('img').forEach(im=>{im.onload=()=>{im.parentNode.style.display='grid';refresh()};im.onerror=()=>{const sl=im.parentNode,e=+im.dataset.e+1;
+      if(e<exts.length){im.dataset.e=e;im.src=sl.dataset.base+'.'+exts[e];return} // tenta a próxima extensão
+      if(CONFIG.testimonialPlaceholders){sl.innerHTML=`<div class="miss" style="padding:24px;text-align:center;color:var(--dim);font-size:13px;border:2px dashed var(--line);border-radius:12px;margin:10px;min-height:220px;display:grid;place-items:center"><div><b style="display:block;font-size:30px;margin-bottom:6px">📱</b><b style="font-size:16px;color:var(--txt)">Depoimento ${sl.dataset.n}</b><small style="display:block;margin-top:6px">images/depoimentos/depoimento-${sl.dataset.n}.jpg</small></div></div>`;sl.style.display='block';refresh()}else sl.remove()}});
     if(box.dataset.auto==='1'){let i=0;const iv=setInterval(()=>{if(!document.body.contains(box)){clearInterval(iv);return}const vis=[...car.children].filter(c=>c.style.display!=='none');if(vis.length<2)return;i=(i+1)%vis.length;car.scrollTo({left:vis[i].offsetLeft-car.offsetLeft-16,behavior:'smooth'})},1400)}
     car.addEventListener('scroll',()=>{const f=[...car.children].find(c=>c.style.display!=='none');if(!f)return;const k=Math.round(car.scrollLeft/(f.offsetWidth+12));dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))});
   });
