@@ -133,6 +133,14 @@ h2{font-size:23px;font-weight:800;margin:12px 0 8px}
 .hero-logo::before{content:"";position:absolute;inset:-30px;background:radial-gradient(circle,rgba(239,68,68,.42) 0%,rgba(239,68,68,.14) 40%,transparent 70%);animation:glow 3s ease-in-out infinite}
 .hero-logo img{position:relative;width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(239,68,68,.45)) drop-shadow(0 8px 18px rgba(0,0,0,.7));animation:float 3.2s ease-in-out infinite}
 @keyframes glow{50%{opacity:.65;transform:scale(1.08)}}
+.hero-logo.mini{width:96px;height:84px;margin:6px auto 4px}
+.hero-logo.mini img{width:84px;height:84px}
+.intro-teste h1{font-size:27px;margin:10px 0 6px}
+.intro-teste .sub{margin:0 auto}
+.q1{margin-top:16px;padding:14px 12px 4px;border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(255,255,255,.03);text-align:left}
+.q1 h2{font-size:18px;margin:6px 0 0;text-align:left}
+.q1 .opts{margin-top:12px}
+.q1-tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
 .perk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:11px;color:var(--mute);font-weight:600}
 .perk b{display:block;font-size:20px;margin-bottom:2px}
@@ -683,22 +691,30 @@ function onPick(st,btn,idx,all){
 /* ===================== RENDERERS ===================== */
 const R={
 intro(){
-  const n=el(`<section class="center">
-    <div class="hero-logo"><img src="${CONFIG.logo}" alt="Protocolo da Reconquista" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❤️‍🔥',style:'font-size:70px'}))"></div>
-    <div style="margin-top:18px"><span class="kicker">🎮 Missão Reconquista · 6 níveis</span></div>
-    <h1>Quer saber o que <span class="hl">ela realmente quer</span> para voltar com você… mas que <span class="u">nunca vai admitir</span>?</h1>
-    <p class="sub">Responda 6 perguntas, ganhe <b style="color:var(--gold)">reais</b> em cada nível e desbloqueie o seu <b style="color:#fff">Protocolo Personalizado</b> + um baú com 7 recompensas.</p>
-    <div class="perks">
-      <div class="perk"><b>🪙</b>Ganhe reais</div>
-      <div class="perk"><b>🧩</b>Diagnóstico pessoal</div>
-      <div class="perk"><b>🎁</b>7 recompensas</div>
+  // First screen = first question of the test (no "Yes/No" step before it): matches the ad "free test, 1 minute"
+  const q1=STEPS.find(s=>s.id==='tiempo');
+  const n=el(`<section class="center intro-teste">
+    <div class="hero-logo mini"><img src="${CONFIG.logo}" alt="Protocolo da Reconquista" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❤️‍🔥',style:'font-size:46px'}))"></div>
+    <div><span class="kicker">✅ Teste gratuito · 1 minuto</span></div>
+    <h1>Em que fase <span class="hl">sua ex</span> está agora?</h1>
+    <p class="sub">Responda 6 perguntas rápidas e descubra o que ela está sentindo, e o que você deve <b style="color:#fff">(e não deve)</b> fazer agora.</p>
+    <div class="q1">
+      <div class="q1-tag">Pergunta 1 de 6</div>
+      <h2>${q1.title}</h2>
+      <div class="opts">${q1.opts.map(([e,t])=>`<button class="opt"><span class="em">${e}</span><span class="tx">${t}</span></button>`).join('')}</div>
     </div>
-    <div class="opts yn"><button class="opt"><span class="tx">👍 Sim</span></button><button class="opt"><span class="tx">👎 Não</span></button></div>
-    <p class="safe">🔒 Suas respostas são anônimas e totalmente confidenciais.</p>
-    <p class="counter" style="margin-top:6px;font-size:12px">🎧 Aumente o volume: esta experiência tem música e som</p>
-    <p class="counter" style="margin-top:10px">🔥 <b>${CONFIG.socialCount.toLocaleString('pt-BR')}</b> homens já completaram a missão</p>
+    <p class="safe">🔒 Anônimo e confidencial · resultado na hora</p>
+    <p class="counter" style="margin-top:8px">🔥 <b>${CONFIG.socialCount.toLocaleString('pt-BR')}</b> homens já fizeram o teste</p>
   </section>`);
-  n.querySelectorAll('.opt').forEach((b,k)=>b.onclick=()=>{S.ans.intro=k;try{window.funil&&funil('answer','intro',k?'Não':'Sim')}catch(e){}b.classList.add('pick');sfx.pick();sfx.whoosh();if(S.sound)MUSIC.start();setTimeout(startMission,500)});
+  const all=[...n.querySelectorAll('.opt')];
+  all.forEach((b,k)=>b.onclick=()=>{
+    if(b.dataset.lock)return;all.forEach(x=>{x.dataset.lock=1;if(x!==b)x.classList.add('fade')});
+    S.ans.intro=0;S.ans.tiempo=k;
+    try{window.funil&&(funil('answer','intro','Sim'),funil('step','tiempo'),funil('answer','tiempo',q1.opts[k][1]))}catch(e){}
+    try{window.fbq&&fbq('trackCustom','QuizStep',{step:'tiempo'})}catch(e){}
+    b.classList.add('pick');sfx.pick();sfx.whoosh();if(S.sound)MUSIC.start();
+    setTimeout(()=>startMission(true),450);
+  });
   return n;
 },
 q(st,i){
@@ -1033,17 +1049,22 @@ function wireVSL(n){
 
 function wireCheckout(root){root.querySelectorAll('[data-checkout]').forEach(a=>{a.href=checkoutHref();a.target='_top';a.onclick=()=>track('checkout')})}
 
-function startMission(){
+function startMission(fast){
   const box=$('#screens');box.innerHTML='';
   const n=el(`<section class="screen on center" style="padding-top:22vh">
     <div class="hero-badge" style="width:80px;height:80px;font-size:38px">🎮</div>
-    <h2 style="margin-top:18px">Preparando sua missão…</h2>
-    <p class="sub" id="ldTx">Carregando seu diagnóstico personalizado</p>
-    <div class="stat" style="max-width:280px;margin:18px auto 0"><div class="bar" style="height:10px"><i id="ldB" style="background:linear-gradient(90deg,var(--red),var(--gold));transition:width 2.4s cubic-bezier(.4,0,.2,1)"></i></div></div>
+    <h2 style="margin-top:18px">${fast?'Boa! Registrando sua resposta…':'Preparando sua missão…'}</h2>
+    <p class="sub" id="ldTx">${fast?'Montando seu diagnóstico':'Carregando seu diagnóstico personalizado'}</p>
+    <div class="stat" style="max-width:280px;margin:18px auto 0"><div class="bar" style="height:10px"><i id="ldB" style="background:linear-gradient(90deg,var(--red),var(--gold));transition:width ${fast?1.2:2.4}s cubic-bezier(.4,0,.2,1)"></i></div></div>
     <p class="counter" style="margin-top:14px">🪙 Você ganha reais a cada resposta</p>
   </section>`);
   box.appendChild(n);sfx.question();
   requestAnimationFrame(()=>requestAnimationFrame(()=>n.querySelector('#ldB').style.width='100%'));
+  if(fast){
+    setTimeout(()=>{n.querySelector('#ldTx').textContent='Pronto! Indo para a pergunta 2';sfx.coin()},900);
+    setTimeout(()=>{const q1=STEPS[1];buildHud();$('#hud').classList.remove('hide');go(2);setTimeout(()=>{addXP(25+(q1.xp||0),$('#xpChip'));if(q1.badge)badge(...q1.badge)},600)},1500);
+    return;
+  }
   setTimeout(()=>{n.querySelector('#ldTx').textContent='Pronto! Começando o nível 1';sfx.coin()},1700);
   setTimeout(()=>{buildHud();$('#hud').classList.remove('hide');next();setTimeout(()=>addXP(25,$('#xpChip')),600)},2700);
 }
