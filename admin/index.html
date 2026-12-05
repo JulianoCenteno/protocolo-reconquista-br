@@ -46,6 +46,9 @@ tr.sec td{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacin
 .err{color:var(--red);min-height:20px}
 .note{font-size:12px;color:var(--mut);margin-top:8px}
 .scroll{overflow-x:auto}
+.fv{overflow-x:auto;margin:0 -4px}
+.fv svg{display:block;width:100%;min-width:720px;height:auto}
+.fv text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .hide{display:none}
 </style>
 </head>
@@ -73,6 +76,12 @@ tr.sec td{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacin
     </div>
 
     <div class="kpis" id="kpis"></div>
+
+    <div class="card">
+      <h2>Visão geral do funil</h2>
+      <div class="fv" id="fvis"></div>
+      <p class="note">A altura de cada faixa acompanha quantas pessoas chegaram ali. Embaixo de cada número: quantos % passaram da etapa anterior.</p>
+    </div>
 
     <div class="card">
       <h2>Funil: onde as pessoas param</h2>
@@ -168,6 +177,16 @@ function render(d){
   const v=(ev,et)=>N[ev+'|'+et]||0;
   const ini=v('step','intro'), q1=v('step','tiempo'), of=v('step','oferta'), ck=v('checkout','oferta'), comp=v('step','upsell');
 
+  desenharFunil([
+    ['Abriram','a página',ini,'👤'],
+    ['Quiz','começaram',q1,'❓'],
+    ['Diagnóstico','viram o resultado',v('step','resultado'),'🧩'],
+    ['Vídeo','chegaram na VSL',of,'▶'],
+    ['Preço','viram a oferta',v('vsl','VSLPitch'),'💲'],
+    ['Checkout','clicaram em comprar',ck,'🛒'],
+    ['Compra','pagaram (estimado)',comp,'✓'],
+  ]);
+
   $('#kpis').innerHTML=[
     ['Abriram a página',ini,''],
     ['Começaram o quiz',q1,pct(q1,ini)+' de quem abriu'],
@@ -209,6 +228,34 @@ function render(d){
   const ds=d.dias||[];
   $('#dias').innerHTML='<tr><th>Dia</th><th>Abriram</th><th>Clicaram em comprar</th><th>Taxa</th></tr>'+
     (ds.length?ds.slice().reverse().map(x=>`<tr><td>${new Date(x.dia+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}</td><td>${fmt(x.entraram)}</td><td>${fmt(x.checkout)}</td><td>${pct(x.checkout,x.entraram)}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">Sem dados no período.</td></tr>');
+}
+
+// Colored funnel: each stage is a trapezoid whose height follows the number of people
+function desenharFunil(E){
+  const W=1000,H=380,cy=H/2,x0=70,x1=W-110,seg=(x1-x0)/E.length,maxH=340,minH=172;
+  const cores=[['#f9c74f','#f3a712'],['#90d5d2','#5bb8b4'],['#4fb0e0','#2b8cc4'],['#a78bd4','#7d5fb8'],['#f07a8c','#d9475d'],['#f79a4a','#e8711c'],['#5fd39a','#2fae6e']];
+  const top=Math.max(1,E[0][2]);
+  const alt=n=>minH+(maxH-minH)*Math.sqrt(Math.min(1,(n||0)/top));
+  const hs=E.map(e=>alt(e[2]));hs.push(hs[hs.length-1]*.92);
+  let defs="",paths="",texts="";
+  E.forEach((e,i)=>{
+    const [c1,c2]=cores[i%cores.length], xa=x0+i*seg, xb=xa+seg, ha=hs[i]/2, hb=hs[i+1]/2;
+    defs+=`<linearGradient id="g${i}" x1="0" x2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".72" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+    paths+=`<path d="M${xa} ${cy-ha} L${xb} ${cy-hb} L${xb} ${cy+hb} L${xa} ${cy+ha}Z" fill="url(#g${i})"/>`;
+    const xm=xa+seg/2, prev=i?E[i-1][2]:0, passou=i?pct(e[2],prev):'100%';
+    if(Math.min(ha,hb)>=95)texts+=`<text x="${xm}" y="${cy-Math.min(ha,hb)+30}" text-anchor="middle" font-size="22" fill="#fff" opacity=".9">${e[3]}</text>`;
+    texts+=`<text x="${xa+12}" y="${cy-26}" font-size="13" font-weight="800" fill="${c2}" letter-spacing=".04em">${e[0].toUpperCase()}</text>`;
+    texts+=`<text x="${xa+12}" y="${cy+4}" font-size="26" font-weight="800" fill="#1b1b1f">${fmt(e[2])}</text>`;
+    texts+=`<text x="${xa+12}" y="${cy+24}" font-size="11.5" fill="#55555f">${e[1]}</text>`;
+    texts+=`<text x="${xm}" y="${Math.max(cy+56,cy+Math.min(ha,hb)-16)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">${i?passou+' seguiram':'início'}</text>`;
+  });
+  // white band behind the texts (like the reference) — drawn between shapes and texts
+  const band=`<rect x="${x0}" y="${cy-46}" width="${x1-x0}" height="80" fill="#fff" opacity=".86"/>`;
+  const conv=E[0][2]?pct(E[E.length-1][2],E[0][2]):'—';
+  const pessoa=(x,emoji,label)=>`<text x="${x}" y="${cy+8}" text-anchor="middle" font-size="30">${emoji}</text><text x="${x}" y="${cy+34}" text-anchor="middle" font-size="11" fill="#9a9aa6">${label}</text>`;
+  $('#fvis').innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${paths}${band}${texts}
+    <path d="M${x0-26} ${cy-14} l12 14 l-12 14 M${x0-16} ${cy-14} l12 14 l-12 14" stroke="#555" stroke-width="3" fill="none"/>
+    ${pessoa(28,'🚶','visitante')}${pessoa(W-55,'🛒',conv+' compram')}</svg>`;
 }
 
 function sair(msg){senha='';sessionStorage.removeItem('prq_admin_pw');clearInterval(timer);$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#lerr').textContent=msg||''}
