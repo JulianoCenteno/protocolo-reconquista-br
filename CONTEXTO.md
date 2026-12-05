@@ -3,8 +3,8 @@
 Cópia adaptada do funil em espanhol (o histórico ES continua abaixo). Feita em 03/12/2026.
 
 - Repositório: `julianocenteno/protocolo-reconquista-br` (GitHub Pages, branch `main`, raiz)
-- Quiz: https://julianocenteno.github.io/protocolo-reconquista-br/
-- App: https://julianocenteno.github.io/protocolo-reconquista-br/app/?code=RECONQUISTA (tudo liberado: `RECONQUISTAVIP`)
+- Quiz: https://rotadareconquista.com.br/ (domínio próprio, Hostinger; o endereço github.io antigo redireciona)
+- App: https://rotadareconquista.com.br/app/?code=RECONQUISTA (tudo liberado: `RECONQUISTAVIP`)
 - Nomes, preços, códigos do app e marcadores de checkout: **GLOSSARIO-BR.md**.
 - Preços: principal R$ 19,90 (de R$ 297) · back-redirect R$ 14,90 · bumps R$ 9,90 / R$ 14,90 · upsell R$ 37 · downsell R$ 27 (`/ultima-oportunidade/`).
 - Garantia: 60 dias "se não ficar satisfeito" (não promete a volta da ex).
