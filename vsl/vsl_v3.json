@@ -1,0 +1,497 @@
+{
+ "voz": "v2/voz/vsl_v2.mp3",
+ "roteiro": "v2/roteiro_v2.txt",
+ "saida": "v3/vsl_v3.mp4",
+ "segurar_fim": 1.8,
+ "musicas": {
+  "suspense": {
+   "arquivo": "musicas/piano_thoughtful_ivan_luzan.mp3",
+   "virada": 0,
+   "vol": 0.13
+  },
+  "vitoria": {
+   "arquivo": "musicas/esperanca_uplifting_glow_loop.mp3",
+   "golpe": 0,
+   "vol": 0.12
+  }
+ },
+ "frase_virada": "Se você ainda pensa",
+ "frase_vitoria": "Mas o problema nunca",
+ "particulas": false,
+ "overlays": {
+  "segredo": {
+   "preset": "etiqueta",
+   "texto": "O QUE ELA NUNCA VAI TE DIZER",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 1400
+  },
+  "diag": {
+   "preset": "janela",
+   "titulo": "SEU RESULTADO",
+   "cor": "0x4DFF8A",
+   "linhas": [
+    [
+     "DIAGNÓSTICO PRONTO",
+     78,
+     "0x4DFF8A"
+    ]
+   ],
+   "y": 1250,
+   "t0": 0.3
+  },
+  "erros": {
+   "preset": "etiqueta",
+   "texto": "O QUE QUASE TODO HOMEM FAZ",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "apagao": {
+   "preset": "janela",
+   "titulo": "MODO DE PROTEÇÃO",
+   "cor": "0xFF3B3B",
+   "pisca": true,
+   "linhas": [
+    [
+     "APAGÃO",
+     110,
+     "0xFF3B3B"
+    ],
+    [
+     "EMOCIONAL",
+     90
+    ]
+   ],
+   "y": 200,
+   "t0": 7.5
+  },
+  "estrategia": {
+   "preset": "janela",
+   "titulo": "A VIRADA",
+   "cor": "0xFFC93C",
+   "linhas": [
+    [
+     "O PROBLEMA FOI",
+     70
+    ],
+    [
+     "A ESTRATÉGIA",
+     100,
+     "0xFFC93C"
+    ]
+   ],
+   "y": 1250,
+   "t0": 1.8
+  },
+  "mudanca": {
+   "preset": "etiqueta",
+   "texto": "MUDANÇAS REAIS, NÃO PROMESSAS",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 150
+  },
+  "produto": {
+   "preset": "etiqueta",
+   "texto": "PROTOCOLO DA RECONQUISTA",
+   "cor": "0xFFC93C",
+   "cor_texto": "0xFFE29A",
+   "y": 1420
+  },
+  "rota": {
+   "preset": "etiqueta",
+   "texto": "ROTA DE 15 DIAS",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 120
+  },
+  "restauradora": {
+   "preset": "etiqueta",
+   "texto": "MENSAGEM RESTAURADORA",
+   "cor": "0xFFC93C",
+   "cor_texto": "0xFFE29A",
+   "y": 120
+  },
+  "msgs": {
+   "preset": "etiqueta",
+   "texto": "MENSAGENS PRONTAS PRA COPIAR",
+   "cor": "0x3D8BFD",
+   "cor_texto": "0x9CC4FF",
+   "y": 120
+  },
+  "sos": {
+   "preset": "etiqueta",
+   "texto": "BOTÃO DE EMERGÊNCIA",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 120
+  },
+  "bonus": {
+   "preset": "selo",
+   "rotulo": "BÔNUS",
+   "valores": [
+    "1/7",
+    "2/7",
+    "3/7",
+    "4/7",
+    "5/7",
+    "6/7",
+    "7/7"
+   ],
+   "passo": 2.3,
+   "y": 60
+  },
+  "preco": {
+   "preset": "janela",
+   "titulo": "SÓ HOJE",
+   "cor": "0x4DFF8A",
+   "linhas": [
+    [
+     "DE R$ 297",
+     64,
+     "0x9A9A9A"
+    ],
+    [
+     "POR R$ 19,90",
+     120,
+     "0x4DFF8A"
+    ],
+    [
+     "pagamento único",
+     40
+    ]
+   ],
+   "y": 1180,
+   "t0": 4.6
+  },
+  "pix": {
+   "preset": "etiqueta",
+   "texto": "PIX OU CARTÃO · ACESSO NA HORA",
+   "cor": "0x4DFF8A",
+   "cor_texto": "0xB8FFD0",
+   "y": 1420
+  },
+  "cta": {
+   "preset": "cta",
+   "botao": "TOQUE NO BOTÃO VERDE",
+   "sub": "R$ 19,90 · Pix ou cartão · garantia de 60 dias",
+   "y": 1540
+  },
+  "visto": {
+   "preset": "etiqueta",
+   "texto": "VISTO POR ÚLTIMO ÀS 23:47",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "tempo": {
+   "preset": "etiqueta",
+   "texto": "E O TEMPO ESTÁ PASSANDO",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "tentativa": {
+   "preset": "etiqueta",
+   "texto": "SÓ CONFIRMA QUE TERMINAR FOI CERTO",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "forca": {
+   "preset": "etiqueta",
+   "texto": "INSISTIR SÓ FECHA A PORTA",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  },
+  "dor": {
+   "preset": "etiqueta",
+   "texto": "NENHUMA MENSAGEM DELA",
+   "cor": "0xFF3B3B",
+   "cor_texto": "0xFFB3B3",
+   "y": 150
+  }
+ },
+ "cenas": [
+  [
+   {
+    "img": "v3/eleven/ls_A_gancho.mp4",
+    "modo": "video",
+    "inicio": 0.0,
+    "overlays": [
+     "segredo"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "v3/eleven/ls_D_diagnostico.mp4",
+    "modo": "video",
+    "inicio": 0.15,
+    "overlays": [
+     "diag"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../anuncios/ilustrado/flow/flow_c1_02_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "frac": 0.5,
+    "overlays": [
+     "erros"
+    ]
+   },
+   {
+    "img": "../anuncios/ilustrado/flow/flow_c1_03_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "frac": 0.5,
+    "overlays": [
+     "erros"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../anuncios/ilustrado/imagens/c1_05.png",
+    "modo": "in"
+   }
+  ],
+  [
+   {
+    "img": "v2/flow/r_prq_02_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "visto"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "v2/flow/r_prq_03_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "tentativa"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "imagens/prq_04.png",
+    "modo": "in_flash",
+    "overlays": [
+     "apagao"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "../anuncios/ilustrado/flow/flow_c1_04_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "frac": 0.55,
+    "overlays": [
+     "forca"
+    ]
+   },
+   {
+    "img": "../anuncios/ilustrado/imagens/c4_03.png",
+    "modo": "in",
+    "frac": 0.45,
+    "overlays": [
+     "forca"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "v2/flow/r_prq_05_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "dor"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "v2/flow/r_prq_07_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "frac": 0.45
+   },
+   {
+    "img": "v2/flow/r_prq_08_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "frac": 0.55,
+    "overlays": [
+     "tempo"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "v3/eleven/ls_B_virada.mp4",
+    "modo": "video",
+    "inicio": 0.15,
+    "overlays": [
+     "estrategia"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "v2/flow/r_prq_06_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "overlays": [
+     "mudanca"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "v3/eleven/ls_E_produto.mp4",
+    "modo": "video",
+    "inicio": 0.15,
+    "frac": 0.33,
+    "overlays": [
+     "produto"
+    ]
+   },
+   {
+    "img": "app_telas/02_inicio.png",
+    "modo": "app",
+    "frac": 0.67,
+    "overlays": [
+     "produto"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "app_telas/03_rota15.png",
+    "modo": "app",
+    "frac": 0.34,
+    "overlays": [
+     "rota"
+    ]
+   },
+   {
+    "img": "app_telas/05_mensagem_restauradora.png",
+    "modo": "app",
+    "frac": 0.38,
+    "overlays": [
+     "restauradora"
+    ]
+   },
+   {
+    "img": "app_telas/06_mensagens.png",
+    "modo": "app",
+    "frac": 0.28,
+    "overlays": [
+     "msgs"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "app_telas/07_sos.png",
+    "modo": "app",
+    "overlays": [
+     "sos"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "cards/bono-1.png",
+    "modo": "in",
+    "frac": 0.14,
+    "overlays": [
+     "bonus"
+    ]
+   },
+   {
+    "img": "cards/bono-2.png",
+    "modo": "in",
+    "frac": 0.14
+   },
+   {
+    "img": "cards/bono-3.png",
+    "modo": "in",
+    "frac": 0.14
+   },
+   {
+    "img": "cards/bono-4.png",
+    "modo": "in",
+    "frac": 0.14
+   },
+   {
+    "img": "cards/bono-5.png",
+    "modo": "in",
+    "frac": 0.14
+   },
+   {
+    "img": "cards/bono-6.png",
+    "modo": "in",
+    "frac": 0.15
+   },
+   {
+    "img": "cards/bono-7.png",
+    "modo": "in",
+    "frac": 0.15
+   }
+  ],
+  [
+   {
+    "img": "app_telas/08_ebooks.png",
+    "modo": "app",
+    "overlays": [
+     "preco"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "app_telas/04_modulos.png",
+    "modo": "app",
+    "overlays": [
+     "pix"
+    ]
+   }
+  ],
+  [
+   {
+    "img": "cards/garantia.png",
+    "modo": "in"
+   }
+  ],
+  [
+   {
+    "img": "v2/flow/r_prq_05_l.mp4",
+    "modo": "video",
+    "inicio": 0,
+    "frac": 0.386,
+    "overlays": [
+     "tempo"
+    ]
+   },
+   {
+    "img": "v3/eleven/ls_C_cta.mp4",
+    "modo": "video",
+    "inicio": 0.15,
+    "frac": 0.614,
+    "overlays": [
+     "cta"
+    ]
+   }
+  ]
+ ]
+}

@@ -353,8 +353,8 @@ const CONFIG = {
   price: "R$ 19,90",
   socialCount: 5732,
   // Vídeo de vendas (VSL) hospedado no próprio site, com player e métricas próprios.
-  vslVideo: "video/vsl-v2.mp4",
-  vslPoster: "video/vsl-v2-capa.jpg",
+  vslVideo: "video/vsl-v3.mp4",
+  vslPoster: "video/vsl-v3-capa.jpg",
   // Segundo DO VÍDEO em que o preço é falado: a oferta e os botões aparecem a partir daí (0 = mostrar tudo na hora).
   // Quem já chegou nesse ponto uma vez vê a oferta direto ao voltar.
   vslRevealAt: 163,
@@ -976,7 +976,7 @@ function wireVSL(n){
   const utm={};new URLSearchParams(location.search).forEach((x,k)=>{if(/^utm_|^src$|^fbclid$/.test(k))utm[k]=x});
   const ev=(name,data={},once=true)=>{
     const key=name+(data.pct!=null?data.pct:'');if(once&&sent.has(key))return;sent.add(key);SS('ev',[...sent].join(','));
-    try{window.fbq&&fbq('trackCustom',name,{...data,video:'vsl_br_v2'})}catch(e){}
+    try{window.fbq&&fbq('trackCustom',name,{...data,video:'vsl_br_v3'})}catch(e){}
     try{(window.dataLayer=window.dataLayer||[]).push({event:name,...data})}catch(e){}
     if(CONFIG.vslMetricsUrl){try{navigator.sendBeacon(CONFIG.vslMetricsUrl,JSON.stringify({ev:name,...data,sid,t:Math.round(v.currentTime),ts:Date.now(),...utm}))}catch(e){}}
   };

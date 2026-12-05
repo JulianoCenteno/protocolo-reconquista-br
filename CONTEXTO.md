@@ -11,7 +11,7 @@ Cópia adaptada do funil em espanhol (o histórico ES continua abaixo). Feita em
 - Capas dos bônus e selo de garantia em PT: gerados por `vsl/gerar_capas_bonus.js` e `vsl/gerar_selo_garantia.js`.
 
 ## VSL (vídeo de vendas) no próprio quiz
-- Vídeo: `video/vsl-v2.mp4` (VSL v2, 3min23s, 720p ~18 MB) + capa `video/vsl-v2-capa.jpg`. Roteiro v1 em `vsl/roteiro_vsl.md`, plano da v2 em `vsl/plano_vsl_v2.md`. A v2 tem cenas animadas no Google Flow (desenho + realistas) e 2 trechos novos de dor; o botão aparece aos 163 s.
+- Vídeo: `video/vsl-v3.mp4` (VSL v3, 3min23s, 720p ~18 MB) + capa `video/vsl-v3-capa.jpg`. A v3 = v2 com a apresentadora em lip sync do ElevenLabs (HeyGen Avatar 6) em 5 tomadas curtas (`vsl/vsl_v3.json`, clipes em `vsl/v3/eleven/`, fora do git); métrica `vsl_br_v3`. Roteiro v1 em `vsl/roteiro_vsl.md`, plano da v2 em `vsl/plano_vsl_v2.md`. A v2 tem cenas animadas no Google Flow (desenho + realistas) e 2 trechos novos de dor; o botão aparece aos 163 s.
 - Player próprio (`wireVSL` no index.html): começa mudo com "toque para ouvir", sem pular, retoma de onde parou,
   esconde a oferta até `CONFIG.vslRevealAt` (140 s: "mas hoje…", quando o card R$ 19,90 entra).
 - Métricas no Pixel (trackCustom): VSLView, VSLPlaySound, VSLProgress {pct}, VSLPitch, VSLComplete. Opcional: `CONFIG.vslMetricsUrl`.
