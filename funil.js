@@ -18,7 +18,12 @@
   UTM.forEach(function (k) { var v = has ? q.get(k) : saved[k]; if (v) utm[k] = String(v).slice(0, 200); });
   if (has) ls('prq_utm', JSON.stringify(utm));
 
-  var device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'celular' : 'computador';
+  var ua = navigator.userAgent || '';
+  // robots (Meta checking the ad link, previews, headless browsers) are recorded as 'robo' and left out of the admin
+  var robo = navigator.webdriver || /HeadlessChrome|facebookexternalhit|Facebot|meta-externalagent|bot|crawler|spider|Lighthouse|PageSpeed|preview/i.test(ua);
+  var device = robo ? 'robo' : (/Mobi|Android|iPhone|iPad/i.test(ua) ? 'celular' : 'computador');
+  // browser the visit came in from (to compare the Instagram x Facebook x normal browser)
+  var nav = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'facebook' : /CriOS|Chrome/i.test(ua) ? 'chrome' : /Safari/i.test(ua) ? 'safari' : 'outro';
   var sent = {};
 
   window.funil = function (ev, etapa, valor) {
@@ -27,6 +32,7 @@
       var key = ev + '|' + etapa + '|' + (valor || '');
       if (sent[key]) return; sent[key] = 1;
       var row = { funil: FUNIL, sid: sid, ev: ev, etapa: String(etapa || '').slice(0, 60), device: device };
+      if (ev === 'step' && etapa === 'intro' && !valor) valor = nav;
       if (valor) row.valor = String(valor).replace(/<[^>]+>/g, '').slice(0, 200);
       for (var k in utm) row[k] = utm[k];
       fetch(API, {

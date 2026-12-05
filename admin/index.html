@@ -71,6 +71,7 @@ tr.sec td{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacin
         </span>
         <select id="camp"><option value="">Todas as campanhas</option></select>
         <select id="cont"><option value="">Todos os criativos</option></select>
+        <label class="mut" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="soad" checked> Só quem veio de anúncio</label>
         <button id="ref" title="Atualizar">↻</button>
       </div>
     </div>
@@ -117,6 +118,7 @@ try{localStorage.setItem('prq_admin','1')}catch(e){} // this device stops counti
 // Funnel order. [ev, etapa, label, section]
 const ETAPAS=[
   ['step','intro','Abriram a página','Quiz'],
+  ['answer','intro','Tocou em "Sim" para começar'],
   ['step','tiempo','P1 · Quanto tempo faz'],
   ['step','motivo','P2 · Por que terminou'],
   ['step','dolor','P3 · O que mais dói'],
@@ -160,7 +162,7 @@ function periodo(){
 async function carregar(){
   const [de,ate]=periodo();
   const r=await fetch(API,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},
-    body:JSON.stringify({p_senha:senha,p_funil:FUNIL,p_de:de.toISOString(),p_ate:ate.toISOString(),p_campanha:$('#camp').value||null,p_conteudo:$('#cont').value||null})});
+    body:JSON.stringify({p_senha:senha,p_funil:FUNIL,p_de:de.toISOString(),p_ate:ate.toISOString(),p_campanha:$('#camp').value||null,p_conteudo:$('#cont').value||null,p_so_anuncio:$('#soad').checked})});
   if(!r.ok){const t=await r.text();if(/senha/.test(t)){const e=new Error('Senha incorreta.');e.senha=1;throw e}throw new Error(t)}
   render(await r.json());
   $('#upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · atualiza sozinho a cada minuto';
@@ -174,6 +176,7 @@ function render(d){
   opts($('#camp'),d.campanhas||[],'Todas as campanhas');
   opts($('#cont'),d.conteudos||[],'Todos os criativos');
   const N={};(d.etapas||[]).forEach(x=>N[x.ev+'|'+x.etapa]=x.pessoas);
+  (d.respostas||[]).filter(x=>x.etapa==='intro').forEach(x=>N['answer|intro']=(N['answer|intro']||0)+x.pessoas);
   const v=(ev,et)=>N[ev+'|'+et]||0;
   const ini=v('step','intro'), q1=v('step','tiempo'), of=v('step','oferta'), ck=v('checkout','oferta'), comp=v('step','upsell');
 
@@ -214,8 +217,8 @@ function render(d){
 
   // creatives
   const cr=d.criativos||[];
-  $('#cri').innerHTML='<tr><th>Criativo</th><th>Abriram</th><th>Chegaram no vídeo</th><th>Clicaram em comprar</th><th>Abriu → comprar</th></tr>'+
-    (cr.length?cr.map(c=>`<tr><td>${esc(c.nome)}</td><td>${fmt(c.entraram)}</td><td>${fmt(c.viram_oferta)} <span class="mut">(${pct(c.viram_oferta,c.entraram)})</span></td><td>${fmt(c.checkout)}</td><td class="${c.checkout?'ok':''}">${pct(c.checkout,c.entraram)}</td></tr>`).join(''):'<tr><td colspan="5" class="mut">Sem dados no período.</td></tr>');
+  $('#cri').innerHTML='<tr><th>Criativo</th><th>Abriram</th><th>Começaram o quiz</th><th>Chegaram no vídeo</th><th>Clicaram em comprar</th><th>Abriu → comprar</th></tr>'+
+    (cr.length?cr.map(c=>`<tr><td>${esc(c.nome)}</td><td>${fmt(c.entraram)}</td><td>${fmt(c.comecaram)} <span class="mut">(${pct(c.comecaram,c.entraram)})</span></td><td>${fmt(c.viram_oferta)} <span class="mut">(${pct(c.viram_oferta,c.entraram)})</span></td><td>${fmt(c.checkout)}</td><td class="${c.checkout?'ok':''}">${pct(c.checkout,c.entraram)}</td></tr>`).join(''):'<tr><td colspan="6" class="mut">Sem dados no período.</td></tr>');
 
   // answers
   const R={};(d.respostas||[]).forEach(x=>{(R[x.etapa]=R[x.etapa]||[]).push(x)});
@@ -268,7 +271,7 @@ async function entrar(){
 }
 $('#entrar').onclick=entrar;$('#pw').onkeydown=e=>{if(e.key==='Enter')entrar()};
 $('#per').onclick=e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;$('#per').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));carregar()};
-$('#camp').onchange=$('#cont').onchange=()=>carregar();
+$('#camp').onchange=$('#cont').onchange=$('#soad').onchange=()=>carregar();
 $('#ref').onclick=()=>carregar();
 if(senha)entrar();else sair();
 </script>
