@@ -356,6 +356,7 @@ h2{font-size:23px;font-weight:800;margin:12px 0 8px}
 
 <div class="sticky" id="sticky"><a class="cta pulse" data-checkout>Quero meu protocolo — <span data-price></span>!</a></div>
 
+<script src="funil.js"></script>
 <script>
 /* =====================================================================
    ⚙️ CONFIG — edite aqui textos, imagens, links e preços
@@ -487,7 +488,7 @@ function checkoutHref(){
     p.forEach((v,k)=>u.searchParams.set(k,v)); return u.toString();
   }catch(e){return CONFIG.checkoutUrl}
 }
-function track(ev,data){try{window.fbq&&fbq(ev==='checkout'?'track':'trackCustom',ev==='checkout'?'InitiateCheckout':'QuizStep',data||{})}catch(e){}}
+function track(ev,data){try{window.funil&&(ev==='checkout'?funil('checkout','oferta'):funil('step',(data||{}).step))}catch(e){}try{window.fbq&&fbq(ev==='checkout'?'track':'trackCustom',ev==='checkout'?'InitiateCheckout':'QuizStep',data||{})}catch(e){}}
 function img(src,fallback,cls){return `<img src="${encodeURI(src)}" alt="" ${cls?`class="${cls}"`:''} onerror="this.remove()">`+''}
 
 /* ---------- audio ---------- */
@@ -672,7 +673,7 @@ try{history.pushState({q:1},'',location.href);addEventListener('popstate',()=>{i
 function onPick(st,btn,idx,all){
   if(btn.dataset.lock)return;all.forEach(b=>{b.dataset.lock=1;if(b!==btn)b.classList.add('fade')});
   btn.classList.add('pick');sfx.pick();
-  S.ans[st.id]=idx;addXP(st.xp||40,btn);
+  S.ans[st.id]=idx;try{window.funil&&funil('answer',st.id,(st.opts[idx]||[])[1])}catch(e){}addXP(st.xp||40,btn);
   if(st.badge)badge(...st.badge);
   if(S.surprise===st.id){setTimeout(()=>{addXP(50,btn);badge('🎰','Bônus surpresa! +'+money(50));const r=btn.getBoundingClientRect();confetti(50,r.left+r.width/2,r.top,['#fbbf24','#f59e0b','#fff'])},500)}
   if(st.validate)setTimeout(()=>showValidation(st.validate,next),1100);
@@ -697,7 +698,7 @@ intro(){
     <p class="counter" style="margin-top:6px;font-size:12px">🎧 Aumente o volume: esta experiência tem música e som</p>
     <p class="counter" style="margin-top:10px">🔥 <b>${CONFIG.socialCount.toLocaleString('pt-BR')}</b> homens já completaram a missão</p>
   </section>`);
-  n.querySelectorAll('.opt').forEach((b,k)=>b.onclick=()=>{S.ans.intro=k;b.classList.add('pick');sfx.pick();sfx.whoosh();if(S.sound)MUSIC.start();setTimeout(startMission,500)});
+  n.querySelectorAll('.opt').forEach((b,k)=>b.onclick=()=>{S.ans.intro=k;try{window.funil&&funil('answer','intro',k?'Não':'Sim')}catch(e){}b.classList.add('pick');sfx.pick();sfx.whoosh();if(S.sound)MUSIC.start();setTimeout(startMission,500)});
   return n;
 },
 q(st,i){
@@ -993,6 +994,7 @@ function wireVSL(n){
   const utm={};new URLSearchParams(location.search).forEach((x,k)=>{if(/^utm_|^src$|^fbclid$/.test(k))utm[k]=x});
   const ev=(name,data={},once=true)=>{
     const key=name+(data.pct!=null?data.pct:'');if(once&&sent.has(key))return;sent.add(key);SS('ev',[...sent].join(','));
+    try{window.funil&&funil('vsl',name+(data.pct!=null?data.pct:''))}catch(e){}
     try{window.fbq&&fbq('trackCustom',name,{...data,video:'vsl_br_v3'})}catch(e){}
     try{(window.dataLayer=window.dataLayer||[]).push({event:name,...data})}catch(e){}
     if(CONFIG.vslMetricsUrl){try{navigator.sendBeacon(CONFIG.vslMetricsUrl,JSON.stringify({ev:name,...data,sid,t:Math.round(v.currentTime),ts:Date.now(),...utm}))}catch(e){}}

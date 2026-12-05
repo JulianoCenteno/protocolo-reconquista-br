@@ -128,6 +128,7 @@ h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:30px;line-height
   <a class="no" data-no>Não, obrigado, não quero me transformar em um homem inesquecível</a>
   <p class="foot">Protocolo da Reconquista · Os resultados dependem de cada pessoa.</p>
 </main>
+<script src="../funil.js"></script>
 <script>
 /* ⚙️ CONFIG */
 const OFFER = {
@@ -145,6 +146,9 @@ const addQ=u=>{try{const x=new URL(u,location.href);new URLSearchParams(q).forEa
 document.querySelectorAll('[data-checkout]').forEach(a=>{a.href=addQ(OFFER.checkoutUrl)});
 if(document.querySelector('#upsell-1clic').children.length)document.querySelectorAll('[data-checkout]').forEach(a=>a.style.display='none');
 document.querySelector('[data-no]').href=addQ(OFFER.noThanksUrl);
+
+// funil (admin): quem chega aqui já comprou o principal
+try{funil('step','upsell');document.querySelector('[data-no]').addEventListener('click',()=>funil('step','upsell_nao'));document.querySelectorAll('[data-checkout],#upsell-1clic').forEach(x=>x.addEventListener('click',()=>funil('checkout','upsell'),true))}catch(e){}
 </script>
 </body>
 </html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Funil do Quiz</title>
+<style>
+:root{--bg:#0b0b0d;--card:#151518;--line:#26262b;--tx:#ececf1;--mut:#9a9aa6;--gold:#e9b949;--red:#e5484d;--green:#3dd68c;--bar:#e9b949}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:20px;margin:0}
+h2{font-size:15px;margin:0 0 12px;color:var(--gold);letter-spacing:.02em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input,button{background:#1d1d21;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit}
+button{cursor:pointer}
+button.pri{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+.seg button.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--mut)}
+.kpi .sub{font-size:12px;color:var(--gold);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.f-row td:first-child{min-width:190px}
+.barc{width:34%;min-width:90px}
+.bar{height:14px;border-radius:4px;background:var(--bar)}
+.drop{color:var(--red)}
+.ok{color:var(--green)}
+tr.worst td{background:rgba(229,72,77,.10)}
+tr.sec td{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding-top:16px;border-bottom:none}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.ans .q{font-weight:600;margin-bottom:8px}
+.ans .o{display:grid;grid-template-columns:1fr 46px;gap:2px 8px;font-size:13px;margin-bottom:6px}
+.ans .o .b{grid-column:1/3;height:6px;border-radius:3px;background:#2a2a30}
+.ans .o .b i{display:block;height:100%;border-radius:3px;background:var(--gold)}
+.login{max-width:360px;margin:16vh auto;text-align:center}
+.login input{width:100%;margin:14px 0 10px;text-align:center;font-size:16px}
+.err{color:var(--red);min-height:20px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="login hide">
+    <h1>Funil do Quiz</h1>
+    <p class="mut">Protocolo da Reconquista</p>
+    <input id="pw" type="password" placeholder="Senha" autocomplete="current-password">
+    <button class="pri" id="entrar" style="width:100%">Entrar</button>
+    <p class="err" id="lerr"></p>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="top">
+      <div><h1>Funil do Quiz · Protocolo da Reconquista</h1><div class="mut" id="upd">—</div></div>
+      <div class="filters">
+        <span class="seg" id="per">
+          <button data-p="hoje" class="on">Hoje</button><button data-p="ontem">Ontem</button><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="tudo">Tudo</button>
+        </span>
+        <select id="camp"><option value="">Todas as campanhas</option></select>
+        <select id="cont"><option value="">Todos os criativos</option></select>
+        <button id="ref" title="Atualizar">↻</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card">
+      <h2>Funil: onde as pessoas param</h2>
+      <div class="scroll"><table id="funil"></table></div>
+      <p class="note">Pessoas únicas em cada etapa. "% do início" compara com quem abriu a página; "Passou" compara com a etapa anterior. A linha vermelha é onde mais gente desiste.
+      "Compraram" é estimado por quem chegou na página do upsell (só chega lá quem pagou o principal); o número oficial de vendas está na Digital Hub.</p>
+    </div>
+
+    <div class="card">
+      <h2>Por criativo (utm_content)</h2>
+      <div class="scroll"><table id="cri"></table></div>
+      <p class="note">Para aparecer o nome do criativo, o link do anúncio precisa ter utm_content (ex.: <code>?utm_campaign={{campaign.name}}&utm_content={{ad.name}}</code>).</p>
+    </div>
+
+    <div class="card">
+      <h2>Respostas do quiz</h2>
+      <div class="ans" id="ans"></div>
+    </div>
+
+    <div class="card">
+      <h2>Por dia</h2>
+      <div class="scroll"><table id="dias"></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API='https://ugspxkamxdvqgmnjbmdb.supabase.co/rest/v1/rpc/funil_relatorio';
+const KEY='sb_publishable_uXHklW9jalciqmZQBLfUdQ_2uNETJ7g';
+const FUNIL='reconquista_br';
+try{localStorage.setItem('prq_admin','1')}catch(e){} // this device stops counting in the funnel
+
+// Funnel order. [ev, etapa, label, section]
+const ETAPAS=[
+  ['step','intro','Abriram a página','Quiz'],
+  ['step','tiempo','P1 · Quanto tempo faz'],
+  ['step','motivo','P2 · Por que terminou'],
+  ['step','dolor','P3 · O que mais dói'],
+  ['step','miedo','P4 · Medo de não agir'],
+  ['step','analisis','Analisando respostas'],
+  ['step','resultado','Viu o diagnóstico'],
+  ['step','deseo','P5 · Quer que ela volte a ter vontade'],
+  ['step','prueba','Depoimentos'],
+  ['step','compromiso','P6 · Compromisso com o vídeo'],
+  ['step','creando','Criando o protocolo'],
+  ['step','cofre','Baú de recompensas'],
+  ['step','oferta','Chegou na página do vídeo','Vídeo e oferta'],
+  ['vsl','VSLPlaySound','Ligou o som do vídeo'],
+  ['vsl','VSLProgress25','Assistiu 25%'],
+  ['vsl','VSLProgress50','Assistiu 50%'],
+  ['vsl','VSLPitch','Chegou no preço (oferta liberada)'],
+  ['vsl','VSLProgress90','Assistiu 90%'],
+  ['checkout','oferta','Clicou em comprar'],
+  ['step','upsell','Compraram (viram o upsell)','Depois da compra'],
+  ['checkout','upsell','Clicou para levar o upsell'],
+  ['step','downsell','Recusou o upsell e viu o downsell'],
+  ['checkout','downsell','Clicou para levar o downsell'],
+];
+const PERGUNTAS={intro:'Começar (Sim/Não)',tiempo:'Quanto tempo faz',motivo:'Por que ela terminou',dolor:'O que mais dói',miedo:'Se não agir agora',deseo:'Quer que ela volte a ter vontade',compromiso:'Compromisso com o vídeo'};
+
+const $=s=>document.querySelector(s);
+const fmt=n=>(n||0).toLocaleString('pt-BR');
+const pct=(a,b)=>b?((a/b*100).toFixed(1).replace('.',',')+'%'):'—';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let senha=sessionStorage.getItem('prq_admin_pw')||'', per='hoje', timer;
+
+function periodo(){
+  const d=new Date(), ini=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const amanha=new Date(ini.getTime()+864e5);
+  if(per==='hoje')return [ini,amanha];
+  if(per==='ontem')return [new Date(ini.getTime()-864e5),ini];
+  if(per==='tudo')return [new Date('2026-01-01'),amanha];
+  return [new Date(ini.getTime()-(+per-1)*864e5),amanha];
+}
+
+async function carregar(){
+  const [de,ate]=periodo();
+  const r=await fetch(API,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_senha:senha,p_funil:FUNIL,p_de:de.toISOString(),p_ate:ate.toISOString(),p_campanha:$('#camp').value||null,p_conteudo:$('#cont').value||null})});
+  if(!r.ok){const t=await r.text();if(/senha/.test(t)){const e=new Error('Senha incorreta.');e.senha=1;throw e}throw new Error(t)}
+  render(await r.json());
+  $('#upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · atualiza sozinho a cada minuto';
+}
+
+function opts(sel,list,label){
+  const cur=sel.value;sel.innerHTML=`<option value="">${label}</option>`+list.filter(Boolean).sort().map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');
+}
+
+function render(d){
+  opts($('#camp'),d.campanhas||[],'Todas as campanhas');
+  opts($('#cont'),d.conteudos||[],'Todos os criativos');
+  const N={};(d.etapas||[]).forEach(x=>N[x.ev+'|'+x.etapa]=x.pessoas);
+  const v=(ev,et)=>N[ev+'|'+et]||0;
+  const ini=v('step','intro'), q1=v('step','tiempo'), of=v('step','oferta'), ck=v('checkout','oferta'), comp=v('step','upsell');
+
+  $('#kpis').innerHTML=[
+    ['Abriram a página',ini,''],
+    ['Começaram o quiz',q1,pct(q1,ini)+' de quem abriu'],
+    ['Chegaram no vídeo',of,pct(of,ini)+' de quem abriu'],
+    ['Clicaram em comprar',ck,pct(ck,of)+' de quem viu o vídeo'],
+    ['Compraram (estimado)',comp,pct(comp,ini)+' de quem abriu'],
+  ].map(([l,n,s])=>`<div class="kpi"><small>${l}</small><b>${fmt(n)}</b><div class="sub">${s}</div></div>`).join('');
+
+  // worst drop (among steps with enough volume)
+  let worst=-1,worstLoss=0;
+  ETAPAS.forEach((e,i)=>{if(!i||e[3])return;const a=v(e[0],e[1]),b=v(ETAPAS[i-1][0],ETAPAS[i-1][1]);const loss=b-a;if(b>=5&&loss>worstLoss){worstLoss=loss;worst=i}});
+  const max=Math.max(1,...ETAPAS.map(e=>v(e[0],e[1])));
+  let h='<tr><th>Etapa</th><th>Pessoas</th><th>% do início</th><th>Passou</th><th>Saíram</th><th class="barc"></th></tr>';
+  ETAPAS.forEach((e,i)=>{
+    if(e[3])h+=`<tr class="sec"><td colspan="6">${e[3]}</td></tr>`;
+    const n=v(e[0],e[1]), prev=i?v(ETAPAS[i-1][0],ETAPAS[i-1][1]):n, sai=Math.max(0,prev-n);
+    const passou=i&&!e[3]?pct(n,prev):'—';
+    h+=`<tr class="f-row${i===worst?' worst':''}"><td>${e[2]}</td><td>${fmt(n)}</td><td>${pct(n,ini)}</td><td>${passou}</td><td class="${sai&&i&&!e[3]?'drop':''}">${i&&!e[3]&&sai?'−'+fmt(sai):''}</td><td class="barc"><div class="bar" style="width:${(n/max*100).toFixed(1)}%"></div></td></tr>`;
+  });
+  const bk=v('step','back'), bkc=v('checkout','back');
+  h+=`<tr class="sec"><td colspan="6">Tentaram sair (página de desconto R$ 14,90)</td></tr>
+      <tr class="f-row"><td>Viram a página de desconto</td><td>${fmt(bk)}</td><td>${pct(bk,ini)}</td><td>—</td><td></td><td class="barc"><div class="bar" style="width:${(bk/max*100).toFixed(1)}%;background:#8b8b96"></div></td></tr>
+      <tr class="f-row"><td>Clicaram em comprar com desconto</td><td>${fmt(bkc)}</td><td>${pct(bkc,ini)}</td><td>${pct(bkc,bk)}</td><td></td><td class="barc"><div class="bar" style="width:${(bkc/max*100).toFixed(1)}%;background:#8b8b96"></div></td></tr>`;
+  $('#funil').innerHTML=h;
+
+  // creatives
+  const cr=d.criativos||[];
+  $('#cri').innerHTML='<tr><th>Criativo</th><th>Abriram</th><th>Chegaram no vídeo</th><th>Clicaram em comprar</th><th>Abriu → comprar</th></tr>'+
+    (cr.length?cr.map(c=>`<tr><td>${esc(c.nome)}</td><td>${fmt(c.entraram)}</td><td>${fmt(c.viram_oferta)} <span class="mut">(${pct(c.viram_oferta,c.entraram)})</span></td><td>${fmt(c.checkout)}</td><td class="${c.checkout?'ok':''}">${pct(c.checkout,c.entraram)}</td></tr>`).join(''):'<tr><td colspan="5" class="mut">Sem dados no período.</td></tr>');
+
+  // answers
+  const R={};(d.respostas||[]).forEach(x=>{(R[x.etapa]=R[x.etapa]||[]).push(x)});
+  $('#ans').innerHTML=Object.keys(PERGUNTAS).filter(k=>R[k]).map(k=>{
+    const L=R[k].sort((a,b)=>b.pessoas-a.pessoas), tot=L.reduce((s,x)=>s+x.pessoas,0);
+    return `<div><div class="q">${PERGUNTAS[k]} <span class="mut">(${fmt(tot)})</span></div>`+L.map(x=>`<div class="o"><span>${esc(x.valor)}</span><span style="text-align:right">${pct(x.pessoas,tot)}</span><div class="b"><i style="width:${(x.pessoas/tot*100).toFixed(1)}%"></i></div></div>`).join('')+'</div>';
+  }).join('')||'<p class="mut">Sem respostas no período.</p>';
+
+  // days
+  const ds=d.dias||[];
+  $('#dias').innerHTML='<tr><th>Dia</th><th>Abriram</th><th>Clicaram em comprar</th><th>Taxa</th></tr>'+
+    (ds.length?ds.slice().reverse().map(x=>`<tr><td>${new Date(x.dia+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}</td><td>${fmt(x.entraram)}</td><td>${fmt(x.checkout)}</td><td>${pct(x.checkout,x.entraram)}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">Sem dados no período.</td></tr>');
+}
+
+function sair(msg){senha='';sessionStorage.removeItem('prq_admin_pw');clearInterval(timer);$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#lerr').textContent=msg||''}
+async function entrar(){
+  senha=$('#pw').value.trim()||senha;if(!senha)return sair();
+  $('#lerr').textContent='Entrando…';
+  try{await carregar();sessionStorage.setItem('prq_admin_pw',senha);$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#lerr').textContent='';
+    clearInterval(timer);timer=setInterval(()=>carregar().catch(()=>{}),60000)}
+  catch(e){if(e.senha)return sair('Senha incorreta.');$('#lerr').textContent='Erro ao carregar: '+e.message.slice(0,120)}
+}
+$('#entrar').onclick=entrar;$('#pw').onkeydown=e=>{if(e.key==='Enter')entrar()};
+$('#per').onclick=e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;$('#per').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));carregar()};
+$('#camp').onchange=$('#cont').onchange=()=>carregar();
+$('#ref').onclick=()=>carregar();
+if(senha)entrar();else sair();
+</script>
+</body>
+</html>
