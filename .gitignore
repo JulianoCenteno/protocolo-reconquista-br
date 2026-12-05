@@ -25,3 +25,4 @@ anuncios/curtos/*
 !anuncios/curtos/montar_curtos.py
 anuncios/estaticos/saida*/
 anuncios/estaticos/prancha_*.jpg
+facebook/
