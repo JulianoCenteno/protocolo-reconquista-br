@@ -115,10 +115,10 @@ h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:30px;line-height
 /* ⚙️ CONFIG */
 const OFFER = {
   // Link do checkout do UPSELL na Digital Hub (ou deixe vazio e cole o script de upsell 1-clique da plataforma em #upsell-1clic)
-  checkoutUrl: "COLE-AQUI-CHECKOUT-HOMEM-INESQUECIVEL",
+  checkoutUrl: "https://appdigitalhub.com.br/c/5EF0314F?up=sim",
   priceOld: 97,
   priceNew: 37,
-  noThanksUrl: "../ultima-oportunidade/",   // "Não, obrigado" → downsell
+  noThanksUrl: "https://appdigitalhub.com.br/c/5EF0314F?up=nao",   // "Não, obrigado" → Digital Hub manda para o downsell (/ultima-oportunidade/)
 };
 const fmt=v=>'R$ '+(+v).toFixed(2).replace('.',',');
 document.querySelector('[data-old]').textContent=fmt(OFFER.priceOld);

@@ -115,10 +115,10 @@ h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:30px;line-height
 /* ⚙️ CONFIG */
 const OFFER = {
   // Link do checkout do DOWNSELL na Digital Hub (mesmo produto, preço menor)
-  checkoutUrl: "COLE-AQUI-CHECKOUT-DOWNSELL",
+  checkoutUrl: "https://appdigitalhub.com.br/c/5EF0314F?up=sim",
   priceOld: 37,
   priceNew: 27,
-  noThanksUrl: "../app/",                 // "Não, obrigado" → acesso ao app
+  noThanksUrl: "https://appdigitalhub.com.br/c/5EF0314F?up=nao", // "Não, obrigado" → página de acesso da Digital Hub
 };
 const fmt=v=>'R$ '+(+v).toFixed(2).replace('.',',');
 document.querySelector('[data-old]').textContent=fmt(OFFER.priceOld);
