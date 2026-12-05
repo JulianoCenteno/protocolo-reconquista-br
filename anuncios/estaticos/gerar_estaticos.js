@@ -28,7 +28,7 @@ const ADS = [
     sub: 'O erro dos primeiros dias é tentar resolver tudo de uma vez. É isso que confirma pra ela que terminar foi certo.', cta: 'Fazer o diagnóstico grátis' },
   { id: 'e6_plano_15_dias', bg: 'vsl/imagens/prq_01_app.png', tema: 'escuro', pos: 'center 35%',
     tag: 'PROTOCOLO DA RECONQUISTA', h: 'O PLANO DE 15 DIAS PRA <em>PARAR DE ERRAR</em> COM ELA',
-    extra: `<ul class="check ok"><li>Diagnóstico da fase dela</li><li>Mensagens prontas pra cada situação</li><li>Botão SOS contra a mensagem no impulso</li></ul><div class="preco">Pagamento único <b>R$ 19,90</b></div>`,
+    extra: `<ul class="check ok"><li>Diagnóstico da fase dela</li><li>Mensagens prontas pra cada situação</li><li>Botão SOS contra a mensagem no impulso</li></ul><div class="preco">Comece pelo <b>teste grátis</b></div>`,
     sub: '', cta: 'Começar pelo diagnóstico grátis' },
 ];
 
