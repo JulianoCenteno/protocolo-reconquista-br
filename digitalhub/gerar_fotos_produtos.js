@@ -10,7 +10,11 @@ const FOTOS = [
   ['mensagens', 'EXTRA', 'Pack de Mensagens para Cada Situação', 44],
   ['antirecaida', 'EXTRA', 'Plano<br><span style="white-space:nowrap">Anti-Recaída</span>', 50],
   ['inesquecivel', 'DESAFIO 30 DIAS', 'Homem Inesquecível', 56],
+  ['audio', '🎧 EM ÁUDIO', 'Protocolo em Áudio', 56],
+  ['quimica', 'EXTRA', 'Química a Dois', 60],
+  ['reencontro', 'EXTRA', 'Roteiro do Reencontro', 54],
 ];
+const SO = process.argv.slice(2);
 const html = (tag, titulo, fs_) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Cinzel;src:url(${F('cinzel-latin-700-normal.woff2')});font-weight:700}
 @font-face{font-family:Cinzel;src:url(${F('cinzel-latin-400-normal.woff2')});font-weight:400}
@@ -33,6 +37,7 @@ html,body{margin:0;width:600px;height:600px;background:#050505;overflow:hidden}
   const out = path.join(__dirname, 'fotos'); fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 600, height: 600 } });
   for (const [slug, tag, t, s] of FOTOS) {
+    if (SO.length && !SO.includes(slug)) continue;
     await p.setContent(html(tag, t, s)); await p.waitForTimeout(300);
     await p.screenshot({ path: path.join(out, slug + '.png') }); console.log('OK', slug);
   }
