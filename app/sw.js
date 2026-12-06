@@ -1,5 +1,5 @@
-const V='prq-br-v1';
-const FILES=['./','index.html','content-core.js','content-bonus.js','content-extras.js','manifest.json','icon-192.png','icon-512.png','../images/site/logo.webp',
+const V='prq-br-v2';
+const FILES=['./','index.html','content-core.js','content-bonus.js','content-extras.js','manifest.json','icon-192.png','icon-512.png','../images/site/logo.webp','../funil.js',
  ...[1,2,3,4,5,6,7].map(n=>`../images/bonos/bono-${n}.webp`)];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))));self.clients.claim()});

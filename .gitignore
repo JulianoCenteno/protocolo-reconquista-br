@@ -28,3 +28,8 @@ anuncios/estaticos/prancha_*.jpg
 facebook/
 anuncios/estaticos/para_subir/
 privado/
+anuncios/broll/*.mp4
+anuncios/ugc/**/*.mp4
+anuncios/ugc/**/*.mp3
+anuncios/ugc/clipes_*/
+anuncios/ugc/_q*/

@@ -151,6 +151,7 @@ textarea:focus,input:focus{border-color:rgba(239,68,68,.6)}
 <!-- Modal de emergência -->
 <div class="modal" id="sosM"><button class="close" onclick="SOS.close()">✕</button><div class="box" id="sosBox"></div></div>
 
+<script src="../funil.js"></script>
 <script src="content-core.js"></script>
 <script src="content-bonus.js"></script>
 <script src="content-extras.js"></script>
@@ -172,7 +173,8 @@ const CONFIG = {
   buy: {
     bump1: "https://appdigitalhub.com.br/c/B65F45D5",
     bump2: "https://appdigitalhub.com.br/c/9D8B432E",
-    upsell: "https://appdigitalhub.com.br/c/79F47EE1"
+    upsell: "https://appdigitalhub.com.br/c/79F47EE1",
+    upsellOferta: "https://appdigitalhub.com.br/c/4168BC77" // R$ 27: oferta de boas-vindas dentro do app
   },
   productNames: { core:"Protocolo", bump1:"Pack de Mensagens", bump2:"Plano Anti-Recaída", upsell:"Homem Inesquecível" },
   supportEmail: "digitalmaker23@gmail.com"
@@ -254,6 +256,7 @@ function viewHome(){
     <div class="ring"><svg width="84" height="84"><circle cx="42" cy="42" r="36" stroke="#26262c" stroke-width="8" fill="none"/><circle cx="42" cy="42" r="36" stroke="url(#hg)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}"/><defs><linearGradient id="hg"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs></svg><b>${p}%</b></div>
     <div class="grow"><b style="font-size:15px">Progresso do protocolo</b><p class="sub" style="font-size:13px">🔥 Sequência: ${S.streak.n||0} dia${S.streak.n===1?'':'s'} · 🪙 ${S.pts} pontos</p></div>
   </div>
+  ${ofertaBoasVindas()}
   <div class="card">
     <span class="kick g">Rota 15 Dias · Dia ${d.day}</span>
     <h3 style="font-size:19px;margin-top:4px">${esc(d.title)}</h3>
@@ -273,9 +276,20 @@ function viewHome(){
   <button class="mod" style="margin-top:12px" onclick="go('books')"><div class="ic">📚</div><div class="grow"><b>Seus ebooks em PDF</b><small>Manual + 7 bônus para baixar e imprimir</small></div><div class="st">›</div></button>
   ${upsellCard()}`;
 }
+// Oferta de boas-vindas: quem pagou no Pix muitas vezes não vê a página de upsell; aqui ele recebe a oferta de R$ 27
+function ofertaBoasVindas(){
+  if(owns('upsell')||S.ofertaFechada)return '';
+  return `<div class="card gold" style="position:relative"><button onclick="S.ofertaFechada=1;save();render()" aria-label="Fechar" style="position:absolute;top:8px;right:10px;background:none;border:0;color:var(--dim);font-size:18px">×</button>
+  <span class="kick g">🎁 Oferta de boas-vindas · só para quem já é aluno</span>
+  <div class="row" style="margin-top:6px"><div style="font-size:30px">👑</div><div class="grow"><b style="font-size:16px">Homem Inesquecível: Desafio de 30 Dias</b><p class="sub" style="font-size:12.5px">Um desafio por dia para recuperar sua confiança, sua energia e sua vida social. É o que faz ela notar a mudança, e vale para você, volte ela ou não.</p></div></div>
+  <p style="margin-top:8px;font-size:14px"><s style="color:var(--dim)">R$ 37</s> <b style="color:var(--gold);font-size:20px">R$ 27</b> <span class="sub" style="font-size:12px">· pagamento único · liberado aqui no app</span></p>
+  <a class="btn" href="${CONFIG.buy.upsellOferta}" target="_blank" rel="noopener" onclick="window.funil&&funil('checkout','app_oferta')">Quero o desafio por R$ 27</a>
+  <button class="btn ghost" onclick="go('settings')">Já comprei: digitar código</button></div>`;
+}
 function upsellCard(){
   const miss=['bump1','bump2','upsell'].filter(p=>!owns(p));if(!miss.length)return '';
-  const p=miss.includes('upsell')?'upsell':miss[0];
+  const p=miss.includes('upsell')&&S.ofertaFechada?'upsell':(miss.filter(x=>x!=='upsell')[0]||'upsell');
+  if(p==='upsell'&&!S.ofertaFechada)return '';
   const m=mods().find(x=>x.product===p);
   return `<div class="card gold"><span class="kick g">🔒 Conteúdo extra</span><div class="row" style="margin-top:6px"><div style="font-size:28px">${m.icon}</div><div class="grow"><b>${esc(m.title)}</b><p class="sub" style="font-size:12.5px">${esc(m.desc)}</p></div></div>
   <a class="btn" href="${CONFIG.buy[p]}" target="_blank" rel="noopener">Liberar</a>
