@@ -168,7 +168,9 @@ const CONFIG = {
     "ANTIRECAIDA": ["bump2"],            // order bump 2
     "INESQUECIVEL": ["upsell"],          // upsell / downsell
     "AUDIO":       ["bump3"],            // order bump 3: Protocolo em Áudio
-    "RECONQUISTAVIP": ["core","bump1","bump2","bump3","upsell"] // acesso total (suporte/testes)
+    "QUIMICA":     ["upsell2"],          // upsell 2 / downsell 2: Química a Dois
+    "REENCONTRO":  ["upsell3"],          // upsell 3 / downsell 3: Roteiro do Reencontro
+    "RECONQUISTAVIP": ["core","bump1","bump2","bump3","upsell","upsell2","upsell3"] // acesso total (suporte/testes)
   },
   // Onde comprar cada produto se estiver bloqueado
   buy: {
@@ -176,9 +178,11 @@ const CONFIG = {
     bump2: "https://appdigitalhub.com.br/c/9D8B432E",
     bump3: "", // ⚙️ link do checkout do Protocolo em Áudio (R$ 9,90) quando o produto for criado na DH
     upsell: "https://appdigitalhub.com.br/c/79F47EE1",
+    upsell2: "", // ⚙️ link do checkout do Química a Dois (R$ 27) quando o produto existir na DH
+    upsell3: "", // ⚙️ link do checkout do Roteiro do Reencontro (R$ 19,90)
     upsellOferta: "https://appdigitalhub.com.br/c/4168BC77" // R$ 27: oferta de boas-vindas dentro do app
   },
-  productNames: { core:"Protocolo", bump1:"Pack de Mensagens", bump2:"Plano Anti-Recaída", bump3:"Protocolo em Áudio", upsell:"Homem Inesquecível" },
+  productNames: { core:"Protocolo", bump1:"Pack de Mensagens", bump2:"Plano Anti-Recaída", bump3:"Protocolo em Áudio", upsell:"Homem Inesquecível", upsell2:"Química a Dois", upsell3:"Roteiro do Reencontro" },
   supportEmail: "digitalmaker23@gmail.com"
 };
 
@@ -289,7 +293,7 @@ function ofertaBoasVindas(){
   <button class="btn ghost" onclick="go('settings')">Já comprei: digitar código</button></div>`;
 }
 function upsellCard(){
-  const miss=['bump1','bump2','upsell'].filter(p=>!owns(p));if(!miss.length)return '';
+  const miss=['bump1','bump2','upsell','upsell2','upsell3'].filter(p=>!owns(p)&&CONFIG.buy[p]);if(!miss.length)return '';
   const p=miss.includes('upsell')&&S.ofertaFechada?'upsell':(miss.filter(x=>x!=='upsell')[0]||'upsell');
   if(p==='upsell'&&!S.ofertaFechada)return '';
   const m=mods().find(x=>x.product===p);
@@ -305,7 +309,7 @@ function modRow(m){
     <div class="st ${!locked&&d===t?'ok':''}">${locked?'🔒':d===t?'✓':d+'/'+t}</div></button>`;
 }
 function viewMods(){
-  const core=coreMods(),bon=mods().filter(m=>m.bonus),ext=mods().filter(m=>m.product!=='core');
+  const core=coreMods(),bon=mods().filter(m=>m.bonus),ext=mods().filter(m=>m.product!=='core'&&(owns(m.product)||CONFIG.buy[m.product]));
   return `<span class="kick">Conteúdo</span><h1 class="h1">Módulos do protocolo</h1>
   <p class="sub">Siga na ordem. Cada lição concluída vale 🪙 10 pontos.</p>
   <div class="sec">O protocolo</div>${core.map(modRow).join('')}
@@ -399,7 +403,7 @@ function viewLocked(p){
 }
 function viewSettings(){
   return `<button class="back" onclick="go('home')">← Início</button><h1 class="h1">Meu acesso</h1>
-  <div class="card"><b>Produtos ativos</b>${['core','bump1','bump2','bump3','upsell'].map(p=>`<p class="sub" style="margin-top:6px">${owns(p)?'✅':'🔒'} ${CONFIG.productNames[p]}</p>`).join('')}</div>
+  <div class="card"><b>Produtos ativos</b>${['core','bump1','bump2','bump3','upsell','upsell2','upsell3'].map(p=>`<p class="sub" style="margin-top:6px">${owns(p)?'✅':'🔒'} ${CONFIG.productNames[p]}</p>`).join('')}</div>
   <div class="card"><b>Digitar um código</b><p class="sub" style="font-size:13px">Se você comprou um produto extra, digite aqui o código que recebeu.</p>
   <input id="cd2" placeholder="Código" style="margin-top:10px;text-transform:uppercase;text-align:center;letter-spacing:.08em"><div class="err" id="er2"></div>
   <button class="btn" onclick="addCode()">Ativar</button></div>
@@ -421,14 +425,16 @@ const EBOOKS={
   b7:{f:'presente-surpresa-kit-de-emergencia-emocional',t:'Presente Surpresa: Kit de Emergência Emocional',p:10},
   x1:{f:'pack-de-mensagens-para-cada-situacao',t:'Pack de Mensagens para Cada Situação',p:12,prod:'bump1'},
   x2:{f:'plano-anti-recaida',t:'Plano Anti-Recaída',p:14,prod:'bump2'},
-  x3:{f:'homem-inesquecivel-desafio-de-30-dias',t:'Homem Inesquecível: Desafio de 30 Dias',p:20,prod:'upsell'}
+  x3:{f:'homem-inesquecivel-desafio-de-30-dias',t:'Homem Inesquecível: Desafio de 30 Dias',p:20,prod:'upsell'},
+  x4:{f:'quimica-a-dois',t:'Química a Dois',p:23,prod:'upsell2'},
+  x5:{f:'roteiro-do-reencontro',t:'Roteiro do Reencontro',p:25,prod:'upsell3'}
 };
 const ebookOf=m=>EBOOKS[m.id]||(m.product==='core'&&!m.bonus?EBOOKS.core:null);
 const pdfBtn=e=>e?`<a class="btn ghost" href="ebooks/${e.f}.pdf" target="_blank" rel="noopener" download>📥 Baixar em PDF <small style="color:var(--dim);font-weight:600">· ${e.p} págs.</small></a>`:'';
 function viewBooks(){
   return `<button class="back" onclick="go('home')">← Início</button><span class="kick">Biblioteca</span><h1 class="h1">Seus ebooks em PDF</h1>
   <p class="sub">Baixe para ler sem internet ou imprimir. Eles têm folhas de exercício para preencher à mão.</p>
-  ${Object.entries(EBOOKS).map(([k,e])=>{const own=owns(e.prod||'core');return `<button class="mod ${own?'':'lock'}" onclick="${own?`window.open('ebooks/${e.f}.pdf','_blank')`:`go('locked',{p:'${e.prod}'})`}"><div class="ic">📕</div><div class="grow"><b>${esc(e.t)}</b><small>${e.p} páginas · PDF</small></div><div class="st">${own?'📥':'🔒'}</div></button>`}).join('')}`;
+  ${Object.entries(EBOOKS).filter(([k,e])=>owns(e.prod||'core')||CONFIG.buy[e.prod]).map(([k,e])=>{const own=owns(e.prod||'core');return `<button class="mod ${own?'':'lock'}" onclick="${own?`window.open('ebooks/${e.f}.pdf','_blank')`:`go('locked',{p:'${e.prod}'})`}"><div class="ic">📕</div><div class="grow"><b>${esc(e.t)}</b><small>${e.p} páginas · PDF</small></div><div class="st">${own?'📥':'🔒'}</div></button>`}).join('')}`;
 }
 
 /* ---------- SOS (Kit de emergência) ---------- */

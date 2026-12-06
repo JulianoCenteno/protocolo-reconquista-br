@@ -89,7 +89,7 @@ h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:30px;line-height
 <body>
 <div class="top">⏳ Esta oferta não vai aparecer de novo</div>
 <main class="app">
-  <div class="steps"><i class="on"></i><i class="on"></i><i class="cur"></i></div>
+  <div class="steps"><i class="on"></i><i class="cur"></i><i></i><i></i></div>
   <span class="kicker">ÚLTIMA OPORTUNIDADE</span>
   <h1>Entendo. Talvez o preço não fosse para agora…</h1>
   <div class="lead">
@@ -136,7 +136,7 @@ const OFFER = {
   checkoutUrl: "https://appdigitalhub.com.br/c/5EF0314F?up=sim",
   priceOld: 37,
   priceNew: 27,
-  noThanksUrl: "https://appdigitalhub.com.br/c/5EF0314F?up=nao", // "Não, obrigado" → página de acesso da Digital Hub
+  noThanksUrl: "https://appdigitalhub.com.br/c/5EF0314F?up=nao", // "Não, obrigado" → DH segue para a Etapa 2 (/oferta-quimica/)
 };
 const fmt=v=>'R$ '+(+v).toFixed(2).replace('.',',');
 document.querySelector('[data-old]').textContent=fmt(OFFER.priceOld);

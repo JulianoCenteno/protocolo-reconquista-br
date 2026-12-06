@@ -186,3 +186,242 @@ CONTENT.challenges = [
  "Planeje o próximo mês com 3 prioridades.",
  "Comemore: escreva no Diário quem você era no Dia 1 e quem você é hoje."
 ];
+
+/* ---------- UPSELL 2: QUÍMICA A DOIS ---------- */
+CONTENT.modules.push({
+  id: "x4", product: "upsell2", icon: "🔥", title: "Química a Dois",
+  desc: "Como deixar ela realmente satisfeita e como durar mais na cama, com técnicas simples e respeitosas.",
+  lessons: [
+  { id: "x4l1", title: "O que ela realmente quer na hora H", min: 6, body: `
+<p>Muito homem acha que satisfazer uma mulher é uma questão de tamanho, força ou duração. Na prática, o que mais pesa para a maioria das mulheres é outra coisa: <b>se sentir desejada, segura e sem pressa</b>.</p>
+<h3>3 verdades que pouca gente conta</h3>
+<ol>
+<li><b>O desejo dela costuma ser "de resposta".</b> Em muitas mulheres a vontade não aparece do nada: ela vai crescendo com clima, carinho e atenção. Se você pula essa parte, ela começa "fria".</li>
+<li><b>O corpo dela leva mais tempo.</b> Em média, a mulher precisa de bem mais estímulo e tempo para chegar ao clímax do que o homem. Por isso as preliminares não são "antes": são parte principal.</li>
+<li><b>A cabeça manda.</b> Preocupação, insegurança com o corpo ou uma briga mal resolvida derrubam o desejo dela. Um ambiente de confiança vale mais que qualquer técnica.</li>
+</ol>
+<div class="tip">💡 Pense assim: o seu trabalho não é "fazer um show". É criar um momento em que ela relaxa, se sente admirada e tem espaço para sentir prazer.</div>
+` },
+  { id: "x4l2", title: "O clima começa horas antes", min: 5, body: `
+<p>Para muitas mulheres, a noite boa começa de manhã. Pequenos gestos durante o dia aquecem o que acontece depois.</p>
+<h3>O que fazer durante o dia</h3>
+<ul>
+<li><b>Elogio específico:</b> não "você é linda", e sim "esse vestido ficou incrível em você".</li>
+<li><b>Toque sem cobrança:</b> abraço por trás, mão na cintura, carinho no cabelo, sem que tudo vire convite para sexo.</li>
+<li><b>Ajuda de verdade:</b> uma mulher sobrecarregada dificilmente está com a cabeça livre para o desejo. Dividir as tarefas também é preliminar.</li>
+<li><b>Uma mensagem leve de flerte:</b> "tô pensando em você desde cedo". Sem exagero e sem conteúdo explícito se ela não gosta disso.</li>
+</ul>
+<h3>O ambiente</h3>
+<ul>
+<li>Celulares longe, luz baixa, quarto arrumado, cheiro bom (banho tomado, perfume leve).</li>
+<li>Uma música de fundo ajuda a tirar a tensão do silêncio.</li>
+</ul>
+<div class="ex"><b>Exercício:</b> escolha um dia desta semana e aplique os 4 gestos do dia, sem expectativa de nada à noite. Só observe como ela reage.</div>
+` },
+  { id: "x4l3", title: "Preliminares sem pressa", min: 7, body: `
+<p>O erro número 1 dos homens é a pressa. Preliminar não é etapa para "passar rápido": é onde a maior parte do prazer dela acontece.</p>
+<h3>Princípios</h3>
+<ul>
+<li><b>Comece longe do óbvio:</b> beijo, pescoço, costas, braços, coxas. Aumente a intensidade aos poucos.</li>
+<li><b>Devagar e constante:</b> movimentos lentos e um ritmo previsível costumam funcionar melhor do que mudar toda hora.</li>
+<li><b>Leia as reações:</b> respiração mais forte, corpo se aproximando, sons: sinal de que está bom, continue igual. Corpo tenso ou se afastando: diminua ou mude.</li>
+<li><b>Atenção ao clitóris:</b> para a maioria das mulheres, é a principal fonte de prazer, e muitas não chegam ao orgasmo só com a penetração. Isso é normal, não é falha sua nem dela.</li>
+<li><b>Mãos e boca contam:</b> com carinho, sem força excessiva e sempre de acordo com o que ela gosta.</li>
+</ul>
+<div class="tip">💡 Regra prática: quando você achar que já está bom, dê mais alguns minutos. Quase nenhuma mulher reclama de preliminar demais.</div>
+` },
+  { id: "x4l4", title: "Comunicação e consentimento na hora H", min: 5, body: `
+<p>Nenhum homem nasce sabendo do que uma mulher específica gosta. Quem pergunta e ouve aprende rápido. Quem adivinha erra por anos.</p>
+<h3>Como perguntar sem quebrar o clima</h3>
+<ul>
+<li>"Assim tá bom?"</li>
+<li>"Mais devagar ou mais rápido?"</li>
+<li>"Me mostra como você gosta."</li>
+</ul>
+<p>Fora do quarto, num momento tranquilo, vale uma conversa mais aberta: "o que você mais gosta quando a gente tá junto?", "tem alguma coisa que você queria experimentar? E alguma que você não curte?". Ouça sem julgar e sem se ofender.</p>
+<h3>Consentimento é contínuo</h3>
+<ul>
+<li>Um "sim" no começo não vale para tudo. Fique atento a sinais de desconforto.</li>
+<li>Um "não" ou "agora não" se respeita na hora, sem cara feia e sem insistência. Isso aumenta a confiança dela em você, e a confiança aumenta o desejo.</li>
+</ul>
+` },
+  { id: "x4l5", title: "Por que alguns homens terminam rápido demais", min: 6, body: `
+<p>Terminar antes do que gostaria é uma das queixas mais comuns entre os homens, em qualquer idade. Não é defeito de caráter e, na maioria dos casos, dá para melhorar muito com treino.</p>
+<h3>As causas mais comuns</h3>
+<ul>
+<li><b>Ansiedade:</b> medo de falhar, primeira vez com a pessoa, muito tempo sem sexo.</li>
+<li><b>Hábito:</b> anos se masturbando rápido "para terminar logo" ensinam o corpo a correr.</li>
+<li><b>Respiração presa e corpo tenso:</b> aceleram a chegada do clímax.</li>
+<li><b>Não perceber o ponto sem volta:</b> quando você nota, já passou.</li>
+</ul>
+<h3>A escala de 1 a 10</h3>
+<p>Imagine sua excitação numa escala: 1 é nada, 10 é o orgasmo. Por volta do <b>8</b> fica o ponto sem volta. Todo o treino deste módulo serve para você <b>perceber quando chega no 6 ou 7</b> e conseguir baixar para 4 ou 5 antes de seguir.</p>
+<div class="tip">⚕️ Procure um urologista ou um terapeuta sexual se terminar rápido acontece quase sempre (em até 1 ou 2 minutos), se começou de repente, se vem junto com dificuldade de ereção ou dor, ou se está te causando muito sofrimento. Existem tratamentos eficazes e seguros.</div>
+` },
+  { id: "x4l6", title: "Técnicas para durar mais", min: 8, body: `
+<p>Treine primeiro sozinho, sem pressão. Depois leve para o momento a dois.</p>
+<h3>1. Respiração pela barriga</h3>
+<p>Respire devagar, enchendo a barriga, não o peito: 4 segundos inspirando, 6 expirando. Respiração lenta acalma o corpo e segura a excitação. Quando sentir que está subindo rápido, volte para ela.</p>
+<h3>2. Para e recomeça</h3>
+<p>Quando chegar perto do 7 na escala, pare totalmente o estímulo por 20 a 30 segundos, respire e espere baixar. Depois recomece. Repita 3 ou 4 vezes por treino. Com as semanas, o corpo aprende a ficar mais tempo na faixa alta sem passar do ponto.</p>
+<h3>3. Aperto</h3>
+<p>Variação da anterior: ao chegar perto do ponto, aperte com firmeza (sem machucar) a região logo abaixo da glande por alguns segundos, até a vontade diminuir.</p>
+<h3>4. Exercícios de Kegel</h3>
+<p>São os músculos que você usa para segurar o xixi. Contraia por 3 segundos, solte por 3 segundos, 10 vezes, 3 vezes ao dia. Em algumas semanas eles ficam mais fortes e você ganha mais controle. Não faça o exercício enquanto estiver urinando.</p>
+<h3>5. Mudar o ritmo e a posição</h3>
+<p>Na hora H, alterne: momentos mais lentos, pausas para beijar e voltar às preliminares, posições em que você fica menos estimulado. Pausa não é falha: para ela costuma ser até melhor.</p>
+<h3>6. Ela primeiro</h3>
+<p>Uma estratégia simples e generosa: capriche nas preliminares para que ela chegue ao prazer antes da penetração. Tira a pressão de você e deixa os dois satisfeitos.</p>
+<div class="ex"><b>Plano de 21 dias:</b> Kegel todo dia + 3 treinos por semana de "para e recomeça" sozinho, anotando quantas pausas fez. A partir da 3ª semana, use a respiração e as pausas também a dois.</div>
+` },
+  { id: "x4l7", title: "O depois também conta", min: 4, body: `
+<p>O que acontece depois do sexo define a lembrança que fica. Virar para o lado e pegar o celular apaga muito do que foi construído.</p>
+<ul>
+<li>Fique perto: abraço, carinho, conversa leve.</li>
+<li>Diga algo verdadeiro: "adorei estar com você".</li>
+<li>Se algo não saiu como você queria, não se desculpe demais nem faça drama. Bom humor e carinho resolvem quase tudo.</li>
+<li>Em outro momento, pergunte o que ela mais gostou.</li>
+</ul>
+<div class="tip">💛 Química de verdade não é técnica perfeita. É atenção, generosidade e um homem tranquilo, que não tem medo de aprender com ela.</div>
+` }
+  ]
+});
+
+/* ---------- UPSELL 3: ROTEIRO DO REENCONTRO ---------- */
+CONTENT.modules.push({
+  id: "x5", product: "upsell3", icon: "☕", title: "Roteiro do Reencontro",
+  desc: "O passo a passo do primeiro encontro depois de voltarem a conversar: quando propor, onde ir, o que falar e o que evitar.",
+  lessons: [
+  { id: "x5l1", title: "Ela está pronta para um encontro?", min: 5, body: `
+<p>Propor cedo demais é o jeito mais rápido de voltar à estaca zero. Antes de chamar, confira os sinais.</p>
+<h3>Sinais verdes</h3>
+<ul>
+<li>Vocês tiveram pelo menos 3 ou 4 conversas boas, em dias diferentes.</li>
+<li>Ela também puxa assunto, faz perguntas e responde com vontade (não só "kkk" e "legal").</li>
+<li>Ela ri, usa emoji, lembra de coisas que vocês viveram.</li>
+<li>O tom é leve: ninguém está cobrando nada.</li>
+</ul>
+<h3>Sinais de esperar mais</h3>
+<ul>
+<li>Respostas curtas e demoradas, sempre você quem começa.</li>
+<li>Ela disse claramente que precisa de espaço.</li>
+<li>A última conversa terminou em discussão.</li>
+</ul>
+<div class="ex"><b>Exercício:</b> marque quantos sinais verdes você vê hoje. Com 3 ou mais, siga para a próxima lição. Com menos, volte à Rota e continue as conversas leves.</div>
+` },
+  { id: "x5l2", title: "Como fazer o convite", min: 5, body: `
+<p>O convite certo é <b>leve, curto e fácil de aceitar</b>. Nada de "precisamos conversar sobre nós".</p>
+<h3>As 3 regras do convite</h3>
+<ol>
+<li><b>Programa rápido e de dia:</b> café, sorvete, uma volta no parque. Nada de jantar romântico no primeiro.</li>
+<li><b>Motivo natural:</b> uma lembrança, algo que ela gosta, devolver um objeto.</li>
+<li><b>Saída fácil:</b> ela tem que poder dizer não sem se sentir mal.</li>
+</ol>
+<h3>Modelos</h3>
+<ul>
+<li>"Abriu uma cafeteria nova perto do seu trabalho que tem aquele bolo que você ama. Bora conhecer essa semana? Sem compromisso."</li>
+<li>"Ainda tô com o seu livro aqui. Posso te entregar no sábado e a gente aproveita para tomar um café?"</li>
+<li>"Vou dar uma caminhada no parque domingo de manhã. Se quiser ir junto, vai ser bom te ver."</li>
+</ul>
+<h3>Se ela disser não</h3>
+<p>"Tranquilo, fica para outra hora." E pare por aí. Não pergunte o motivo, não insista e não mude de humor. Espere ao menos 1 ou 2 semanas de conversas leves antes de tentar de novo, uma única vez.</p>
+` },
+  { id: "x5l3", title: "Lugar, horário e visual", min: 4, body: `
+<h3>O lugar ideal</h3>
+<ul>
+<li>Público, tranquilo e onde dá para conversar (nada de balada ou bar barulhento).</li>
+<li>Perto para ela. Facilite a vida dela.</li>
+<li>Evite os lugares "de vocês" no primeiro encontro: trazem a carga do passado. Deixe para depois.</li>
+</ul>
+<h3>Duração</h3>
+<p>Planeje entre <b>60 e 90 minutos</b>. Encontro curto e bom deixa vontade de repetir. Encontro longo demais corre o risco de cair em assunto pesado.</p>
+<h3>Visual</h3>
+<ul>
+<li>Roupa que você usaria num dia bom, limpa e que caia bem. Não precisa terno.</li>
+<li>Cabelo e barba feitos, perfume leve.</li>
+<li>Chegue 5 minutos antes. Atraso passa descaso; chegar muito cedo passa ansiedade.</li>
+</ul>
+<div class="tip">💡 Sem álcool, ou no máximo uma bebida. Você precisa estar no controle do que fala.</div>
+` },
+  { id: "x5l4", title: "Os primeiros 10 minutos", min: 5, body: `
+<p>Os primeiros minutos definem o tom de todo o encontro. O objetivo é um só: <b>ela relaxar</b>.</p>
+<ul>
+<li><b>Cumprimento:</b> deixe ela decidir entre abraço e beijo no rosto. Abra os braços de leve e siga o que ela fizer.</li>
+<li><b>Sorria e fale devagar.</b> Ela também está nervosa.</li>
+<li><b>Um elogio leve:</b> "Você tá ótima. Que bom te ver." E pronto, sem exagero.</li>
+<li><b>Comece pelo presente:</b> o lugar, o dia dela, algo engraçado que aconteceu no caminho.</li>
+</ul>
+<h3>Proibido nos primeiros 10 minutos</h3>
+<ul>
+<li>Falar do término.</li>
+<li>Perguntar se ela está saindo com alguém.</li>
+<li>Contar o quanto você sofreu.</li>
+</ul>
+` },
+  { id: "x5l5", title: "O roteiro da conversa", min: 7, body: `
+<p>Pense no encontro em 3 blocos. Não é para decorar: é para você nunca ficar perdido.</p>
+<h3>Bloco 1 · Leve (primeiros 20 min)</h3>
+<ul>
+<li>"Como tá o trabalho? Aquela história do seu chefe melhorou?"</li>
+<li>"Viajou para algum lugar nesses meses?"</li>
+<li>"Viu aquela série que todo mundo tá falando?"</li>
+</ul>
+<h3>Bloco 2 · A vida de vocês hoje (20 a 30 min)</h3>
+<ul>
+<li>Conte suas novidades reais: treino, curso, projeto, viagem. Sem se exibir e sem parecer que está "provando" algo.</li>
+<li>Pergunte dos planos dela: "o que você tá querendo para esse ano?"</li>
+<li>Escute mais do que fala. Faça uma pergunta a partir do que ela respondeu.</li>
+</ul>
+<h3>Bloco 3 · Uma lembrança boa (final)</h3>
+<ul>
+<li>Uma memória leve e engraçada de vocês: "lembra quando a gente se perdeu indo para a praia?"</li>
+<li>Ria junto e não transforme em "por que a gente estragou tudo".</li>
+</ul>
+<div class="tip">💡 Se a conversa travar, volte para uma pergunta aberta sobre ela. Pessoas gostam de quem se interessa de verdade pela vida delas.</div>
+` },
+  { id: "x5l6", title: "Se ela quiser falar do passado", min: 5, body: `
+<p>Às vezes ela mesma traz o assunto. Essa é a hora de mostrar a mudança, não de vencer a discussão.</p>
+<ul>
+<li><b>Escute até o fim</b>, sem interromper e sem se defender.</li>
+<li><b>Reconheça:</b> "Você tem razão. Eu não te ouvia e isso te machucou."</li>
+<li><b>Mostre o que mudou</b> com fatos, não com promessas: "Tô fazendo terapia", "aprendi a respirar antes de responder".</li>
+<li><b>Não cobre nada de volta:</b> nada de "mas você também…".</li>
+<li><b>Não peça para voltar</b> neste encontro. Deixe a conversa respirar.</li>
+</ul>
+<p>Se a conversa esquentar, proponha com calma: "acho que essa conversa merece um momento com mais calma. Topa deixar para outro dia?"</p>
+` },
+  { id: "x5l7", title: "Como encerrar e o que fazer depois", min: 5, body: `
+<h3>Encerre no ponto alto</h3>
+<p>Quando a conversa estiver boa e vocês rindo, é a hora: "Preciso ir, mas adorei te ver de verdade." Sair no melhor momento deixa vontade de repetir.</p>
+<h3>Depois do encontro</h3>
+<ul>
+<li>Uma mensagem curta no mesmo dia ou no dia seguinte: "Foi muito bom te ver hoje. Obrigado pelo café 😊". Só uma.</li>
+<li>Não analise cada resposta dela nem mande mensagens seguidas.</li>
+<li>Espere uns 5 a 7 dias de conversas leves antes de propor o segundo encontro.</li>
+</ul>
+<h3>Segundo e terceiro encontros</h3>
+<ul>
+<li>Pode ser um pouco mais longo e mais pessoal: almoço, cinema, uma atividade juntos.</li>
+<li>Agora sim dá para ir a um lugar especial de vocês.</li>
+<li>Continue sem pressa: a confiança se reconstrói em vários encontros, não em um.</li>
+</ul>
+` },
+  { id: "x5l8", title: "A conversa sobre voltar", min: 6, body: `
+<p>Depois de alguns encontros bons, chega o momento de conversar sobre o que vocês são. O ideal é que essa conversa surja naturalmente, e muitas vezes é ela quem puxa.</p>
+<h3>Sinais de que chegou a hora</h3>
+<ul>
+<li>Vocês se veem com frequência e ela também propõe encontros.</li>
+<li>Já existe carinho físico de novo.</li>
+<li>Ela pergunta sobre o futuro ou sobre o que você sente.</li>
+</ul>
+<h3>Como conduzir</h3>
+<ul>
+<li>Em lugar calmo e reservado, sem pressa.</li>
+<li>Fale do que você sente e do que aprendeu, sem pressão: "Gosto muito do que a gente tá construindo de novo. Queria saber como você se sente."</li>
+<li>Escute a resposta dela. Se ela precisar de tempo, dê o tempo.</li>
+<li>Se vocês decidirem tentar de novo, combinem desde o começo o que vai ser diferente (o Plano Anti-Recaída ajuda muito nessa fase).</li>
+</ul>
+<div class="tip">💛 Se ela disser que prefere ficar como amigos ou seguir separada, respeite. Você sai dessa fase como um homem melhor, e isso ninguém tira de você.</div>
+` }
+  ]
+});
