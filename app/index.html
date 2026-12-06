@@ -167,16 +167,18 @@ const CONFIG = {
     "MENSAGENS":   ["bump1"],            // order bump 1
     "ANTIRECAIDA": ["bump2"],            // order bump 2
     "INESQUECIVEL": ["upsell"],          // upsell / downsell
-    "RECONQUISTAVIP": ["core","bump1","bump2","upsell"] // acesso total (suporte/testes)
+    "AUDIO":       ["bump3"],            // order bump 3: Protocolo em Áudio
+    "RECONQUISTAVIP": ["core","bump1","bump2","bump3","upsell"] // acesso total (suporte/testes)
   },
   // Onde comprar cada produto se estiver bloqueado
   buy: {
     bump1: "https://appdigitalhub.com.br/c/B65F45D5",
     bump2: "https://appdigitalhub.com.br/c/9D8B432E",
+    bump3: "", // ⚙️ link do checkout do Protocolo em Áudio (R$ 9,90) quando o produto for criado na DH
     upsell: "https://appdigitalhub.com.br/c/79F47EE1",
     upsellOferta: "https://appdigitalhub.com.br/c/4168BC77" // R$ 27: oferta de boas-vindas dentro do app
   },
-  productNames: { core:"Protocolo", bump1:"Pack de Mensagens", bump2:"Plano Anti-Recaída", upsell:"Homem Inesquecível" },
+  productNames: { core:"Protocolo", bump1:"Pack de Mensagens", bump2:"Plano Anti-Recaída", bump3:"Protocolo em Áudio", upsell:"Homem Inesquecível" },
   supportEmail: "digitalmaker23@gmail.com"
 };
 
@@ -316,8 +318,15 @@ function viewMod(){
   return `<button class="back" onclick="go('mods')">← Módulos</button>
   <div class="row"><div style="font-size:38px">${m.icon}</div><div class="grow"><h1 class="h1" style="font-size:22px">${esc(m.title)}</h1></div></div>
   <p class="sub">${esc(m.desc)}</p><div class="bar"><i style="width:${d/t*100}%"></i></div>
+  ${audioBox(m)}
   <div style="margin-top:10px">${m.lessons.map((l,i)=>`<button class="les ${S.done[l.id]?'ok':''}" onclick="go('les',{m:'${m.id}',l:'${l.id}'})"><div class="n">${S.done[l.id]?'✓':i+1}</div><div class="grow"><b>${esc(l.title)}</b><small>⏱ ${l.min} min</small></div><span style="color:var(--dim)">›</span></button>`).join('')}</div>
   ${pdfBtn(ebookOf(m))}`;
+}
+function audioBox(m){
+  if(m.product!=='core'||m.bonus)return '';
+  if(owns('bump3'))return `<div class="card" style="margin-top:12px"><span class="kick">🎧 Ouça este módulo</span><p class="sub" style="font-size:12.5px;margin:4px 0 8px">Narrado pela Lívia. Ouça no fone, no carro ou caminhando.</p><audio controls preload="none" style="width:100%" src="audio/${m.id}.mp3"></audio></div>`;
+  if(!CONFIG.buy.bump3)return '';
+  return `<div class="card" style="margin-top:12px;opacity:.95"><span class="kick">🔒 Versão em áudio</span><p class="sub" style="font-size:12.5px;margin:4px 0 8px">Ouça todos os módulos do protocolo na voz da Lívia, no fone, sem precisar ler. <b>R$ 9,90</b>, pagamento único.</p><a class="btn" href="${CONFIG.buy.bump3}" target="_blank" rel="noopener" onclick="window.funil&&funil('checkout','app_audio')">Liberar o áudio</a></div>`;
 }
 function viewLes(){
   const m=mods().find(x=>x.id===route.m);const i=m.lessons.findIndex(x=>x.id===route.l);const l=m.lessons[i];
@@ -390,7 +399,7 @@ function viewLocked(p){
 }
 function viewSettings(){
   return `<button class="back" onclick="go('home')">← Início</button><h1 class="h1">Meu acesso</h1>
-  <div class="card"><b>Produtos ativos</b>${['core','bump1','bump2','upsell'].map(p=>`<p class="sub" style="margin-top:6px">${owns(p)?'✅':'🔒'} ${CONFIG.productNames[p]}</p>`).join('')}</div>
+  <div class="card"><b>Produtos ativos</b>${['core','bump1','bump2','bump3','upsell'].map(p=>`<p class="sub" style="margin-top:6px">${owns(p)?'✅':'🔒'} ${CONFIG.productNames[p]}</p>`).join('')}</div>
   <div class="card"><b>Digitar um código</b><p class="sub" style="font-size:13px">Se você comprou um produto extra, digite aqui o código que recebeu.</p>
   <input id="cd2" placeholder="Código" style="margin-top:10px;text-transform:uppercase;text-align:center;letter-spacing:.08em"><div class="err" id="er2"></div>
   <button class="btn" onclick="addCode()">Ativar</button></div>

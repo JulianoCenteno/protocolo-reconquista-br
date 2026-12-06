@@ -33,3 +33,4 @@ anuncios/ugc/**/*.mp4
 anuncios/ugc/**/*.mp3
 anuncios/ugc/clipes_*/
 anuncios/ugc/_q*/
+audio-src/raw/
