@@ -12,7 +12,7 @@
   ⚙️ PIXELS / UTMIFY: cole aqui seus scripts do Facebook Pixel e da UTMify
   (os mesmos que você já usa). O quiz dispara eventos automaticamente:
   fbq('trackCustom','QuizStep',{step}) em cada etapa,
-  fbq('track','InitiateCheckout') ao clicar no checkout e, na VSL:
+  fbq('trackCustom','CliqueCheckout') ao clicar no checkout (o InitiateCheckout fica só com o checkout da Digital Hub) e, na VSL:
   VSLView, VSLPlaySound, VSLProgress {pct:10|25|50|75|90|100}, VSLPitch (chegou no preço), VSLComplete.
 -->
 <!-- Meta Pixel Code -->
@@ -496,7 +496,7 @@ function checkoutHref(){
     p.forEach((v,k)=>u.searchParams.set(k,v)); return u.toString();
   }catch(e){return CONFIG.checkoutUrl}
 }
-function track(ev,data){try{window.funil&&(ev==='checkout'?funil('checkout','oferta'):funil('step',(data||{}).step))}catch(e){}try{window.fbq&&fbq(ev==='checkout'?'track':'trackCustom',ev==='checkout'?'InitiateCheckout':'QuizStep',data||{})}catch(e){}}
+function track(ev,data){try{window.funil&&(ev==='checkout'?funil('checkout','oferta'):funil('step',(data||{}).step))}catch(e){}try{window.fbq&&fbq('trackCustom',ev==='checkout'?'CliqueCheckout':'QuizStep',data||{})}catch(e){}}
 function img(src,fallback,cls){return `<img src="${encodeURI(src)}" alt="" ${cls?`class="${cls}"`:''} onerror="this.remove()">`+''}
 
 /* ---------- audio ---------- */
