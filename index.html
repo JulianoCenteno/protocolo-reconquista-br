@@ -384,6 +384,9 @@ const CONFIG = {
   // Segundo DO VÍDEO em que o preço é falado: a oferta e os botões aparecem a partir daí (0 = mostrar tudo na hora).
   // Quem já chegou nesse ponto uma vez vê a oferta direto ao voltar.
   vslRevealAt: 163,
+  // Teste A/B (08/12): metade vê a oferta na hora ("imediato"), metade só no vslRevealAt ("tempo").
+  // O grupo fica salvo no aparelho e vai para o painel como ev='ab', etapa='reveal'. false = todos no vslRevealAt.
+  abReveal: true,
   // Opcional: URL que recebe as métricas do vídeo via POST (ex.: Supabase/planilha). "" = só Pixel.
   vslMetricsUrl: "",
   // Alternativa: cole aqui o <iframe> de um player externo (vturb, panda...). Se preencher, substitui o player próprio.
@@ -475,7 +478,7 @@ const STEPS = [
    opts:[["❤️‍🔥","Sim, quero que ela sinta de verdade a minha falta"],["🚀","Sim, mas quero algo direto e que funcione rápido"]]},
   {id:"prueba", type:"proof", level:5},
   {id:"compromiso", type:"q", level:6, xp:100,
-   title:'Quer ver, em um vídeo de 3 minutos, o <span class="hl">passo a passo exato</span> para reconquistar ela nos próximos dias?',
+   title:'Quer ver, em um vídeo de 3 minutos, o <span class="hl">passo a passo exato</span> para desarmar o Modo Proteção dela?',
    pre:"Última pergunta: você se compromete a assistir até o final e aplicar hoje?",
    opts:[["✅","Sim, quero ver e aplicar agora mesmo"],["🤔","Sim, mas quero entender melhor como funciona"]],
    badge:["🎯","Comprometido com a missão"]},
@@ -765,7 +768,12 @@ result(){
   const p=profile();
   const n=el(`<section>
     <div class="center"><span class="kicker gold">✨ Diagnóstico desbloqueado</span>
-    <h2 style="margin-top:12px">Seu Índice de Reconquista <span class="hl">seguindo o protocolo</span></h2></div>
+    <h2 style="margin-top:12px">Sua ex está na <span class="hl">Fase ${p.fase.n} do Modo Proteção</span>: ${p.fase.nome}</h2></div>
+    <div class="panel glow" style="margin-top:14px">
+      <div class="expert"><div class="ph">${p.fase.e}</div><div><b>Fase ${p.fase.n} de 3 · ${p.fase.nome}</b><span>O que isso quer dizer</span></div></div>
+      <p style="margin-top:10px">${p.fase.d}</p>
+    </div>
+    <p class="sub" style="text-align:center;margin-top:18px">Seu potencial <b style="color:#fff">seguindo o protocolo</b>:</p>
     <div class="gauge">
       <svg viewBox="0 0 240 130" width="240" height="130"><path d="M20 120 A100 100 0 0 1 220 120" stroke="#26262c" stroke-width="18" fill="none" stroke-linecap="round"/><path id="gArc" d="M20 120 A100 100 0 0 1 220 120" stroke="url(#gg)" stroke-width="18" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#ef4444"/><stop offset=".6" stop-color="#fbbf24"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs></svg>
       <div class="num"><span id="gN">0</span><small>%</small></div><div class="lab">Alto potencial</div>
@@ -780,31 +788,32 @@ result(){
       </div>
     </div>
     <div class="panel">
-      <div class="expert"><div class="ph">🧠</div><div><b>Por que ela não voltou</b><span>O que o seu diagnóstico revela</span></div></div>
-      <p><b>Ela não voltou porque você está usando a estratégia errada.</b></p>
-      <p>Toda relação tem dois lados: o racional e o emocional. E tudo o que você fez até agora para reconquistá-la só reforçou na cabeça dela que terminar foi o melhor.</p>
-      <p>É como se o lado emocional dela estivesse desligado: um <span class="hl"><b>apagão emocional</b></span>.</p>
-      <p>A boa notícia: esse lado pode voltar a acender com o estímulo certo — mensagens estratégicas que despertam boas lembranças e curiosidade sobre quem você é hoje.</p>
+      <div class="expert"><div class="ph">🛡️</div><div><b>O que é o Modo Proteção</b><span>Por que tudo o que você tentou não funcionou</span></div></div>
+      <p><b>Ela não deixou de sentir. Ela se decepcionou.</b></p>
+      <p>Quando isso acontece, o lado emocional dela entra em <span class="hl"><b>Modo Proteção</b></span>: se fecha para não se machucar de novo. Ela não decide isso. Simplesmente acontece.</p>
+      <p>E aqui está o problema: cada mensagem, ligação, flor ou pedido de desculpa é sentido como <b>pressão</b>. E pressão reforça o Modo Proteção. Quanto mais você tenta, mais ela fecha.</p>
+      <p><b>O Modo Proteção não se quebra. Ele se desarma</b>, numa ordem certa: primeiro a pressão para, depois ela vê a mudança, e só então a conversa volta. Seu protocolo faz isso dia por dia, ajustado à fase dela.</p>
+      <p style="color:var(--mute);font-size:13px">Ninguém pode prometer que ela volta. Mas dá para parar de afastar ela e voltar a ser o homem que ela admirava.</p>
       <p style="color:var(--mute);font-size:13px">E fica tranquilo: se ela te bloqueou, você vai aprender a respeitar isso e o que fazer enquanto isso, sem insistir.</p>
     </div>
     <button class="cta pulse">Continuar missão ➜ Nível 5</button>
   </section>`);
   setTimeout(()=>{n.querySelector('#gArc').style.strokeDashoffset=314*(1-p.score/100);
     const t0=performance.now();(function tk(t){const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);const g=n.querySelector('#gN');if(!g)return;g.textContent=Math.round(e*p.score);if(k<1)requestAnimationFrame(tk)})(t0);
-    n.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');confetti(70);badge('📊','Perfil revelado: '+p.name)},250);
+    n.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');confetti(70);badge('🛡️','Fase '+p.fase.n+' revelada: '+p.fase.nome)},250);
   n.querySelector('.cta').onclick=next;
   return n;
 },
 proof(){
   const ph=[
-    ["🧊","Fase 1 · Dias 1–2","Quebrar o apagão emocional","Você para de cometer os erros que afastam ela e muda a imagem que ela tem de você."],
-    ["🧲","Fase 2 · Dias 3–5","Despertar a curiosidade","Mensagens leves que despertam boas lembranças e curiosidade sobre quem você é hoje."],
-    ["❤️‍🔥","Fase 3 · Dias 6–7","Reencontro","Como conduzir a conversa e o encontro sem parecer desesperado."],
+    ["🤫","Fase 1 · Dias 1–5","Silêncio Estratégico","A pressão para, de verdade. Você para de cometer os erros que reforçam o Modo Proteção, e o botão 🆘 te segura nos impulsos."],
+    ["🔥","Fase 2 · Dias 6–10","Mudança Visível","Rotina, corpo, amigos e cabeça no lugar: mudanças que ela consegue ver sem você dizer nada."],
+    ["💬","Fase 3 · Dias 11–15","Reabertura","A Mensagem Restauradora no momento certo para a fase dela, e como conduzir a conversa sem implorar."],
   ];
   const n=el(`<section>
     <span class="kicker">🗺️ Seu mapa da missão</span>
-    <h2>Assim funciona o seu <span class="hl">Protocolo da Reconquista</span></h2>
-    <p class="sub">Três fases, passo a passo, ajustadas ao seu perfil.</p>
+    <h2>Como desarmar o <span class="hl">Modo Proteção</span> dela</h2>
+    <p class="sub">O Desarme em 3 Fases: 15 dias, uma tarefa por dia, ajustado à fase em que ela está.</p>
     ${testimonialsBlock('',false,0,3)}
     <div class="loot">${ph.map(([e,f,t,d])=>`<div class="lootc show" style="border-color:rgba(239,68,68,.35);background:linear-gradient(90deg,rgba(239,68,68,.1),rgba(239,68,68,.02))"><div class="ic" style="background:#1c1010">${e}</div><div><s style="text-decoration:none;color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase">${f}</s><b>${t}</b><span style="font-size:13px;color:var(--mute)">${d}</span></div></div>`).join('')}</div>
     <button class="cta pulse">Quero começar minha missão!</button>
@@ -887,8 +896,8 @@ offer(){
   const p=profile();
   const n=el(`<section>
     <div class="center"><span class="kicker" style="color:var(--green);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.08)">✅ Protocolo gerado com sucesso</span>
-    <h2 style="margin-top:12px">Seu protocolo para reconquistar sua ex em <span class="hl">até 1 semana</span> está pronto!</h2>
-    <p class="sub">Perfil <b style="color:#fff">${p.name}</b> · Índice <b style="color:var(--green)">${p.score}%</b> · <b style="color:var(--gold)">🪙 ${money(S.xp)}</b></p></div>
+    <h2 style="margin-top:12px">Seu plano para <span class="hl">desarmar o Modo Proteção</span> dela está pronto!</h2>
+    <p class="sub">${p.fase.e} Fase ${p.fase.n}: <b style="color:#fff">${p.fase.nome}</b> · Perfil <b style="color:#fff">${p.name}</b> · <b style="color:var(--gold)">🪙 ${money(S.xp)}</b></p></div>
     ${CONFIG.vslEmbed?`<div class="video">${CONFIG.vslEmbed}</div>`
       :CONFIG.vslVideo?`<div class="video vsl" id="vsl"><video id="vv" src="${CONFIG.vslVideo}" poster="${CONFIG.vslPoster||''}" width="720" height="1280" playsinline webkit-playsinline muted autoplay preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
         <div class="vsl-pa"><b>▶</b></div><div class="vsl-bar"><i></i></div>
@@ -900,10 +909,10 @@ offer(){
     <div class="panel">
       <h2 style="font-size:19px;margin-top:0">Sua rota 👇</h2>
       <div class="tl">
-        <div class="tli"><b>Hoje</b><p>Você está aqui…</p></div>
-        <div class="tli"><b>48 horas</b><p>Ela começa a notar a sua mudança.</p></div>
-        <div class="tli"><b>5 dias</b><p>Ela volta a lembrar dos momentos bons com você.</p></div>
-        <div class="tli"><b>7 dias</b><p>O caminho para o reencontro está aberto.</p></div>
+        <div class="tli"><b>Hoje</b><p>Ela está na Fase ${p.fase.n} do Modo Proteção (${p.fase.nome}). Você está aqui…</p></div>
+        <div class="tli"><b>Dias 1 a 5 · Silêncio Estratégico</b><p>A pressão para, e você deixa de ser uma ameaça para ela.</p></div>
+        <div class="tli"><b>Dias 6 a 10 · Mudança Visível</b><p>Ela começa a ver um homem diferente, sem você dizer nada.</p></div>
+        <div class="tli"><b>Dias 11 a 15 · Reabertura</b><p>A conversa volta do jeito certo, sem implorar e sem joguinho.</p></div>
       </div>
     </div>
     ${testimonialsBlock('Deslize para o lado 👉',false,7,10)}
@@ -1016,7 +1025,10 @@ function wireVSL(n){
     if(CONFIG.vslMetricsUrl){try{navigator.sendBeacon(CONFIG.vslMetricsUrl,JSON.stringify({ev:name,...data,sid,t:Math.round(v.currentTime),ts:Date.now(),...utm}))}catch(e){}}
   };
   // oferta escondida até o vídeo chegar no preço (ou se a pessoa já chegou antes)
-  let revealed=!(CONFIG.vslRevealAt>0)||LS('rev')==='1';
+  let grp='tempo';
+  if(CONFIG.abReveal){try{grp=localStorage.getItem('prq_ab_reveal');if(grp!=='imediato'&&grp!=='tempo'){grp=Math.random()<.5?'imediato':'tempo';localStorage.setItem('prq_ab_reveal',grp)}}catch(e){grp='tempo'}
+    try{window.funil&&funil('ab','reveal',grp)}catch(e){}}
+  let revealed=!(CONFIG.vslRevealAt>0)||grp==='imediato'||LS('rev')==='1';
   const reveal=()=>{if(revealed&&rest.style.display!=='none')return;revealed=true;SS('rev','1');rest.style.display='';cta.style.display='';ev('VSLPitch',{t:Math.round(v.currentTime)})};
   if(!revealed){rest.style.display='none';cta.style.display='none'}
   ev('VSLView',{},false);
@@ -1083,7 +1095,13 @@ function profile(){
     {icon:"🔙",name:"O Que Soltou",text:"Foi você quem terminou, e isso pode ser uma vantagem: quando o término vem de você, muitas vezes ainda existe carinho do lado dela. Seu protocolo te mostra como voltar sem parecer inseguro."},
   ][m];
   const tt=["Menos de uma semana: a janela está totalmente aberta.","Entre 1 e 4 semanas: o momento ideal para agir.","Entre 1 e 3 meses: ainda existe memória emocional forte, mas é preciso agir já.","Mais de 3 meses: o caminho é mais longo, mas seu protocolo está ajustado para isso."][t];
-  return {...P,score,text:P.text+' <br><br><b>⏱️ '+tt+'</b>',s1:Math.min(95,score-6+(m===4?6:0)),s2:[94,82,64,48][t]};
+  let fi=[0,1,1,2][t]; if((m===1||m===2)&&t===0)fi=1; if(m===4)fi=Math.max(0,fi-1);
+  const fase=[
+    {n:1,nome:"Alerta",e:"🟡",d:"Ela acabou de se fechar e ainda está sensível a tudo o que você faz. Cada mensagem no impulso pesa o dobro agora. É a fase em que mais dá para virar o jogo, desde que a pressão pare hoje."},
+    {n:2,nome:"Distanciamento",e:"🟠",d:"Ela está se acostumando com a distância e criando uma casca. Insistir agora só confirma a decisão dela. O que desarma essa fase é espaço de verdade e uma mudança que ela consiga ver."},
+    {n:3,nome:"Fechamento",e:"🔴",d:"Ela fechou a porta para se proteger. Isso não quer dizer que acabou: quer dizer que só pressão zero e mudança visível, no tempo certo, desarmam essa proteção."},
+  ][fi];
+  return {...P,score,fase,text:P.text+' <br><br><b>⏱️ '+tt+'</b>',s1:Math.min(95,score-6+(m===4?6:0)),s2:[94,82,64,48][t]};
 }
 
 document.addEventListener('visibilitychange',()=>{try{if(document.hidden)AC&&AC.suspend();else if(S.sound)AC&&AC.resume()}catch(e){}});

@@ -20,7 +20,9 @@
 
   var ua = navigator.userAgent || '';
   // robots (Meta checking the ad link, previews, headless browsers) are recorded as 'robo' and left out of the admin
-  var robo = navigator.webdriver || /HeadlessChrome|facebookexternalhit|Facebot|meta-externalagent|bot|crawler|spider|Lighthouse|PageSpeed|preview/i.test(ua);
+  var robo = navigator.webdriver || /HeadlessChrome|facebookexternalhit|Facebot|meta-externalagent|bot|crawler|spider|Lighthouse|PageSpeed|preview/i.test(ua)
+    // Meta's link checker opens the URL with the UTMs encoded twice (utm_content arrives as "%5BADS+06%5D…") and never clicks anything
+    || /%5B|%5D|%7C/i.test(utm.utm_content || '');
   var device = robo ? 'robo' : (/Mobi|Android|iPhone|iPad/i.test(ua) ? 'celular' : 'computador');
   // browser the visit came in from (to compare the Instagram x Facebook x normal browser)
   var nav = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'facebook' : /CriOS|Chrome/i.test(ua) ? 'chrome' : /Safari/i.test(ua) ? 'safari' : 'outro';
