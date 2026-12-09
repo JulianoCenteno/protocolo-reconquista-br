@@ -92,6 +92,13 @@ tr.sec td{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacin
     </div>
 
     <div class="card">
+      <h2>Teste A/B: quando a oferta aparece</h2>
+      <div class="scroll"><table id="ab"></table></div>
+      <p class="note">Metade das pessoas vê a oferta e o botão assim que chega na página do vídeo (<b>Na hora</b>); a outra metade só quando o vídeo chega no preço, aos 163 s (<b>No tempo do vídeo</b>). Cada pessoa fica sempre no mesmo grupo.
+      Compare a coluna <b>Clicaram em comprar</b> em %. "Compraram" é estimado por quem chegou no upsell. Com menos de ~50 pessoas por grupo a diferença ainda pode ser sorte. O teste começou a gravar em 09/12.</p>
+    </div>
+
+    <div class="card">
       <h2>Por criativo (utm_content)</h2>
       <div class="scroll"><table id="cri"></table></div>
       <p class="note">Para aparecer o nome do criativo, o link do anúncio precisa ter utm_content (ex.: <code>?utm_campaign={{campaign.name}}&utm_content={{ad.name}}</code>).</p>
@@ -214,6 +221,12 @@ function render(d){
       <tr class="f-row"><td>Viram a página de desconto</td><td>${fmt(bk)}</td><td>${pct(bk,ini)}</td><td>—</td><td></td><td class="barc"><div class="bar" style="width:${(bk/max*100).toFixed(1)}%;background:#8b8b96"></div></td></tr>
       <tr class="f-row"><td>Clicaram em comprar com desconto</td><td>${fmt(bkc)}</td><td>${pct(bkc,ini)}</td><td>${pct(bkc,bk)}</td><td></td><td class="barc"><div class="bar" style="width:${(bkc/max*100).toFixed(1)}%;background:#8b8b96"></div></td></tr>`;
   $('#funil').innerHTML=h;
+
+  // A/B test (offer timing)
+  const AB=d.ab||[], nomeAB={imediato:'Na hora',tempo:'No tempo do vídeo (163 s)'};
+  const melhor=AB.length===2?AB.reduce((m,x)=>(x.checkout/(x.pessoas||1))>(m.checkout/(m.pessoas||1))?x:m):null;
+  $('#ab').innerHTML='<tr><th>Grupo</th><th>Chegaram na oferta</th><th>Ligaram o som</th><th>Chegaram no preço do vídeo</th><th>Clicaram em comprar</th><th>Compraram (estim.)</th></tr>'+
+    (AB.length?AB.map(x=>`<tr><td>${melhor===x?'🏆 ':''}${nomeAB[x.grupo]||esc(x.grupo)}</td><td>${fmt(x.pessoas)}</td><td>${fmt(x.som)} <span class="mut">(${pct(x.som,x.pessoas)})</span></td><td>${fmt(x.pitch)} <span class="mut">(${pct(x.pitch,x.pessoas)})</span></td><td class="ok">${fmt(x.checkout)} <span class="mut">(${pct(x.checkout,x.pessoas)})</span></td><td>${fmt(x.compraram)} <span class="mut">(${pct(x.compraram,x.pessoas)})</span></td></tr>`).join(''):'<tr><td colspan="6" class="mut">Ainda sem pessoas no teste neste período.</td></tr>');
 
   // creatives
   const cr=d.criativos||[];
