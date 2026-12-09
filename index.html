@@ -385,7 +385,7 @@ const CONFIG = {
   // Quem já chegou nesse ponto uma vez vê a oferta direto ao voltar.
   vslRevealAt: 163,
   // Teste A/B (08/12): metade vê a oferta na hora ("imediato"), metade só no vslRevealAt ("tempo").
-  // O grupo fica salvo no aparelho e vai para o painel como ev='ab', etapa='reveal'. false = todos no vslRevealAt.
+  // O grupo fica salvo no aparelho e vai para o painel como ev='vsl', etapa='AB_imediato' ou 'AB_tempo' (a tabela só aceita step/answer/vsl/checkout). false = todos no vslRevealAt.
   abReveal: true,
   // Opcional: URL que recebe as métricas do vídeo via POST (ex.: Supabase/planilha). "" = só Pixel.
   vslMetricsUrl: "",
@@ -1027,7 +1027,7 @@ function wireVSL(n){
   // oferta escondida até o vídeo chegar no preço (ou se a pessoa já chegou antes)
   let grp='tempo';
   if(CONFIG.abReveal){try{grp=localStorage.getItem('prq_ab_reveal');if(grp!=='imediato'&&grp!=='tempo'){grp=Math.random()<.5?'imediato':'tempo';localStorage.setItem('prq_ab_reveal',grp)}}catch(e){grp='tempo'}
-    try{window.funil&&funil('ab','reveal',grp)}catch(e){}}
+    try{window.funil&&funil('vsl','AB_'+grp)}catch(e){}}
   let revealed=!(CONFIG.vslRevealAt>0)||grp==='imediato'||LS('rev')==='1';
   const reveal=()=>{if(revealed&&rest.style.display!=='none')return;revealed=true;SS('rev','1');rest.style.display='';cta.style.display='';ev('VSLPitch',{t:Math.round(v.currentTime)})};
   if(!revealed){rest.style.display='none';cta.style.display='none'}
