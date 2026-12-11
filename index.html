@@ -274,6 +274,22 @@ h2{font-size:23px;font-weight:800;margin:12px 0 8px}
 .price .old{color:var(--dim);text-decoration:line-through;font-size:18px;font-weight:700}
 .price .new{font-family:"Bricolage Grotesque",sans-serif;font-size:58px;font-weight:800;line-height:1;margin:4px 0;color:var(--green)}
 .price .what{font-weight:700;font-size:15px}
+.planos{display:grid;gap:14px;margin-top:22px}
+.plano{text-align:left;padding:18px 16px;border-radius:18px;background:#111114;border:1.5px solid var(--line);position:relative}
+.plano.top{border:2px solid var(--green);background:linear-gradient(180deg,#14140f,#0e0e10);box-shadow:0 0 50px rgba(34,197,94,.15);padding-top:24px}
+.plano .rib{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--green);color:#052e16;font-size:11px;font-weight:900;letter-spacing:.08em;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.plano h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:20px}
+.plano ul{list-style:none;padding:0;margin:10px 0 12px;font-size:14px;display:grid;gap:5px}
+.plano li.no{color:var(--dim);text-decoration:line-through}
+.plano .pv{display:flex;align-items:baseline;gap:10px;justify-content:center}
+.plano .pv s{color:var(--dim);font-weight:700}
+.plano .pv b{font-family:"Bricolage Grotesque",sans-serif;font-size:46px;font-weight:800;color:var(--green);line-height:1}
+.plano:not(.top) .pv b{font-size:34px;color:#fff}
+.plano .cta.ghost{background:#26262c;box-shadow:none;animation:none;color:#fff}
+.upmodal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:18px}
+.upmodal .bx{max-width:420px;width:100%;background:#121215;border:2px solid var(--gold);border-radius:20px;padding:22px 18px;text-align:center;animation:pop .35s ease}
+.upmodal .no{background:none;border:0;color:var(--dim);text-decoration:underline;font-size:13px;margin-top:12px;cursor:pointer}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
 .price .once{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.05em;margin-top:6px}
 .guar{display:flex;gap:14px;align-items:center}
 .guar .seal{width:74px;height:74px;flex:none;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;font-size:11px;line-height:1.1;color:#111;background:radial-gradient(circle,var(--gold),var(--gold2));box-shadow:0 0 0 4px rgba(251,191,36,.2)}
@@ -377,6 +393,13 @@ const CONFIG = {
   checkoutUrl: "https://appdigitalhub.com.br/c/5EF0314F",   // as UTMs da URL são adicionadas automaticamente (quando for um link válido)
   priceOld: "R$ 297",
   price: "R$ 19,90",
+  // Dois planos na oferta + pop-up de upgrade (modelo "básico x completo").
+  // Só liga quando os checkouts do Básico e do Completo estiverem preenchidos; vazio = oferta antiga de um plano só.
+  planos: {
+    basico:   { preco: "R$ 10,90", checkout: "https://appdigitalhub.com.br/c/0E3EF333" },   // Protocolo + app (sem os 7 bônus). Entrega: código BASICO
+    completo: { preco: "R$ 27",    checkout: "https://appdigitalhub.com.br/c/3E066180" },   // tudo + 7 bônus. Entrega: código RECONQUISTA
+    upgrade:  { preco: "R$ 19,90", checkout: "https://appdigitalhub.com.br/c/5EF0314F" } // pop-up: Completo com desconto (checkout atual)
+  },
   socialCount: 5732,
   // Vídeo de vendas (VSL) hospedado no próprio site, com player e métricas próprios.
   vslVideo: "video/vsl-v3.mp4",
@@ -493,11 +516,68 @@ const S = {i:0, xp:0, ans:{}, sound:true, badges:[]};
 const $ = s=>document.querySelector(s);
 const el = (h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
 
-function checkoutHref(){
+function checkoutHref(url){
+  url=url||CONFIG.checkoutUrl;
   try{
-    const u=new URL(CONFIG.checkoutUrl); const p=new URLSearchParams(location.search);
+    const u=new URL(url); const p=new URLSearchParams(location.search);
     p.forEach((v,k)=>u.searchParams.set(k,v)); return u.toString();
-  }catch(e){return CONFIG.checkoutUrl}
+  }catch(e){return url}
+}
+/* ---------- Dois planos + pop-up de upgrade ---------- */
+function planosOn(){const P=CONFIG.planos;return !!(P&&P.basico.checkout&&P.completo.checkout&&P.upgrade.checkout)}
+function planosBlock(){
+  const P=CONFIG.planos;
+  return `<div class="planos" id="planos">
+    <div class="plano top">
+      <div class="rib">⭐ MAIS ESCOLHIDO · GARANTIA DE 60 DIAS</div>
+      <h3>Plano Completo</h3>
+      <ul>
+        <li>✅ Protocolo da Reconquista completo</li>
+        <li>✅ App com a Rota de 15 Dias e o botão SOS</li>
+        <li>✅ <b>Os 7 bônus</b> (Guia de Mensagens, Se Ela Te Bloqueou, Sinais de Interesse e mais)</li>
+        <li>✅ Presente Surpresa: Kit de Emergência Emocional</li>
+        <li>✅ Todos os ebooks em PDF</li>
+      </ul>
+      <div class="pv"><s>${CONFIG.priceOld}</s><b>${P.completo.preco}</b></div>
+      <div class="once" style="text-align:center;margin:6px 0 10px">PAGAMENTO ÚNICO · SEM MENSALIDADE</div>
+      <a class="cta pulse" data-plano="completo">Quero o Plano Completo!</a>
+    </div>
+    <div class="plano">
+      <h3>Plano Básico</h3>
+      <ul>
+        <li>✅ Protocolo da Reconquista</li>
+        <li>✅ App com a Rota de 15 Dias</li>
+        <li class="no">Os 7 bônus</li>
+        <li class="no">Kit de Emergência Emocional</li>
+      </ul>
+      <div class="pv"><b>${P.basico.preco}</b></div>
+      <div class="once" style="text-align:center;margin:6px 0 10px">PAGAMENTO ÚNICO</div>
+      <a class="cta ghost" data-plano="basico">Quero só o Básico</a>
+    </div>
+  </div>`;
+}
+function irPlano(qual){
+  const P=CONFIG.planos;try{window.funil&&funil('vsl','PLANO_'+qual)}catch(e){}
+  track('checkout');location.href=checkoutHref(P[qual].checkout);
+}
+function upgradePopup(){
+  const P=CONFIG.planos;try{window.funil&&funil('vsl','PLANO_popup')}catch(e){}
+  const m=el(`<div class="upmodal"><div class="bx">
+    <span class="kicker gold">⚠️ Espera! Oferta única</span>
+    <h2 style="font-size:22px;margin-top:10px">Leve o <span class="hl">Plano Completo</span> por só ${P.upgrade.preco}</h2>
+    <p class="sub" style="margin-top:8px">Por pouco mais que o Básico você recebe <b style="color:#fff">os 7 bônus + o Kit de Emergência Emocional</b>. Este desconto só aparece agora.</p>
+    <div class="pv" style="display:flex;justify-content:center;align-items:baseline;gap:10px;margin:14px 0 4px"><s style="color:var(--dim);font-weight:700">${P.completo.preco}</s><b style="font-family:'Bricolage Grotesque',sans-serif;font-size:44px;color:var(--green)">${P.upgrade.preco}</b></div>
+    <a class="cta pulse" data-up="1">Sim! Quero o Completo por ${P.upgrade.preco}</a>
+    <button class="no" data-up="0">Não, quero só o Básico por ${P.basico.preco}</button>
+  </div></div>`);
+  m.querySelector('[data-up="1"]').onclick=()=>irPlano('upgrade');
+  m.querySelector('[data-up="0"]').onclick=()=>irPlano('basico');
+  m.onclick=e=>{if(e.target===m)m.remove()};
+  document.body.appendChild(m);
+}
+function wirePlanos(root){
+  root.querySelectorAll('[data-plano]').forEach(a=>{a.href='#planos';a.onclick=e=>{e.preventDefault();
+    if(a.dataset.plano==='basico')upgradePopup();else irPlano('completo')}});
 }
 function track(ev,data){try{window.funil&&(ev==='checkout'?funil('checkout','oferta'):funil('step',(data||{}).step))}catch(e){}try{window.fbq&&fbq('trackCustom',ev==='checkout'?'CliqueCheckout':'QuizStep',data||{})}catch(e){}}
 function img(src,fallback,cls){return `<img src="${encodeURI(src)}" alt="" ${cls?`class="${cls}"`:''} onerror="this.remove()">`+''}
@@ -925,20 +1005,20 @@ offer(){
     <div class="panel gold">
       <div class="center"><span class="kicker gold">🎁 Seu prêmio do baú</span><h2 style="font-size:19px">7 bônus exclusivos de presente</h2></div>
       ${BONUSES.map((b,k)=>`<div class="bonus"><div class="ic">${b.e}${img(CONFIG.bonusImages[k]||'')}</div><div><span class="tag">DESBLOQUEADO</span><b>${k<6?'Bônus '+(k+1)+': ':''}${b.t}</b><div class="pr"><s>De R$ ${b.v},00</s> → <em>GRÁTIS</em></div><p>${b.d}</p></div></div>`).join('')}
-      <p class="center" style="margin-top:10px;font-size:14px">Todos esses bônus somam mais de <b style="color:var(--gold)">R$ 297</b> e hoje vêm <b>GRÁTIS</b> com o seu protocolo.</p>
+      <p class="center" style="margin-top:10px;font-size:14px">Todos esses bônus somam mais de <b style="color:var(--gold)">R$ 297</b> e hoje vêm <b>GRÁTIS</b> ${planosOn()?'no <b>Plano Completo</b>':'com o seu protocolo'}.</p>
     </div>
 
-    <div class="price">
+    ${planosOn()?planosBlock():`<div class="price">
       <div class="rib">✓ GARANTIA DE 60 DIAS</div>
       <div class="old">${CONFIG.priceOld}</div>
       <div class="new">${CONFIG.price}</div>
       <div class="what">Protocolo da Reconquista + 7 Bônus</div>
       <div class="once">PAGAMENTO ÚNICO — SEM MENSALIDADE NEM RENOVAÇÃO</div>
       <a class="cta pulse" data-checkout>Começar a reconquista agora!</a>
-    </div>
+    </div>`}
     <div class="panel center" style="border-color:rgba(239,68,68,.4)">
       <span class="kicker">♾️ Acesso vitalício</span>
-      <p style="margin-top:10px">Pagamento único de <b>${CONFIG.price}</b> · Pix ou cartão · acesso imediato e vitalício.</p>
+      <p style="margin-top:10px">Pagamento único${planosOn()?'':` de <b>${CONFIG.price}</b>`} · Pix ou cartão · acesso imediato e vitalício.</p>
     </div>
 
     <div class="panel guar">
@@ -975,8 +1055,8 @@ offer(){
     setTimeout(()=>{rest.style.display='';n.querySelector('.cta').style.display='';},CONFIG.revealDelaySec*1000);}
   wireTestimonials(n);
   n.querySelectorAll('.faq button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));
-  wireCheckout(n);
-  const sticky=$('#sticky');sticky.querySelector('[data-price]').textContent=CONFIG.price;wireCheckout(sticky);
+  wireCheckout(n);wirePlanos(n);
+  const sticky=$('#sticky');sticky.querySelector('[data-price]').textContent=planosOn()?'a partir de '+CONFIG.planos.basico.preco:CONFIG.price;wireCheckout(sticky);
   const firstCta=n.querySelector('[data-checkout]');
   const io=new IntersectionObserver(([e])=>sticky.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0));
   setTimeout(()=>io.observe(firstCta),300);
@@ -1059,7 +1139,9 @@ function wireVSL(n){
   document.addEventListener('visibilitychange',()=>{if(!sound||!v.isConnected)return;if(document.hidden){v.pause()}else if(!box.classList.contains('paused')){v.play().catch(()=>{})}});
 }
 
-function wireCheckout(root){root.querySelectorAll('[data-checkout]').forEach(a=>{a.href=checkoutHref();a.target='_top';a.onclick=()=>track('checkout')})}
+function wireCheckout(root){root.querySelectorAll('[data-checkout]').forEach(a=>{
+  if(planosOn()){a.href='#planos';a.removeAttribute('target');a.onclick=e=>{e.preventDefault();const b=$('#planos');b&&b.scrollIntoView({behavior:'smooth',block:'start'})};return}
+  a.href=checkoutHref();a.target='_top';a.onclick=()=>track('checkout')})}
 
 function startMission(fast){
   const box=$('#screens');box.innerHTML='';

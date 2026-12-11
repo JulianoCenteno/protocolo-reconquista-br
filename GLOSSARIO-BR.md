@@ -47,6 +47,10 @@ El Desgastado → O Desgastado · El Arrepentido → O Arrependido · El Apagón
 | Produto | ES (USD) | BR |
 |---|---|---|
 | Principal | $19,90 (de $297) | R$ 19,90 (de R$ 297) |
+| Plano Básico (sem os 7 bônus) · checkout 0E3EF333 · código BASICO | — | R$ 10,90 |
+| Plano Completo (oferta do principal) · checkout 3E066180 | — | R$ 27 |
+| Upgrade do pop-up (= oferta principal 5EF0314F) | — | R$ 19,90 |
+| 7 Bônus avulsos (vitrine do app) · checkout 807A81DA · código BONUS | — | R$ 9,90 |
 | Back-redirect (desconto) | $12,90 | R$ 14,90 |
 | Bump 1 · Pack de Mensagens | $7,90 | R$ 9,90 |
 | Bump 2 · Plano Anti-Recaída | $9,90 | R$ 14,90 |

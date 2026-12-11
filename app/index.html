@@ -163,17 +163,20 @@ textarea:focus,input:focus{border-color:rgba(239,68,68,.6)}
    ===================================================== */
 const CONFIG = {
   codes: {
-    "RECONQUISTA": ["core"],             // produto principal
+    "RECONQUISTA": ["core","bonus"],     // Plano Completo (protocolo + 7 bônus)
+    "BASICO":      ["core","basico"],    // Plano Básico (só o protocolo; "basico" é só uma marca)
+    "BONUS":       ["bonus"],            // 7 bônus avulsos (para quem comprou o Básico)
     "MENSAGENS":   ["bump1"],            // order bump 1
     "ANTIRECAIDA": ["bump2"],            // order bump 2
     "INESQUECIVEL": ["upsell"],          // upsell / downsell
     "AUDIO":       ["bump3"],            // order bump 3: Protocolo em Áudio
     "QUIMICA":     ["upsell2"],          // upsell 2 / downsell 2: Química a Dois
     "REENCONTRO":  ["upsell3"],          // upsell 3 / downsell 3: Roteiro do Reencontro
-    "RECONQUISTAVIP": ["core","bump1","bump2","bump3","upsell","upsell2","upsell3"] // acesso total (suporte/testes)
+    "RECONQUISTAVIP": ["core","bonus","bump1","bump2","bump3","upsell","upsell2","upsell3"] // acesso total (suporte/testes)
   },
   // Onde comprar cada produto se estiver bloqueado
   buy: {
+    bonus: "https://appdigitalhub.com.br/c/807A81DA", // checkout dos 7 bônus avulsos (código BONUS). Vazio = mostra o contato do suporte
     bump1: "https://appdigitalhub.com.br/c/B65F45D5",
     bump2: "https://appdigitalhub.com.br/c/9D8B432E",
     bump3: "https://appdigitalhub.com.br/c/D1B88472", // Protocolo em Áudio R$ 9,90
@@ -182,7 +185,7 @@ const CONFIG = {
     upsell3: "https://appdigitalhub.com.br/c/D12C92FE", // Roteiro do Reencontro R$ 19,90 (downsell F18A90E6 R$ 12,90)
     upsellOferta: "https://appdigitalhub.com.br/c/4168BC77" // R$ 27: oferta de boas-vindas dentro do app
   },
-  productNames: { core:"Protocolo", bump1:"Pack de Mensagens", bump2:"Plano Anti-Recaída", bump3:"Protocolo em Áudio", upsell:"Homem Inesquecível", upsell2:"Química a Dois", upsell3:"Roteiro do Reencontro" },
+  productNames: { core:"Protocolo", bonus:"7 Bônus + Kit de Emergência", bump1:"Pack de Mensagens", bump2:"Plano Anti-Recaída", bump3:"Protocolo em Áudio", upsell:"Homem Inesquecível", upsell2:"Química a Dois", upsell3:"Roteiro do Reencontro" },
   supportEmail: "digitalmaker23@gmail.com"
 };
 
@@ -190,6 +193,8 @@ const CONFIG = {
 const KEY='prq_br_v1';
 const DEF={owned:[],done:{},tasks:{},chal:{},diary:[],pts:0,name:"",streak:{last:"",n:0}};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S={...DEF}}
+// Quem entrou antes dos planos (código RECONQUISTA antigo = só "core") continua com os bônus.
+if(S.owned.includes('core')&&!S.owned.includes('basico')&&!S.owned.includes('bonus')){S.owned.push('bonus');try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const owns=p=>S.owned.includes(p);
 const $=s=>document.querySelector(s);
@@ -276,7 +281,7 @@ function viewHome(){
   <div class="quick">
     <button onclick="SOS.open()"><b>🆘</b><span>Quero mandar mensagem</span><small>Use antes de enviar qualquer coisa</small></button>
     <button onclick="go('msgs')"><b>💬</b><span>Mensagens prontas</span><small>${CONTENT.messages.filter(m=>owns(m.product)).length} modelos</small></button>
-    <button onclick="go('mods',{tab:'bonus'})"><b>🎁</b><span>Seus 7 bônus</span><small>Liberados</small></button>
+    <button onclick="go('mods',{tab:'bonus'})"><b>🎁</b><span>Seus 7 bônus</span><small>${owns('bonus')?'Liberados':'🔒 Bloqueados'}</small></button>
     <button onclick="go('diary')"><b>📓</b><span>Diário</span><small>${S.diary.length} anotações</small></button>
   </div>
   <button class="mod" style="margin-top:12px" onclick="go('books')"><div class="ic">📚</div><div class="grow"><b>Seus ebooks em PDF</b><small>Manual + 7 bônus para baixar e imprimir</small></div><div class="st">›</div></button>
@@ -309,11 +314,11 @@ function modRow(m){
     <div class="st ${!locked&&d===t?'ok':''}">${locked?'🔒':d===t?'✓':d+'/'+t}</div></button>`;
 }
 function viewMods(){
-  const core=coreMods(),bon=mods().filter(m=>m.bonus),ext=mods().filter(m=>m.product!=='core'&&(owns(m.product)||CONFIG.buy[m.product]));
+  const core=coreMods(),bon=mods().filter(m=>m.bonus),ext=mods().filter(m=>m.product!=='core'&&!m.bonus&&(owns(m.product)||CONFIG.buy[m.product]));
   return `<span class="kick">Conteúdo</span><h1 class="h1">Módulos do protocolo</h1>
   <p class="sub">Siga na ordem. Cada lição concluída vale 🪙 10 pontos.</p>
   <div class="sec">O protocolo</div>${core.map(modRow).join('')}
-  <div class="sec" id="bonus">🎁 Seus bônus</div>${bon.map(modRow).join('')}
+  <div class="sec" id="bonus">🎁 ${owns('bonus')?'Seus bônus':'Os 7 bônus (Plano Completo)'}</div>${bon.map(modRow).join('')}
   <div class="sec">⭐ Conteúdo extra</div>${ext.map(modRow).join('')}`;
 }
 function viewMod(){
@@ -395,7 +400,12 @@ function viewDiary(){
 }
 function saveDiary(){const x=$('#dt').value.trim();if(!x)return;S.diary.push({t:Date.now(),x});addPts(3,'diário');render()}
 function viewLocked(p){
-  p=p||route.p;const m=mods().find(x=>x.product===p);
+  p=p||route.p;
+  if(p==='bonus')return `<button class="back" onclick="go('mods')">← Módulos</button>
+  <div class="card gold lockbox"><b>🎁</b><span class="kick g">🔒 Só no Plano Completo</span><h2 style="margin-top:6px">Os 7 bônus + Kit de Emergência Emocional</h2><p class="sub" style="margin-top:6px">Guia de Mensagens Estratégicas, O Que Fazer se Ela Te Bloqueou, Como Ler os Sinais de Interesse, Erros que Matam a Reconquista, Transformação Masculina, Intimidade e Conexão no Casal e o Kit de Emergência Emocional.</p>
+  ${CONFIG.buy.bonus?`<a class="btn" href="${CONFIG.buy.bonus}" target="_blank" rel="noopener" onclick="window.funil&&funil('checkout','app_bonus')">Liberar os 7 bônus</a>`:`<p class="sub" style="margin-top:10px">Para liberar, fale com ${esc(CONFIG.supportEmail)}</p>`}
+  <button class="btn ghost" onclick="go('settings')">Já comprei: digitar código</button></div>`;
+  const m=mods().find(x=>x.product===p);
   return `<button class="back" onclick="go('mods')">← Módulos</button>
   <div class="card gold lockbox"><b>${m.icon}</b><span class="kick g">🔒 Conteúdo extra</span><h2 style="margin-top:6px">${esc(m.title)}</h2><p class="sub" style="margin-top:6px">${esc(m.desc)}</p>
   <a class="btn" href="${CONFIG.buy[p]}" target="_blank" rel="noopener">Liberar agora</a>
@@ -403,7 +413,7 @@ function viewLocked(p){
 }
 function viewSettings(){
   return `<button class="back" onclick="go('home')">← Início</button><h1 class="h1">Meu acesso</h1>
-  <div class="card"><b>Produtos ativos</b>${['core','bump1','bump2','bump3','upsell','upsell2','upsell3'].map(p=>`<p class="sub" style="margin-top:6px">${owns(p)?'✅':'🔒'} ${CONFIG.productNames[p]}</p>`).join('')}</div>
+  <div class="card"><b>Produtos ativos</b>${['core','bonus','bump1','bump2','bump3','upsell','upsell2','upsell3'].map(p=>`<p class="sub" style="margin-top:6px">${owns(p)?'✅':'🔒'} ${CONFIG.productNames[p]}</p>`).join('')}</div>
   <div class="card"><b>Digitar um código</b><p class="sub" style="font-size:13px">Se você comprou um produto extra, digite aqui o código que recebeu.</p>
   <input id="cd2" placeholder="Código" style="margin-top:10px;text-transform:uppercase;text-align:center;letter-spacing:.08em"><div class="err" id="er2"></div>
   <button class="btn" onclick="addCode()">Ativar</button></div>
@@ -416,13 +426,13 @@ function addCode(){const p=redeem($('#cd2').value);if(!p){$('#er2').textContent=
 /* ---------- EBOOKS PDF ---------- */
 const EBOOKS={
   core:{f:'protocolo-da-reconquista',t:'Manual: Protocolo da Reconquista',p:42},
-  b1:{f:'bonus-1-guia-de-mensagens-estrategicas',t:'Bônus 1: Guia de Mensagens Estratégicas',p:14},
-  b2:{f:'bonus-2-o-que-fazer-se-ela-te-bloqueou',t:'Bônus 2: O Que Fazer se Ela Te Bloqueou',p:13},
-  b3:{f:'bonus-3-como-ler-os-sinais-de-interesse',t:'Bônus 3: Como Ler os Sinais de Interesse',p:9},
-  b4:{f:'bonus-4-erros-que-matam-a-reconquista',t:'Bônus 4: Erros que Matam a Reconquista',p:11},
-  b5:{f:'bonus-5-transformacao-masculina',t:'Bônus 5: Transformação Masculina',p:11},
-  b6:{f:'bonus-6-intimidade-e-conexao-no-casal',t:'Bônus 6: Intimidade e Conexão no Casal',p:9},
-  b7:{f:'presente-surpresa-kit-de-emergencia-emocional',t:'Presente Surpresa: Kit de Emergência Emocional',p:10},
+  b1:{f:'bonus-1-guia-de-mensagens-estrategicas',t:'Bônus 1: Guia de Mensagens Estratégicas',p:14,prod:'bonus'},
+  b2:{f:'bonus-2-o-que-fazer-se-ela-te-bloqueou',t:'Bônus 2: O Que Fazer se Ela Te Bloqueou',p:13,prod:'bonus'},
+  b3:{f:'bonus-3-como-ler-os-sinais-de-interesse',t:'Bônus 3: Como Ler os Sinais de Interesse',p:9,prod:'bonus'},
+  b4:{f:'bonus-4-erros-que-matam-a-reconquista',t:'Bônus 4: Erros que Matam a Reconquista',p:11,prod:'bonus'},
+  b5:{f:'bonus-5-transformacao-masculina',t:'Bônus 5: Transformação Masculina',p:11,prod:'bonus'},
+  b6:{f:'bonus-6-intimidade-e-conexao-no-casal',t:'Bônus 6: Intimidade e Conexão no Casal',p:9,prod:'bonus'},
+  b7:{f:'presente-surpresa-kit-de-emergencia-emocional',t:'Presente Surpresa: Kit de Emergência Emocional',p:10,prod:'bonus'},
   x1:{f:'pack-de-mensagens-para-cada-situacao',t:'Pack de Mensagens para Cada Situação',p:12,prod:'bump1'},
   x2:{f:'plano-anti-recaida',t:'Plano Anti-Recaída',p:14,prod:'bump2'},
   x3:{f:'homem-inesquecivel-desafio-de-30-dias',t:'Homem Inesquecível: Desafio de 30 Dias',p:20,prod:'upsell'},

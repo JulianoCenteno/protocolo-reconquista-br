@@ -136,6 +136,8 @@ const OFFER = {
   priceNew: 19.9,
   noThanksUrl: "https://appdigitalhub.com.br/c/5EF0314F?up=nao",   // UPSELL 3 (Roteiro do Reencontro). "Não" → /reencontro-desconto/
 };
+// Plano Básico tem checkout próprio: a Digital Hub abre esta página com ?ck=CODIGO (configurado no funil do produto).
+try{const ck=new URLSearchParams(location.search).get('ck');if(/^[A-F0-9]{8}$/.test(ck||'')){OFFER.checkoutUrl=OFFER.checkoutUrl.replace('5EF0314F',ck);OFFER.noThanksUrl=OFFER.noThanksUrl.replace('5EF0314F',ck)}}catch(e){}
 const fmt=v=>'R$ '+(+v).toFixed(2).replace('.',',');
 document.querySelector('[data-old]').textContent=fmt(OFFER.priceOld);
 document.querySelector('[data-new]').textContent=fmt(OFFER.priceNew);

@@ -3,7 +3,7 @@
    ========================================================= */
 CONTENT.modules.push(
 {
-  id: "b1", product: "core", bonus: 1, icon: "💬", cover: "../images/bonos/bono-1.webp",
+  id: "b1", product: "bonus", bonus: 1, icon: "💬", cover: "../images/bonos/bono-1.webp",
   title: "Bônus 1: Guia de Mensagens Estratégicas",
   desc: "Como mandar mensagem sem parecer desesperado e conduzir bem cada conversa.",
   lessons: [
@@ -25,7 +25,7 @@ CONTENT.modules.push(
   ]
 },
 {
-  id: "b2", product: "core", bonus: 2, icon: "🔒", cover: "../images/bonos/bono-2.webp",
+  id: "b2", product: "bonus", bonus: 2, icon: "🔒", cover: "../images/bonos/bono-2.webp",
   title: "Bônus 2: O Que Fazer se Ela Te Bloqueou",
   desc: "Como agir com maturidade quando ela te bloqueou, e por que isso não é o fim.",
   lessons: [
@@ -61,7 +61,7 @@ CONTENT.modules.push(
   ]
 },
 {
-  id: "b3", product: "core", bonus: 3, icon: "👀", cover: "../images/bonos/bono-3.webp",
+  id: "b3", product: "bonus", bonus: 3, icon: "👀", cover: "../images/bonos/bono-3.webp",
   title: "Bônus 3: Como Ler os Sinais de Interesse",
   desc: "Aprenda a diferenciar quando avançar e quando dar espaço.",
   lessons: [
@@ -92,7 +92,7 @@ CONTENT.modules.push(
   ]
 },
 {
-  id: "b4", product: "core", bonus: 4, icon: "⚠️", cover: "../images/bonos/bono-4.webp",
+  id: "b4", product: "bonus", bonus: 4, icon: "⚠️", cover: "../images/bonos/bono-4.webp",
   title: "Bônus 4: Erros que Matam a Reconquista",
   desc: "Os erros mais comuns que acabam com qualquer chance.",
   lessons: [
@@ -113,7 +113,7 @@ CONTENT.modules.push(
   ]
 },
 {
-  id: "b5", product: "core", bonus: 5, icon: "💪", cover: "../images/bonos/bono-5.webp",
+  id: "b5", product: "bonus", bonus: 5, icon: "💪", cover: "../images/bonos/bono-5.webp",
   title: "Bônus 5: Transformação Masculina",
   desc: "Um guia prático para você virar a sua melhor versão.",
   lessons: [
@@ -133,7 +133,7 @@ CONTENT.modules.push(
   ]
 },
 {
-  id: "b6", product: "core", bonus: 6, icon: "🔥", cover: "../images/bonos/bono-6.webp",
+  id: "b6", product: "bonus", bonus: 6, icon: "🔥", cover: "../images/bonos/bono-6.webp",
   title: "Bônus 6: Intimidade e Conexão no Casal",
   desc: "Como reconstruir a cumplicidade, o desejo e a intimidade quando vocês voltarem.",
   lessons: [
@@ -161,7 +161,7 @@ CONTENT.modules.push(
   ]
 },
 {
-  id: "b7", product: "core", bonus: 7, icon: "🎁", cover: "../images/bonos/bono-7.webp",
+  id: "b7", product: "bonus", bonus: 7, icon: "🎁", cover: "../images/bonos/bono-7.webp",
   title: "Presente Surpresa: Kit de Emergência Emocional",
   desc: "Ferramentas para os momentos difíceis: o botão 🆘, respiração guiada e o seu Diário.",
   lessons: [
