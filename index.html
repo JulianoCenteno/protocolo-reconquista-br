@@ -20,6 +20,16 @@
    O grupo fica salvo no aparelho (prq_entrada) e vai para o painel como ev='vsl', etapa='ENTRADA_quiz' | 'ENTRADA_pagina'.
    Quem já tinha visitado antes do teste fica no quiz ('antigo') e não entra na conta. Forçar: ?entrada=quiz ou ?entrada=pagina.
    Para desligar o teste: AB_ENTRADA=false (todo mundo no quiz). */
+/* Teste A/B da 1ª tela (11/12): visitantes NOVOS veem a tela 'atual' ou a 'nova' (mais curta, as 4 respostas cabem sem rolar).
+   Fica salvo no aparelho (prq_intro) e vai para o painel como ev='vsl', etapa='INTRO_atual' | 'INTRO_nova'. Forçar: ?intro=nova | ?intro=atual.
+   Para encerrar: AB_INTRO=false e INTRO_PADRAO = a vencedora. */
+var AB_INTRO=true, INTRO_PADRAO='atual';
+(function(){var g=INTRO_PADRAO,t=false;try{var f=new URLSearchParams(location.search).get('intro'),k='prq_intro',s=localStorage.getItem(k);
+  if(f==='nova'||f==='atual'){g=f}
+  else if(!AB_INTRO){g=INTRO_PADRAO}
+  else if(s==='nova'||s==='atual'){g=s;t=true}
+  else if(!localStorage.getItem('prq_sid')){g=Math.random()<.5?'nova':'atual';localStorage.setItem(k,g);t=true}
+}catch(e){}window.INTRO=g;window.INTRO_TESTE=t})();
 var AB_ENTRADA=false; // encerrado em 11/12: quiz venceu (30 x 24 pessoas, 1 x 0 venda, página com 3x mais saídas)
 (function(){var g='quiz';try{var f=new URLSearchParams(location.search).get('entrada'),k='prq_entrada';g=localStorage.getItem(k);
   if(f==='quiz'||f==='pagina'){g=f}
@@ -152,6 +162,16 @@ h2{font-size:23px;font-weight:800;margin:12px 0 8px}
 .q1{margin-top:16px;padding:14px 12px 4px;border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(255,255,255,.03);text-align:left}
 .q1 h2{font-size:18px;margin:6px 0 0;text-align:left}
 .q1 .opts{margin-top:12px}
+.intro-nova{padding-top:8px}
+.intro-nova .hero-logo.mini{width:56px;height:46px;margin:0 auto}
+.intro-nova .hero-logo.mini img{width:46px;height:46px}
+.intro-nova h1{font-size:25px;margin:8px 0 4px}
+.intro-nova .sub{font-size:14px}
+.intro-nova .q1{margin-top:12px;padding:12px 10px 2px}
+.intro-nova .q1 h2{font-size:19px}
+.intro-nova .opts{gap:8px;margin-top:10px}
+.intro-nova .opt{padding:12px 14px;font-size:15px}
+.intro-nova .safe{margin-top:10px}
 .q1-tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
 .perk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:11px;color:var(--mute);font-weight:600}
@@ -338,6 +358,8 @@ h2{font-size:23px;font-weight:800;margin:12px 0 8px}
 .lvl b{font-family:"Bricolage Grotesque",sans-serif;font-size:64px;font-weight:800;text-shadow:0 0 40px rgba(239,68,68,.8)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:57}
 .stretch{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(251,191,36,.03));border:1px solid rgba(251,191,36,.35);font-size:13px;font-weight:800;color:var(--gold);animation:in .6s}
+.loopbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(251,191,36,.03));border:1px dashed rgba(251,191,36,.45);font-size:13px;color:#fde68a}
+.loopbox b{color:#fff}
 .mirror{margin-top:10px;padding:10px 12px;border-left:3px solid var(--red);background:rgba(239,68,68,.06);border-radius:0 10px 10px 0;font-size:13.5px;color:#e4e4e7}
 .teaser{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:14px;background:var(--card);border:1px dashed rgba(239,68,68,.45)}
 .teaser .av{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#1c1010;flex:none}
@@ -495,9 +517,13 @@ const STEPS = [
    opts:[["⚡","Menos de uma semana"],["📅","Entre 1 e 4 semanas"],["🗓️","Entre 1 e 3 meses"],["⏳","Mais de 3 meses"]],
    badge:["🏁","Primeiro passo dado"]},
   {id:"motivo", type:"q", level:2, xp:60,
+   loop:'🔓 No seu resultado: <b>em que fase do Modo Proteção ela está</b> e o que passa na cabeça dela quando você some.',
    mirror:a=>["Menos de uma semana: você está no melhor momento para agir. Agora preciso entender <b>o que aconteceu</b>.","Entre 1 e 4 semanas: a janela está aberta. Agora me diz <b>por que terminou</b>.","Entre 1 e 3 meses: ainda existe uma memória emocional forte. Para ajustar seu plano, preciso saber <b>o motivo</b>.","Mais de 3 meses: seu caso pede uma abordagem especial. Vamos começar pelo <b>motivo</b>."][a.tiempo],
    title:'Por que <span class="hl">ela</span> terminou com você?',
    opts:[["🌪️","Brigamos muito e a relação foi se desgastando"],["💥","Cometi um erro grave: uma traição ou uma mentira"],["🧊","Ela disse que não sentia mais o mesmo por mim"],["❓","Não sei ao certo, ela simplesmente foi embora"],["🔙","Fui eu que terminei, mas me arrependi"]]},
+  {id:"sim_sente", type:"yes", level:2, xp:30,
+   title:'Mesmo depois de tudo, você sente que <span class="hl">ainda existe algo</span> entre vocês?',
+   opts:[["💞","Sim, sinto que ainda existe"],["🤔","Sim, mas não sei se ela sente o mesmo"]]},
   {id:"dolor", type:"grid", level:3, xp:70,
    mirror:a=>["As brigas desgastam, mas o sentimento costuma continuar ali.","Um erro não define o fim. Muitos homens com uma história parecida conseguiram virar o jogo.","Quando ela diz que 'não sente mais o mesmo', quase sempre é um apagão temporário.","Não saber por que ela foi embora é o que mais dói. Vamos descobrir.","Se arrepender é sinal de que ainda existe algo para salvar."][a.motivo],
    validate:["🤝","Você não está sozinho","Essa é uma das respostas mais escolhidas pelos homens que completam a missão. O que você sente é normal, e tem solução."],
@@ -511,11 +537,19 @@ const STEPS = [
    badge:["🔥","Coragem: você encarou seu medo"]},
   {id:"analisis", type:"analyze", level:4},
   {id:"resultado", type:"result", level:4},
+  {id:"sim_erros", type:"yes", level:5, xp:30,
+   loop:'🔓 No vídeo do final: <b>o erro que quase todo homem comete</b> depois do término, e que faz ela se fechar ainda mais.',
+   title:'Agora que você sabe a fase dela: está disposto a <span class="hl">parar de cometer os erros</span> que reforçam o Modo Proteção?',
+   opts:[["✋","Sim, quero parar hoje mesmo"],["🧭","Sim, só preciso saber quais são"]]},
   {id:"deseo", type:"q", level:5, xp:90,
    mirror:a=>"Seu perfil <b>"+profile().name+"</b> responde muito bem aos estímulos emocionais certos.",
    title:'Além das mensagens e do seu protocolo, quer que eu te mostre como fazer ela <span class="hl">voltar a ter vontade de ficar com você</span>?',
    opts:[["❤️‍🔥","Sim, quero que ela sinta de verdade a minha falta"],["🚀","Sim, mas quero algo direto e que funcione rápido"]]},
   {id:"prueba", type:"proof", level:5},
+  {id:"sim_plano", type:"yes", level:6, xp:30,
+   loop:'🎁 Ao terminar: seu protocolo de 15 dias + <b>uma recompensa surpresa</b> liberada no final.',
+   title:'Se você tivesse <span class="hl">uma tarefa simples por dia</span> no celular, seguiria o plano pelos 15 dias?',
+   opts:[["✅","Sim, eu sigo até o fim"],["📱","Sim, se for simples e rápido"]]},
   {id:"compromiso", type:"q", level:6, xp:100,
    title:'Quer ver, em um vídeo de 3 minutos, o <span class="hl">passo a passo exato</span> para desarmar o Modo Proteção dela?',
    pre:"Última pergunta: você se compromete a assistir até o final e aplicar hoje?",
@@ -686,8 +720,8 @@ const MUSIC=(()=>{
     duck(v=.35,ms=1200){ if(!on||!master||audioEl)return; const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(CONFIG.musicVolume*v,t+.08);master.gain.linearRampToValueAtTime(CONFIG.musicVolume,t+ms/1000)}
   };
 })();
-const MUSIC_LEVEL={salespage:0,intro:0,q:1,grid:1,analyze:2,result:2,proof:1,build:2,chest:3,offer:2};
-const SCREEN_SFX={q:'question',grid:'question',analyze:'scan',result:'reveal',proof:'proof',build:'forge',chest:'chest',offer:'offer'};
+const MUSIC_LEVEL={yes:1,salespage:0,intro:0,q:1,grid:1,analyze:2,result:2,proof:1,build:2,chest:3,offer:2};
+const SCREEN_SFX={yes:'question',q:'question',grid:'question',analyze:'scan',result:'reveal',proof:'proof',build:'forge',chest:'chest',offer:'offer'};
 $('#mute').onclick=()=>{S.sound=!S.sound;$('#mute').textContent=S.sound?'🔊':'🔇';if(S.sound){MUSIC.start();sfx.pick()}else MUSIC.stop()};
 
 /* ---------- confetti ---------- */
@@ -793,7 +827,20 @@ const R={
 intro(){
   // First screen = first question of the test (no "Yes/No" step before it): matches the ad "free test, 1 minute"
   const q1=STEPS.find(s=>s.id==='tiempo');
-  const n=el(`<section class="center intro-teste">
+  const nova=window.INTRO==='nova';
+  if(window.INTRO_TESTE){try{window.funil&&funil('vsl','INTRO_'+window.INTRO)}catch(e){}}
+  const n=el(nova?`<section class="center intro-teste intro-nova">
+    <div class="hero-logo mini"><img src="${CONFIG.logo}" alt="Protocolo da Reconquista" onerror="this.remove()"></div>
+    <div><span class="kicker">⏱️ Teste grátis · 1 minuto</span></div>
+    <h1>Antes de falar com ela, descubra <span class="hl">em que fase ela está</span></h1>
+    <p class="sub">6 perguntas rápidas. No fim você vê o que ela está sentindo e o erro que pode te afastar de vez.</p>
+    <div class="q1">
+      <div class="q1-tag">Pergunta 1 de 6 · toque na sua resposta 👇</div>
+      <h2>Há quanto tempo vocês <span class="hl">pararam de se falar</span>?</h2>
+      <div class="opts">${q1.opts.map(([e,t])=>`<button class="opt"><span class="em">${e}</span><span class="tx">${t}</span></button>`).join('')}</div>
+    </div>
+    <p class="safe">🔒 Anônimo · resultado na hora · ${CONFIG.socialCount.toLocaleString('pt-BR')} homens já fizeram</p>
+  </section>`:`<section class="center intro-teste">
     <div class="hero-logo mini"><img src="${CONFIG.logo}" alt="Protocolo da Reconquista" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❤️‍🔥',style:'font-size:46px'}))"></div>
     <div><span class="kicker">✅ Teste gratuito · 1 minuto</span></div>
     <h1>Em que fase <span class="hl">sua ex</span> está agora?</h1>
@@ -822,10 +869,21 @@ q(st,i){
     <div class="qmeta"><span>NÍVEL ${st.level} DE ${LEVELS}</span><span>Prêmio: <b>🪙 +${money(st.xp)}</b></span></div>
     ${stretchBanner(i)}
     ${st.mirror?`<div class="mirror">${st.mirror(S.ans)}</div>`:''}
+    ${st.loop?`<div class="loopbox">${st.loop}</div>`:''}
     ${st.pre?`<p class="sub" style="margin-top:10px">${st.pre}</p>`:''}
     <h2>${st.title}</h2>
     <div class="opts">${st.opts.map(([e,t])=>`<button class="opt"><span class="em">${e}</span><span class="tx">${t}</span></button>`).join('')}</div>
     ${st.teaser?teaserCard():''}
+  </section>`);
+  const all=[...n.querySelectorAll('.opt')];all.forEach((b,k)=>b.onclick=()=>onPick(st,b,k,all));
+  return n;
+},
+yes(st,i){
+  const n=el(`<section>
+    ${st.loop?`<div class="loopbox">${st.loop}</div>`:''}
+    <div style="margin-top:14px"><span class="kicker gold">✋ Responda com sinceridade</span></div>
+    <h2>${st.title}</h2>
+    <div class="opts">${st.opts.map(([e,t])=>`<button class="opt"><span class="em">${e}</span><span class="tx">${t}</span></button>`).join('')}</div>
   </section>`);
   const all=[...n.querySelectorAll('.opt')];all.forEach((b,k)=>b.onclick=()=>onPick(st,b,k,all));
   return n;

@@ -92,7 +92,13 @@ tr.sec td{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacin
     </div>
 
     <div class="card">
-      <h2>Teste A/B: quiz × página de vendas</h2>
+      <h2>Teste A/B: 1ª tela do quiz</h2>
+      <div class="scroll"><table id="intro"></table></div>
+      <p class="note">Metade dos visitantes novos vê a 1ª tela <b>atual</b>; a outra metade vê a <b>nova</b> (título "Antes de falar com ela…", mais curta, as 4 respostas aparecem sem rolar). Compare <b>Começaram</b> em %: é o número que essa mudança tenta subir. Começou em 11/12.</p>
+    </div>
+
+    <div class="card">
+      <h2>Teste A/B: quiz × página de vendas (encerrado em 11/12)</h2>
       <div class="scroll"><table id="entrada"></table></div>
       <p class="note">Metade dos visitantes novos faz o <b>Quiz</b>; a outra metade cai direto na <b>Página de vendas</b> (mesma oferta, mesmos planos, vídeo sem a parte do diagnóstico). Cada pessoa fica sempre no mesmo grupo; quem já tinha visitado antes fica no quiz e não entra na conta.
       Compare <b>Abriu → comprar</b> e <b>Compraram</b> em %. "Pegaram o Completo" soma quem escolheu o Completo direto ou pelo pop-up do Básico. "Compraram" é estimado por quem chegou no upsell; a receita oficial está na Digital Hub. Com menos de ~100 pessoas por grupo a diferença ainda pode ser sorte. Começou em 10/12.</p>
@@ -135,12 +141,15 @@ const ETAPAS=[
   ['answer','intro','Começou (respondeu a 1ª pergunta)'],
   ['step','tiempo','P1 · Quanto tempo faz'],
   ['step','motivo','P2 · Por que terminou'],
+  ['step','sim_sente','Sim 1 · Ainda existe algo',null,1],
   ['step','dolor','P3 · O que mais dói'],
   ['step','miedo','P4 · Medo de não agir'],
   ['step','analisis','Analisando respostas'],
   ['step','resultado','Viu o diagnóstico'],
+  ['step','sim_erros','Sim 2 · Parar de cometer os erros',null,1],
   ['step','deseo','P5 · Quer que ela volte a ter vontade'],
   ['step','prueba','Depoimentos'],
+  ['step','sim_plano','Sim 4 · Seguir o plano 15 dias',null,1],
   ['step','compromiso','P6 · Compromisso com o vídeo'],
   ['step','creando','Criando o protocolo'],
   ['step','cofre','Baú de recompensas'],
@@ -156,7 +165,7 @@ const ETAPAS=[
   ['step','downsell','Recusou o upsell e viu o downsell'],
   ['checkout','downsell','Clicou para levar o downsell'],
 ];
-const PERGUNTAS={intro:'Começar (Sim/Não)',tiempo:'Quanto tempo faz',motivo:'Por que ela terminou',dolor:'O que mais dói',miedo:'Se não agir agora',deseo:'Quer que ela volte a ter vontade',compromiso:'Compromisso com o vídeo'};
+const PERGUNTAS={sim_sente:'Sim 1 · Ainda existe algo',sim_erros:'Sim 2 · Parar com os erros',sim_plano:'Sim 4 · Seguir o plano',intro:'Começar (Sim/Não)',tiempo:'Quanto tempo faz',motivo:'Por que ela terminou',dolor:'O que mais dói',miedo:'Se não agir agora',deseo:'Quer que ela volte a ter vontade',compromiso:'Compromisso com o vídeo'};
 
 const $=s=>document.querySelector(s);
 const fmt=n=>(n||0).toLocaleString('pt-BR');
@@ -213,13 +222,14 @@ function render(d){
   ].map(([l,n,s])=>`<div class="kpi"><small>${l}</small><b>${fmt(n)}</b><div class="sub">${s}</div></div>`).join('');
 
   // worst drop (among steps with enough volume)
+  const ET=ETAPAS.filter(e=>!e[4]||v(e[0],e[1])>0);
   let worst=-1,worstLoss=0;
-  ETAPAS.forEach((e,i)=>{if(!i||e[3])return;const a=v(e[0],e[1]),b=v(ETAPAS[i-1][0],ETAPAS[i-1][1]);const loss=b-a;if(b>=5&&loss>worstLoss){worstLoss=loss;worst=i}});
-  const max=Math.max(1,...ETAPAS.map(e=>v(e[0],e[1])));
+  ET.forEach((e,i)=>{if(!i||e[3])return;const a=v(e[0],e[1]),b=v(ET[i-1][0],ET[i-1][1]);const loss=b-a;if(b>=5&&loss>worstLoss){worstLoss=loss;worst=i}});
+  const max=Math.max(1,...ET.map(e=>v(e[0],e[1])));
   let h='<tr><th>Etapa</th><th>Pessoas</th><th>% do início</th><th>Passou</th><th>Saíram</th><th class="barc"></th></tr>';
-  ETAPAS.forEach((e,i)=>{
+  ET.forEach((e,i)=>{
     if(e[3])h+=`<tr class="sec"><td colspan="6">${e[3]}</td></tr>`;
-    const n=v(e[0],e[1]), prev=i?v(ETAPAS[i-1][0],ETAPAS[i-1][1]):n, sai=Math.max(0,prev-n);
+    const n=v(e[0],e[1]), prev=i?v(ET[i-1][0],ET[i-1][1]):n, sai=Math.max(0,prev-n);
     const passou=i&&!e[3]?pct(n,prev):'—';
     h+=`<tr class="f-row${i===worst?' worst':''}"><td>${e[2]}</td><td>${fmt(n)}</td><td>${pct(n,ini)}</td><td>${passou}</td><td class="${sai&&i&&!e[3]?'drop':''}">${i&&!e[3]&&sai?'−'+fmt(sai):''}</td><td class="barc"><div class="bar" style="width:${(n/max*100).toFixed(1)}%"></div></td></tr>`;
   });
@@ -234,6 +244,14 @@ function render(d){
   const melhor=AB.length===2?AB.reduce((m,x)=>(x.checkout/(x.pessoas||1))>(m.checkout/(m.pessoas||1))?x:m):null;
   $('#ab').innerHTML='<tr><th>Grupo</th><th>Chegaram na oferta</th><th>Ligaram o som</th><th>Chegaram no preço do vídeo</th><th>Clicaram em comprar</th><th>Compraram (estim.)</th></tr>'+
     (AB.length?AB.map(x=>`<tr><td>${melhor===x?'🏆 ':''}${nomeAB[x.grupo]||esc(x.grupo)}</td><td>${fmt(x.pessoas)}</td><td>${fmt(x.som)} <span class="mut">(${pct(x.som,x.pessoas)})</span></td><td>${fmt(x.pitch)} <span class="mut">(${pct(x.pitch,x.pessoas)})</span></td><td class="ok">${fmt(x.checkout)} <span class="mut">(${pct(x.checkout,x.pessoas)})</span></td><td>${fmt(x.compraram)} <span class="mut">(${pct(x.compraram,x.pessoas)})</span></td></tr>`).join(''):'<tr><td colspan="6" class="mut">Ainda sem pessoas no teste neste período.</td></tr>');
+
+  // A/B test (1st screen)
+  const IN=d.intro||[], nomeIN={atual:'Tela atual',nova:'Tela nova'};
+  const tx=x=>x.comecaram/(x.pessoas||1);
+  const melhorIN=IN.length===2?IN.reduce((m,x)=>tx(x)>tx(m)?x:m):null;
+  $('#intro').innerHTML='<tr><th>Grupo</th><th>Abriram</th><th>Começaram</th><th>Chegaram no vídeo</th><th>Clicaram em comprar</th><th>Compraram (estim.)</th></tr>'+
+    (IN.length?IN.map(x=>`<tr><td>${melhorIN===x?'🏆 ':''}${nomeIN[x.grupo]||esc(x.grupo)}</td><td>${fmt(x.pessoas)}</td><td class="ok">${fmt(x.comecaram)} <span class="mut">(${pct(x.comecaram,x.pessoas)})</span></td><td>${fmt(x.oferta)} <span class="mut">(${pct(x.oferta,x.pessoas)})</span></td><td>${fmt(x.checkout)} <span class="mut">(${pct(x.checkout,x.pessoas)})</span></td><td>${fmt(x.compraram)} <span class="mut">(${pct(x.compraram,x.pessoas)})</span></td></tr>`).join('')
+      :'<tr><td colspan="6" class="mut">Ainda sem dados do teste no período.</td></tr>');
 
   // A/B test (quiz x sales page)
   const EN=d.entrada||[], nomeEN={quiz:'🧩 Quiz',pagina:'📄 Página de vendas'};
