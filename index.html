@@ -20,10 +20,10 @@
    O grupo fica salvo no aparelho (prq_entrada) e vai para o painel como ev='vsl', etapa='ENTRADA_quiz' | 'ENTRADA_pagina'.
    Quem já tinha visitado antes do teste fica no quiz ('antigo') e não entra na conta. Forçar: ?entrada=quiz ou ?entrada=pagina.
    Para desligar o teste: AB_ENTRADA=false (todo mundo no quiz). */
-var AB_ENTRADA=true;
+var AB_ENTRADA=false; // encerrado em 11/12: quiz venceu (30 x 24 pessoas, 1 x 0 venda, página com 3x mais saídas)
 (function(){var g='quiz';try{var f=new URLSearchParams(location.search).get('entrada'),k='prq_entrada';g=localStorage.getItem(k);
-  if(f==='quiz'||f==='pagina'){g=f;localStorage.setItem(k,g)}
-  else if(!AB_ENTRADA){g='quiz'}
+  if(f==='quiz'||f==='pagina'){g=f}
+  else if(!AB_ENTRADA){g='antigo'}
   else if(g!=='quiz'&&g!=='pagina'&&g!=='antigo'){g=localStorage.getItem('prq_sid')?'antigo':(Math.random()<.5?'quiz':'pagina');localStorage.setItem(k,g)}
 }catch(e){g='quiz'}window.ENTRADA=g==='pagina'?'pagina':'quiz';window.ENTRADA_TESTE=g!=='antigo'&&AB_ENTRADA})();
 </script>
