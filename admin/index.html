@@ -92,9 +92,16 @@ tr.sec td{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacin
     </div>
 
     <div class="card">
-      <h2>Teste A/B: quando a oferta aparece</h2>
+      <h2>Teste A/B: quiz × página de vendas</h2>
+      <div class="scroll"><table id="entrada"></table></div>
+      <p class="note">Metade dos visitantes novos faz o <b>Quiz</b>; a outra metade cai direto na <b>Página de vendas</b> (mesma oferta, mesmos planos, vídeo sem a parte do diagnóstico). Cada pessoa fica sempre no mesmo grupo; quem já tinha visitado antes fica no quiz e não entra na conta.
+      Compare <b>Abriu → comprar</b> e <b>Compraram</b> em %. "Pegaram o Completo" soma quem escolheu o Completo direto ou pelo pop-up do Básico. "Compraram" é estimado por quem chegou no upsell; a receita oficial está na Digital Hub. Com menos de ~100 pessoas por grupo a diferença ainda pode ser sorte. Começou em 10/12.</p>
+    </div>
+
+    <div class="card">
+      <h2>Teste A/B: quando a oferta aparece (só quiz)</h2>
       <div class="scroll"><table id="ab"></table></div>
-      <p class="note">Metade das pessoas vê a oferta e o botão assim que chega na página do vídeo (<b>Na hora</b>); a outra metade só quando o vídeo chega no preço, aos 163 s (<b>No tempo do vídeo</b>). Cada pessoa fica sempre no mesmo grupo.
+      <p class="note">Metade das pessoas vê a oferta e o botão assim que chega na página do vídeo (<b>Na hora</b>); a outra metade só quando o vídeo chega no preço, aos 159 s (<b>No tempo do vídeo</b>; era 163 s até 10/12, quando saiu o preço falado do vídeo). Cada pessoa fica sempre no mesmo grupo.
       Compare a coluna <b>Clicaram em comprar</b> em %. "Compraram" é estimado por quem chegou no upsell. Com menos de ~50 pessoas por grupo a diferença ainda pode ser sorte. O teste começou a gravar em 09/12.</p>
     </div>
 
@@ -223,10 +230,18 @@ function render(d){
   $('#funil').innerHTML=h;
 
   // A/B test (offer timing)
-  const AB=d.ab||[], nomeAB={imediato:'Na hora',tempo:'No tempo do vídeo (163 s)'};
+  const AB=d.ab||[], nomeAB={imediato:'Na hora',tempo:'No tempo do vídeo'};
   const melhor=AB.length===2?AB.reduce((m,x)=>(x.checkout/(x.pessoas||1))>(m.checkout/(m.pessoas||1))?x:m):null;
   $('#ab').innerHTML='<tr><th>Grupo</th><th>Chegaram na oferta</th><th>Ligaram o som</th><th>Chegaram no preço do vídeo</th><th>Clicaram em comprar</th><th>Compraram (estim.)</th></tr>'+
     (AB.length?AB.map(x=>`<tr><td>${melhor===x?'🏆 ':''}${nomeAB[x.grupo]||esc(x.grupo)}</td><td>${fmt(x.pessoas)}</td><td>${fmt(x.som)} <span class="mut">(${pct(x.som,x.pessoas)})</span></td><td>${fmt(x.pitch)} <span class="mut">(${pct(x.pitch,x.pessoas)})</span></td><td class="ok">${fmt(x.checkout)} <span class="mut">(${pct(x.checkout,x.pessoas)})</span></td><td>${fmt(x.compraram)} <span class="mut">(${pct(x.compraram,x.pessoas)})</span></td></tr>`).join(''):'<tr><td colspan="6" class="mut">Ainda sem pessoas no teste neste período.</td></tr>');
+
+  // A/B test (quiz x sales page)
+  const EN=d.entrada||[], nomeEN={quiz:'🧩 Quiz',pagina:'📄 Página de vendas'};
+  const taxa=x=>x.compraram/(x.pessoas||1);
+  const melhorEN=EN.length===2&&EN.some(x=>x.compraram)?EN.reduce((m,x)=>taxa(x)>taxa(m)?x:m):null;
+  $('#entrada').innerHTML='<tr><th>Grupo</th><th>Abriram</th><th>Chegaram na oferta</th><th>Ligaram o som</th><th>Clicaram em comprar</th><th>Pegaram o Completo</th><th>Compraram (estim.)</th></tr>'+
+    (EN.length?EN.map(x=>`<tr><td>${melhorEN===x?'🏆 ':''}${nomeEN[x.grupo]||esc(x.grupo)}</td><td>${fmt(x.pessoas)}</td><td>${fmt(x.oferta)} <span class="mut">(${pct(x.oferta,x.pessoas)})</span></td><td>${fmt(x.som)} <span class="mut">(${pct(x.som,x.pessoas)})</span></td><td class="ok">${fmt(x.checkout)} <span class="mut">(${pct(x.checkout,x.pessoas)})</span></td><td>${fmt(x.completo+x.upgrade)} <span class="mut">(${pct(x.completo+x.upgrade,(x.completo+x.upgrade+x.basico)||0)} das escolhas)</span></td><td>${fmt(x.compraram)} <span class="mut">(${pct(x.compraram,x.pessoas)})</span></td></tr>`).join('')
+      :'<tr><td colspan="7" class="mut">Ainda sem dados do teste no período.</td></tr>');
 
   // creatives
   const cr=d.criativos||[];

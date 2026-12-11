@@ -15,6 +15,18 @@
   fbq('trackCustom','CliqueCheckout') ao clicar no checkout (o InitiateCheckout fica só com o checkout da Digital Hub) e, na VSL:
   VSLView, VSLPlaySound, VSLProgress {pct:10|25|50|75|90|100}, VSLPitch (chegou no preço), VSLComplete.
 -->
+<script>
+/* Teste A/B de entrada (10/12): metade dos visitantes NOVOS faz o quiz, metade vê a página de vendas (mesma oferta, sem quiz).
+   O grupo fica salvo no aparelho (prq_entrada) e vai para o painel como ev='vsl', etapa='ENTRADA_quiz' | 'ENTRADA_pagina'.
+   Quem já tinha visitado antes do teste fica no quiz ('antigo') e não entra na conta. Forçar: ?entrada=quiz ou ?entrada=pagina.
+   Para desligar o teste: AB_ENTRADA=false (todo mundo no quiz). */
+var AB_ENTRADA=true;
+(function(){var g='quiz';try{var f=new URLSearchParams(location.search).get('entrada'),k='prq_entrada';g=localStorage.getItem(k);
+  if(f==='quiz'||f==='pagina'){g=f;localStorage.setItem(k,g)}
+  else if(!AB_ENTRADA){g='quiz'}
+  else if(g!=='quiz'&&g!=='pagina'&&g!=='antigo'){g=localStorage.getItem('prq_sid')?'antigo':(Math.random()<.5?'quiz':'pagina');localStorage.setItem(k,g)}
+}catch(e){g='quiz'}window.ENTRADA=g==='pagina'?'pagina':'quiz';window.ENTRADA_TESTE=g!=='antigo'&&AB_ENTRADA})();
+</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -402,11 +414,15 @@ const CONFIG = {
   },
   socialCount: 5732,
   // Vídeo de vendas (VSL) hospedado no próprio site, com player e métricas próprios.
-  vslVideo: "video/vsl-v3.mp4",
-  vslPoster: "video/vsl-v3-capa.jpg",
+  vslVideo: "video/vsl-v4.mp4",
+  vslPoster: "video/vsl-v4-capa.jpg",
+  // página de vendas (teste de entrada): mesma VSL sem as falas de "diagnóstico"
+  vslVideoPagina: "video/vsl-pagina.mp4",
+  vslPosterPagina: "video/vsl-pagina-capa.jpg",
+  vslRevealAtPagina: 154,
   // Segundo DO VÍDEO em que o preço é falado: a oferta e os botões aparecem a partir daí (0 = mostrar tudo na hora).
   // Quem já chegou nesse ponto uma vez vê a oferta direto ao voltar.
-  vslRevealAt: 163,
+  vslRevealAt: 159,
   // Teste A/B (08/12): metade vê a oferta na hora ("imediato"), metade só no vslRevealAt ("tempo").
   // O grupo fica salvo no aparelho e vai para o painel como ev='vsl', etapa='AB_imediato' ou 'AB_tempo' (a tabela só aceita step/answer/vsl/checkout). false = todos no vslRevealAt.
   abReveal: true,
@@ -508,6 +524,7 @@ const STEPS = [
   {id:"creando", type:"build", level:6},
   {id:"cofre", type:"chest", level:7},
   {id:"oferta", type:"offer", level:7},
+  {id:"pagina", type:"salespage"},
 ];
 const LEVELS = 6; // + nó do baú
 
@@ -579,7 +596,7 @@ function wirePlanos(root){
   root.querySelectorAll('[data-plano]').forEach(a=>{a.href='#planos';a.onclick=e=>{e.preventDefault();
     if(a.dataset.plano==='basico')upgradePopup();else irPlano('completo')}});
 }
-function track(ev,data){try{window.funil&&(ev==='checkout'?funil('checkout','oferta'):funil('step',(data||{}).step))}catch(e){}try{window.fbq&&fbq('trackCustom',ev==='checkout'?'CliqueCheckout':'QuizStep',data||{})}catch(e){}}
+function track(ev,data){try{window.funil&&(ev==='checkout'?funil('checkout',window.ENTRADA==='pagina'?'pagina':'oferta'):funil('step',(data||{}).step))}catch(e){}try{window.fbq&&fbq('trackCustom',ev==='checkout'?'CliqueCheckout':'QuizStep',data||{})}catch(e){}}
 function img(src,fallback,cls){return `<img src="${encodeURI(src)}" alt="" ${cls?`class="${cls}"`:''} onerror="this.remove()">`+''}
 
 /* ---------- audio ---------- */
@@ -669,7 +686,7 @@ const MUSIC=(()=>{
     duck(v=.35,ms=1200){ if(!on||!master||audioEl)return; const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(CONFIG.musicVolume*v,t+.08);master.gain.linearRampToValueAtTime(CONFIG.musicVolume,t+ms/1000)}
   };
 })();
-const MUSIC_LEVEL={intro:0,q:1,grid:1,analyze:2,result:2,proof:1,build:2,chest:3,offer:2};
+const MUSIC_LEVEL={salespage:0,intro:0,q:1,grid:1,analyze:2,result:2,proof:1,build:2,chest:3,offer:2};
 const SCREEN_SFX={q:'question',grid:'question',analyze:'scan',result:'reveal',proof:'proof',build:'forge',chest:'chest',offer:'offer'};
 $('#mute').onclick=()=>{S.sound=!S.sound;$('#mute').textContent=S.sound?'🔊':'🔇';if(S.sound){MUSIC.start();sfx.pick()}else MUSIC.stop()};
 
@@ -726,7 +743,7 @@ function levelUp(n){
 /* ---------- navigation ---------- */
 function go(i){
   S.i=i;const st=STEPS[i];const box=$('#screens');box.innerHTML='';
-  $('#hud').classList.toggle('hide',st.type==='intro');
+  $('#hud').classList.toggle('hide',st.type==='intro'||st.type==='salespage');
   $('#sticky').classList.remove('show');
   let lvlUp=false;
   if(st.level){const prev=STEPS[i-1]&&STEPS[i-1].level; setLevel(st.level); if(prev&&st.level>prev&&st.level<=LEVELS){levelUp(st.level);lvlUp=true}}
@@ -752,7 +769,7 @@ function showValidation([icon,title,text],cb){
 }
 // exit intent
 S.exitShown=false;
-function exitEligible(){const t=STEPS[S.i]&&STEPS[S.i].type;return !S.exitShown&&t&&!['intro','offer'].includes(t)}
+function exitEligible(){const t=STEPS[S.i]&&STEPS[S.i].type;return !S.exitShown&&t&&!['intro','offer','salespage'].includes(t)}
 function showExit(){if(!exitEligible())return;S.exitShown=true;$('#exPct').textContent=quizPct();$('#exMoney').textContent=money(S.xp);$('#exitM').classList.add('show');sfx.chest()}
 $('#exStay').onclick=()=>{$('#exitM').classList.remove('show');sfx.pick()};
 function goBackRedirect(){if(!CONFIG.backRedirectUrl){try{history.go(-2)}catch(e){}return}track('step',{step:'back_redirect'});location.href=CONFIG.backRedirectUrl+location.search}
@@ -972,24 +989,38 @@ chest(){
   n.querySelector('#chGo').onclick=next;
   return n;
 },
-offer(){
+salespage(){return R.offer(null,0,true)},
+offer(st,i,pg){
   const p=profile();
+  const vsrc=pg?CONFIG.vslVideoPagina:CONFIG.vslVideo, vpos=pg?CONFIG.vslPosterPagina:CONFIG.vslPoster;
   const n=el(`<section>
-    <div class="center"><span class="kicker" style="color:var(--green);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.08)">✅ Protocolo gerado com sucesso</span>
+    ${pg?`<div class="center"><img src="images/site/logo.webp" alt="" style="height:34px;margin:0 auto 12px;display:block" onerror="this.remove()">
+    <span class="kicker">🛡️ Para homens que querem a ex de volta</span>
+    <h1 style="margin-top:12px;font-size:26px;line-height:1.18">Ela não deixou de sentir. Ela entrou em <span class="hl">Modo Proteção</span>.</h1>
+    <p class="sub">Assista ao vídeo de 3 minutos e entenda por que tudo o que você tentou até agora afastou ela, e qual é o plano de 15 dias para desarmar essa proteção do jeito certo.</p></div>`
+    :`<div class="center"><span class="kicker" style="color:var(--green);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.08)">✅ Protocolo gerado com sucesso</span>
     <h2 style="margin-top:12px">Seu plano para <span class="hl">desarmar o Modo Proteção</span> dela está pronto!</h2>
-    <p class="sub">${p.fase.e} Fase ${p.fase.n}: <b style="color:#fff">${p.fase.nome}</b> · Perfil <b style="color:#fff">${p.name}</b> · <b style="color:var(--gold)">🪙 ${money(S.xp)}</b></p></div>
+    <p class="sub">${p.fase.e} Fase ${p.fase.n}: <b style="color:#fff">${p.fase.nome}</b> · Perfil <b style="color:#fff">${p.name}</b> · <b style="color:var(--gold)">🪙 ${money(S.xp)}</b></p></div>`}
     ${CONFIG.vslEmbed?`<div class="video">${CONFIG.vslEmbed}</div>`
-      :CONFIG.vslVideo?`<div class="video vsl" id="vsl"><video id="vv" src="${CONFIG.vslVideo}" poster="${CONFIG.vslPoster||''}" width="720" height="1280" playsinline webkit-playsinline muted autoplay preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
+      :CONFIG.vslVideo?`<div class="video vsl" id="vsl"><video id="vv" src="${vsrc}" poster="${vpos||''}" width="720" height="1280" playsinline webkit-playsinline muted autoplay preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
         <div class="vsl-pa"><b>▶</b></div><div class="vsl-bar"><i></i></div>
         <button class="vsl-un" type="button"><span class="ic">🔇</span><span class="tx">Seu vídeo já começou</span><b>Toque para ouvir</b></button></div>`
       :`<div class="video"><div class="ph"><b>▶</b>Assista ao vídeo para ver como acessar<br>o seu protocolo personalizado 👇</div></div>`}
-    <a class="cta pulse" data-checkout>Quero meu protocolo personalizado!</a>
+    <a class="cta pulse" data-checkout>${pg?'Quero começar minha Rota de 15 Dias!':'Quero meu protocolo personalizado!'}</a>
     <div id="rest">
+    ${pg?`<div class="panel">
+      <div class="expert"><div class="ph">🛡️</div><div><b>O que é o Modo Proteção</b><span>Por que tudo o que você tentou não funcionou</span></div></div>
+      <p><b>Ela não deixou de sentir. Ela se decepcionou.</b></p>
+      <p>Quando isso acontece, o lado emocional dela entra em <span class="hl"><b>Modo Proteção</b></span>: se fecha para não se machucar de novo. Ela não decide isso. Simplesmente acontece.</p>
+      <p>E aqui está o problema: cada mensagem, ligação, flor ou pedido de desculpa é sentido como <b>pressão</b>. E pressão reforça o Modo Proteção. Quanto mais você tenta, mais ela fecha.</p>
+      <p><b>O Modo Proteção não se quebra. Ele se desarma</b>, numa ordem certa: primeiro a pressão para, depois ela vê a mudança, e só então a conversa volta.</p>
+      <p style="color:var(--mute);font-size:13px">Ninguém pode prometer que ela volta. Mas dá para parar de afastar ela e voltar a ser o homem que ela admirava.</p>
+    </div>`:''}
 
     <div class="panel">
-      <h2 style="font-size:19px;margin-top:0">Sua rota 👇</h2>
+      <h2 style="font-size:19px;margin-top:0">${pg?'O Desarme em 3 Fases: sua rota de 15 dias 👇':'Sua rota 👇'}</h2>
       <div class="tl">
-        <div class="tli"><b>Hoje</b><p>Ela está na Fase ${p.fase.n} do Modo Proteção (${p.fase.nome}). Você está aqui…</p></div>
+        <div class="tli"><b>Hoje</b><p>${pg?'Ela está em Modo Proteção, e você não sabe o que fazer. Você está aqui…':`Ela está na Fase ${p.fase.n} do Modo Proteção (${p.fase.nome}). Você está aqui…`}</p></div>
         <div class="tli"><b>Dias 1 a 5 · Silêncio Estratégico</b><p>A pressão para, e você deixa de ser uma ameaça para ela.</p></div>
         <div class="tli"><b>Dias 6 a 10 · Mudança Visível</b><p>Ela começa a ver um homem diferente, sem você dizer nada.</p></div>
         <div class="tli"><b>Dias 11 a 15 · Reabertura</b><p>A conversa volta do jeito certo, sem implorar e sem joguinho.</p></div>
@@ -1003,7 +1034,7 @@ offer(){
     </div>
 
     <div class="panel gold">
-      <div class="center"><span class="kicker gold">🎁 Seu prêmio do baú</span><h2 style="font-size:19px">7 bônus exclusivos de presente</h2></div>
+      <div class="center"><span class="kicker gold">${pg?'🎁 Presente do Plano Completo':'🎁 Seu prêmio do baú'}</span><h2 style="font-size:19px">7 bônus exclusivos de presente</h2></div>
       ${BONUSES.map((b,k)=>`<div class="bonus"><div class="ic">${b.e}${img(CONFIG.bonusImages[k]||'')}</div><div><span class="tag">DESBLOQUEADO</span><b>${k<6?'Bônus '+(k+1)+': ':''}${b.t}</b><div class="pr"><s>De R$ ${b.v},00</s> → <em>GRÁTIS</em></div><p>${b.d}</p></div></div>`).join('')}
       <p class="center" style="margin-top:10px;font-size:14px">Todos esses bônus somam mais de <b style="color:var(--gold)">R$ 297</b> e hoje vêm <b>GRÁTIS</b> ${planosOn()?'no <b>Plano Completo</b>':'com o seu protocolo'}.</p>
     </div>
@@ -1050,7 +1081,7 @@ offer(){
     </div>
   </section>`);
   const rest=n.querySelector('#rest');
-  if(!CONFIG.vslEmbed&&CONFIG.vslVideo) wireVSL(n);
+  if(!CONFIG.vslEmbed&&vsrc) wireVSL(n,pg);
   else if(CONFIG.revealDelaySec>0){rest.style.display='none';n.querySelector('.cta').style.display='none';
     setTimeout(()=>{rest.style.display='';n.querySelector('.cta').style.display='';},CONFIG.revealDelaySec*1000);}
   wireTestimonials(n);
@@ -1090,7 +1121,7 @@ function wireTestimonials(root){
    Eventos no Pixel (trackCustom): VSLView, VSLPlaySound, VSLProgress {pct:10..100}, VSLPitch, VSLComplete.
    Cada evento dispara uma vez por pessoa (lembra no aparelho). Se CONFIG.vslMetricsUrl estiver preenchido,
    também envia {ev, pct, t, sid, utm...} por POST (sendBeacon). */
-function wireVSL(n){
+function wireVSL(n,pg){
   const box=n.querySelector('#vsl'),v=n.querySelector('#vv'),bar=n.querySelector('.vsl-bar i'),un=n.querySelector('.vsl-un'),
         rest=n.querySelector('#rest'),cta=n.querySelector('.cta');
   const LS=k=>{try{return localStorage.getItem('prq_vsl2_'+k)}catch(e){return null}}, SS=(k,x)=>{try{localStorage.setItem('prq_vsl2_'+k,x)}catch(e){}};
@@ -1100,18 +1131,21 @@ function wireVSL(n){
   const ev=(name,data={},once=true)=>{
     const key=name+(data.pct!=null?data.pct:'');if(once&&sent.has(key))return;sent.add(key);SS('ev',[...sent].join(','));
     try{window.funil&&funil('vsl',name+(data.pct!=null?data.pct:''))}catch(e){}
-    try{window.fbq&&fbq('trackCustom',name,{...data,video:'vsl_br_v3'})}catch(e){}
+    try{window.fbq&&fbq('trackCustom',name,{...data,video:pg?'vsl_br_pagina':'vsl_br_v4'})}catch(e){}
     try{(window.dataLayer=window.dataLayer||[]).push({event:name,...data})}catch(e){}
     if(CONFIG.vslMetricsUrl){try{navigator.sendBeacon(CONFIG.vslMetricsUrl,JSON.stringify({ev:name,...data,sid,t:Math.round(v.currentTime),ts:Date.now(),...utm}))}catch(e){}}
   };
   // oferta escondida até o vídeo chegar no preço (ou se a pessoa já chegou antes)
   let grp='tempo';
-  if(CONFIG.abReveal){try{grp=localStorage.getItem('prq_ab_reveal');if(grp!=='imediato'&&grp!=='tempo'){grp=Math.random()<.5?'imediato':'tempo';localStorage.setItem('prq_ab_reveal',grp)}}catch(e){grp='tempo'}
+  const revAt=pg?CONFIG.vslRevealAtPagina:CONFIG.vslRevealAt;
+  if(pg)grp='pagina';
+  else if(CONFIG.abReveal){try{grp=localStorage.getItem('prq_ab_reveal');if(grp!=='imediato'&&grp!=='tempo'){grp=Math.random()<.5?'imediato':'tempo';localStorage.setItem('prq_ab_reveal',grp)}}catch(e){grp='tempo'}
     try{window.funil&&funil('vsl','AB_'+grp)}catch(e){}}
-  let revealed=!(CONFIG.vslRevealAt>0)||grp==='imediato'||LS('rev')==='1';
+  let revealed=pg||!(revAt>0)||grp==='imediato'||LS('rev')==='1';
   const reveal=()=>{if(revealed&&rest.style.display!=='none')return;revealed=true;SS('rev','1');rest.style.display='';cta.style.display='';ev('VSLPitch',{t:Math.round(v.currentTime)})};
   if(!revealed){rest.style.display='none';cta.style.display='none'}
   ev('VSLView',{},false);
+  if(pg)n.querySelector('.vsl-un .tx').textContent='Seu vídeo já começou';
   // começa mudo (autoplay permitido); ao tocar: liga o som do início (ou de onde parou)
   const saved=+LS('t')||0;
   if(saved>10){un.querySelector('.tx').textContent='Você já começou a assistir';un.querySelector('b').textContent='Toque para continuar'}
@@ -1131,7 +1165,7 @@ function wireVSL(n){
     bar.style.width=(Math.sqrt(Math.min(1,t/d))*100).toFixed(1)+'%'; // barra "rápida" no começo
     if(t-lastSave>2||t<lastSave){lastSave=t;SS('t',Math.floor(t))}
     [10,25,50,75,90].forEach(p=>{if(t/d*100>=p)ev('VSLProgress',{pct:p})});
-    if(!revealed&&t>=CONFIG.vslRevealAt)reveal();
+    if(t>=revAt){if(!revealed)reveal();else ev('VSLPitch',{t:Math.round(t)})}
   });
   v.addEventListener('ended',()=>{ev('VSLProgress',{pct:100});ev('VSLComplete');SS('t',0);reveal();box.classList.add('paused')});
   v.addEventListener('error',()=>{rest.style.display='';cta.style.display='';revealed=true}); // se o vídeo falhar, nunca esconder a oferta
@@ -1187,7 +1221,9 @@ function profile(){
 }
 
 document.addEventListener('visibilitychange',()=>{try{if(document.hidden)AC&&AC.suspend();else if(S.sound)AC&&AC.resume()}catch(e){}});
-go(0);
+if(window.ENTRADA_TESTE){try{window.funil&&funil('vsl','ENTRADA_'+window.ENTRADA)}catch(e){}}
+if(window.ENTRADA==='pagina')document.title='Protocolo da Reconquista';
+go(window.ENTRADA==='pagina'?STEPS.findIndex(s=>s.id==='pagina'):0);
 </script>
 </body>
 </html>
