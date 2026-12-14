@@ -425,3 +425,132 @@ CONTENT.modules.push({
 ` }
   ]
 });
+
+/* ---------- ORDER BUMP 4: REDES SOCIAIS SEM ERRO ---------- */
+CONTENT.modules.push({
+  id: "x6", product: "bump4", icon: "📱", title: "Redes Sociais sem Erro",
+  desc: "O que postar, o que nunca postar e como parar de vigiar o perfil dela durante a reconquista.",
+  lessons: [
+  { id: "x6l1", title: "Por que as redes podem estragar tudo", min: 4, body: `
+<p>Depois de um término, as redes sociais viram uma vitrine. Ela vê o que você posta, e você fica tentado a ver tudo o que ela posta.</p>
+<p>O problema: quase tudo o que um homem faz nas redes logo depois do término passa a mesma mensagem, <b>"eu ainda não superei"</b>. Indireta, story triste, música de sofrência, curtida às 3 da manhã.</p>
+<p>A regra deste guia é simples: <b>suas redes mostram a sua vida, não o seu término.</b></p>
+<div class="tip">💡 Você não precisa sumir das redes. Precisa só parar de usar as redes para falar com ela.</div>
+` },
+  { id: "x6l2", title: "O que nunca postar", min: 5, body: `
+<ul class="no">
+<li><b>Indiretas:</b> frases sobre traição, falsidade, "tem gente que…". Ela sabe que é para ela, e isso afasta.</li>
+<li><b>Músicas e frases de sofrência:</b> mostram que você ainda está no fundo do poço.</li>
+<li><b>Fotos de vocês dois</b> repostadas, "lembranças" e contagem de dias.</li>
+<li><b>Fotos com outras mulheres para provocar ciúmes.</b> Além de não funcionar, é desonesto com todo mundo, inclusive com você.</li>
+<li><b>Desabafos sobre o término</b>, xingamentos ou detalhes do que aconteceu.</li>
+<li><b>Posts de madrugada</b> depois de beber.</li>
+</ul>
+<div class="ex"><b>Teste antes de postar:</b> "Eu postaria isso se ela não existisse?" Se a resposta for não, não poste.</div>
+` },
+  { id: "x6l3", title: "O que postar (e com que frequência)", min: 5, body: `
+<p>Poste a sua vida real, do jeito que ela está sendo reconstruída. Sem exagero e sem encenação.</p>
+<ul>
+<li><b>Coisas que você está fazendo:</b> treino, trabalho, um curso, um passeio, uma comida que você fez.</li>
+<li><b>Pessoas que importam:</b> amigos, família, seu cachorro.</li>
+<li><b>Evolução:</b> um projeto que você terminou, um lugar novo que você conheceu.</li>
+</ul>
+<h3>Frequência</h3>
+<p>Mantenha o seu ritmo normal. Se você postava 1 story por semana e passa a postar 10 por dia, fica claro que é para alguém ver.</p>
+<div class="tip">💡 Tudo o que você postar precisa ser verdade. O objetivo não é parecer feliz, é <b>estar</b> construindo uma vida boa de novo.</div>
+` },
+  { id: "x6l4", title: "Como parar de vigiar o perfil dela", min: 6, body: `
+<p>Olhar os stories dela, conferir quem curtiu, ver se ela está online… Cada olhada reabre a ferida e te deixa ansioso para mandar mensagem.</p>
+<h3>O plano em 4 passos</h3>
+<ol>
+<li><b>Silencie os stories e os posts dela.</b> Você não precisa desfazer a amizade nem bloquear: só silenciar. Ela não fica sabendo.</li>
+<li><b>Tire o app da tela inicial</b> por 15 dias. Quanto mais difícil abrir, menos você abre.</li>
+<li><b>Troque o hábito:</b> quando der vontade de olhar, faça outra coisa por 5 minutos (água, 10 flexões, uma mensagem para um amigo).</li>
+<li><b>Anote a vontade</b> no diário do app em vez de agir. A vontade passa em poucos minutos.</li>
+</ol>
+<div class="ex"><b>Exercício:</b> silencie o perfil dela agora, antes de sair desta lição.</div>
+` },
+  { id: "x6l5", title: "Situações delicadas", min: 6, body: `
+<h3>Ela viu o seu story</h3>
+<p>Não significa nada além de que ela viu. Não mande mensagem por causa disso e não comente com ninguém que ela "está de olho".</p>
+<h3>Ela curtiu ou comentou algo seu</h3>
+<p>Responda o comentário com naturalidade e simpatia, como responderia a qualquer pessoa. Não transforme isso numa conversa longa no direct no mesmo dia.</p>
+<h3>Ela postou com outro homem</h3>
+<p>Dói. Respire, feche o app e não reaja. Nada de indireta, nada de print para amigos. Use o botão 🆘 do app se precisar. A decisão de seguir em frente é dela, e você continua cuidando da sua vida.</p>
+<h3>Ela te bloqueou ou deixou de seguir</h3>
+<p>Respeite. Não crie outro perfil, não peça para amigos olharem por você. Bloqueio é um limite, e respeitar limite é o que um homem maduro faz.</p>
+<h3>Devo apagar as fotos de vocês?</h3>
+<p>Não precisa decidir agora. Se olhar para elas te faz mal, arquive (some do perfil sem apagar). Evite apagar tudo de uma vez num dia de raiva.</p>
+` }
+  ]
+});
+
+/* ---------- ORDER BUMP 5: A PRIMEIRA LIGAÇÃO ---------- */
+CONTENT.modules.push({
+  id: "x7", product: "bump5", icon: "📞", title: "A Primeira Ligação",
+  desc: "Como conduzir a primeira ligação ou chamada de vídeo quando ela aceitar conversar.",
+  lessons: [
+  { id: "x7l1", title: "Quando é hora de ligar", min: 4, body: `
+<p>A ligação vem <b>depois</b> que as mensagens voltaram a fluir. Ligar cedo demais, quando ela ainda responde seco, costuma assustar.</p>
+<h3>Sinais de que já dá para ligar</h3>
+<ul>
+<li>Ela responde com mensagens completas e às vezes puxa assunto.</li>
+<li>Vocês já riram juntos por mensagem.</li>
+<li>Ela mandou áudio, ou aceitaria um.</li>
+</ul>
+<h3>Como propor</h3>
+<p>Nunca ligue do nada. Pergunte antes, de forma leve: "Essa história é longa demais pra digitar kkk. Posso te ligar 5 minutinhos mais tarde?"</p>
+<div class="tip">💡 Se ela disser que agora não dá, responda "Tranquilo! Fica pra outro dia 😊" e siga com as mensagens normais. Sem insistir.</div>
+` },
+  { id: "x7l2", title: "Antes de ligar: prepare 3 assuntos", min: 4, body: `
+<p>O nervosismo faz a cabeça dar branco. Por isso, antes de ligar, anote 3 assuntos leves:</p>
+<ol>
+<li><b>Algo da vida dela</b> que ela comentou por mensagem (o trabalho novo, a viagem, a família).</li>
+<li><b>Algo bom da sua vida</b> agora (sem exagerar e sem se gabar).</li>
+<li><b>Uma lembrança engraçada</b> ou uma coisa leve que vocês têm em comum (uma série, um lugar, um amigo).</li>
+</ol>
+<p>Escolha um lugar tranquilo, sem barulho e sem ninguém por perto. E não ligue depois de beber.</p>
+<div class="ex"><b>Exercício:</b> escreva agora os seus 3 assuntos no diário do app.</div>
+` },
+  { id: "x7l3", title: "Durante a ligação", min: 6, body: `
+<h3>Os primeiros 30 segundos</h3>
+<p>Comece leve e com um sorriso na voz: "Oi! Que bom ouvir sua voz. E aí, como foi o dia?"</p>
+<h3>Durante a conversa</h3>
+<ul>
+<li><b>Escute mais do que fala.</b> Faça perguntas abertas e se interesse de verdade pelas respostas.</li>
+<li><b>Fale de você com leveza</b>, mostrando o que você está fazendo de bom.</li>
+<li><b>Ria junto.</b> A ligação boa é a que lembra a vocês dois por que era bom conversar.</li>
+</ul>
+<h3>O que evitar</h3>
+<ul class="no">
+<li>Falar do término, cobrar explicações ou pedir para voltar.</li>
+<li>Perguntar se ela está saindo com alguém.</li>
+<li>Monólogo sobre como você sofreu.</li>
+<li>Ficar horas no telefone na primeira vez.</li>
+</ul>
+<div class="tip">💡 Se ela mesma puxar o assunto do relacionamento, escute com calma e responda com sinceridade, sem pressão: "Eu aprendi muito com tudo isso. Mas hoje eu queria mesmo era saber de você."</div>
+` },
+  { id: "x7l4", title: "Chamada de vídeo", min: 4, body: `
+<p>Se a conversa evoluir para vídeo, alguns cuidados simples fazem diferença:</p>
+<ul>
+<li><b>Luz de frente</b> (uma janela ou uma luminária na sua frente, não atrás).</li>
+<li><b>Fundo arrumado:</b> nada de cama bagunçada ou pilha de roupa.</li>
+<li><b>Celular na altura dos olhos</b>, apoiado, sem ficar balançando.</li>
+<li><b>Cuidado básico:</b> banho tomado, camiseta limpa. Não precisa produção.</li>
+</ul>
+<p>Na chamada de vídeo vale tudo o que vale para a ligação: leve, curta, sem pressão.</p>
+` },
+  { id: "x7l5", title: "Como encerrar e o que fazer depois", min: 5, body: `
+<h3>Encerre no ponto alto</h3>
+<p>Com 15 a 20 minutos, quando a conversa estiver boa, encerre: "Adorei conversar com você. Vou deixar você ir, mas foi muito bom." Sair no melhor momento deixa vontade de repetir.</p>
+<h3>Depois da ligação</h3>
+<ul>
+<li>No máximo uma mensagem curta: "Foi muito bom falar com você 😊".</li>
+<li>Não ligue de novo no dia seguinte. Volte às mensagens normais por alguns dias.</li>
+<li>Se a ligação foi boa, a próxima pode ser um pouco mais longa, e depois de algumas boas conversas, um encontro (veja o Roteiro do Reencontro, se você tiver).</li>
+</ul>
+<h3>E se a ligação foi estranha?</h3>
+<p>Acontece, principalmente na primeira. Não peça desculpas nem fique analisando. Volte às mensagens leves e tente de novo em uma ou duas semanas.</p>
+` }
+  ]
+});

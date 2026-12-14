@@ -172,7 +172,9 @@ const CONFIG = {
     "AUDIO":       ["bump3"],            // order bump 3: Protocolo em Áudio
     "QUIMICA":     ["upsell2"],          // upsell 2 / downsell 2: Química a Dois
     "REENCONTRO":  ["upsell3"],          // upsell 3 / downsell 3: Roteiro do Reencontro
-    "RECONQUISTAVIP": ["core","bonus","bump1","bump2","bump3","upsell","upsell2","upsell3"] // acesso total (suporte/testes)
+    "REDES":       ["bump4"],            // order bump 4: Redes Sociais sem Erro
+    "LIGACAO":     ["bump5"],            // order bump 5: A Primeira Ligação
+    "RECONQUISTAVIP": ["core","bonus","bump1","bump2","bump3","bump4","bump5","upsell","upsell2","upsell3"] // acesso total (suporte/testes)
   },
   // Onde comprar cada produto se estiver bloqueado
   buy: {
@@ -183,9 +185,11 @@ const CONFIG = {
     upsell: "https://appdigitalhub.com.br/c/79F47EE1",
     upsell2: "https://appdigitalhub.com.br/c/4C3F221D", // Química a Dois R$ 27 (downsell A0CBB470 R$ 17)
     upsell3: "https://appdigitalhub.com.br/c/D12C92FE", // Roteiro do Reencontro R$ 19,90 (downsell F18A90E6 R$ 12,90)
+    bump4: "https://appdigitalhub.com.br/c/2C698D4B", // Redes Sociais sem Erro R$ 3,49
+    bump5: "https://appdigitalhub.com.br/c/727C1C92", // A Primeira Ligação R$ 2,49
     upsellOferta: "https://appdigitalhub.com.br/c/4168BC77" // R$ 27: oferta de boas-vindas dentro do app
   },
-  productNames: { core:"Protocolo", bonus:"7 Bônus + Kit de Emergência", bump1:"Pack de Mensagens", bump2:"Plano Anti-Recaída", bump3:"Protocolo em Áudio", upsell:"Homem Inesquecível", upsell2:"Química a Dois", upsell3:"Roteiro do Reencontro" },
+  productNames: { core:"Protocolo", bonus:"7 Bônus + Kit de Emergência", bump1:"Pack de Mensagens", bump2:"Plano Anti-Recaída", bump3:"Protocolo em Áudio", bump4:"Redes Sociais sem Erro", bump5:"A Primeira Ligação", upsell:"Homem Inesquecível", upsell2:"Química a Dois", upsell3:"Roteiro do Reencontro" },
   supportEmail: "digitalmaker23@gmail.com"
 };
 
@@ -413,7 +417,7 @@ function viewLocked(p){
 }
 function viewSettings(){
   return `<button class="back" onclick="go('home')">← Início</button><h1 class="h1">Meu acesso</h1>
-  <div class="card"><b>Produtos ativos</b>${['core','bonus','bump1','bump2','bump3','upsell','upsell2','upsell3'].map(p=>`<p class="sub" style="margin-top:6px">${owns(p)?'✅':'🔒'} ${CONFIG.productNames[p]}</p>`).join('')}</div>
+  <div class="card"><b>Produtos ativos</b>${['core','bonus','bump1','bump2','bump3','bump4','bump5','upsell','upsell2','upsell3'].map(p=>`<p class="sub" style="margin-top:6px">${owns(p)?'✅':'🔒'} ${CONFIG.productNames[p]}</p>`).join('')}</div>
   <div class="card"><b>Digitar um código</b><p class="sub" style="font-size:13px">Se você comprou um produto extra, digite aqui o código que recebeu.</p>
   <input id="cd2" placeholder="Código" style="margin-top:10px;text-transform:uppercase;text-align:center;letter-spacing:.08em"><div class="err" id="er2"></div>
   <button class="btn" onclick="addCode()">Ativar</button></div>
@@ -437,7 +441,9 @@ const EBOOKS={
   x2:{f:'plano-anti-recaida',t:'Plano Anti-Recaída',p:14,prod:'bump2'},
   x3:{f:'homem-inesquecivel-desafio-de-30-dias',t:'Homem Inesquecível: Desafio de 30 Dias',p:20,prod:'upsell'},
   x4:{f:'quimica-a-dois',t:'Química a Dois',p:23,prod:'upsell2'},
-  x5:{f:'roteiro-do-reencontro',t:'Roteiro do Reencontro',p:25,prod:'upsell3'}
+  x5:{f:'roteiro-do-reencontro',t:'Roteiro do Reencontro',p:25,prod:'upsell3'},
+  x6:{f:'redes-sociais-sem-erro',t:'Redes Sociais sem Erro',p:14,prod:'bump4'},
+  x7:{f:'a-primeira-ligacao',t:'A Primeira Ligação',p:16,prod:'bump5'}
 };
 const ebookOf=m=>EBOOKS[m.id]||(m.product==='core'&&!m.bonus?EBOOKS.core:null);
 const pdfBtn=e=>e?`<a class="btn ghost" href="ebooks/${e.f}.pdf" target="_blank" rel="noopener" download>📥 Baixar em PDF <small style="color:var(--dim);font-weight:600">· ${e.p} págs.</small></a>`:'';
