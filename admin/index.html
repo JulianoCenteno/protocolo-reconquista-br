@@ -92,6 +92,12 @@ tr.sec td{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacin
     </div>
 
     <div class="card">
+      <h2>Teste A/B: preço</h2>
+      <div class="scroll"><table id="preco"></table></div>
+      <p class="note">Metade de quem chega na oferta vê os preços <b>atuais</b> (Básico R$ 10,90 · Completo R$ 27 · pop-up R$ 19,90); a outra metade vê os <b>novos</b> (Básico R$ 4,99 · Completo R$ 29,90 · pop-up R$ 14,90). Compare <b>Faturamento por pessoa</b>: é o que diz qual preço deixa mais dinheiro (sem contar upsell e order bumps). O plano comprado é estimado pelo último plano que a pessoa clicou; o número oficial está na Digital Hub (ofertas "Teste preço B"). Começou em 14/12.</p>
+    </div>
+
+    <div class="card">
       <h2>Teste A/B: 1ª tela do quiz</h2>
       <div class="scroll"><table id="intro"></table></div>
       <p class="note">Metade dos visitantes novos vê a 1ª tela <b>atual</b>; a outra metade vê a <b>nova</b> (título "Antes de falar com ela…", mais curta, as 4 respostas aparecem sem rolar). Compare <b>Começaram</b> em %: é o número que essa mudança tenta subir. Começou em 11/12.</p>
@@ -245,6 +251,16 @@ function render(d){
   const melhor=AB.length===2?AB.reduce((m,x)=>(x.checkout/(x.pessoas||1))>(m.checkout/(m.pessoas||1))?x:m):null;
   $('#ab').innerHTML='<tr><th>Grupo</th><th>Chegaram na oferta</th><th>Ligaram o som</th><th>Chegaram no preço do vídeo</th><th>Clicaram em comprar</th><th>Compraram (estim.)</th></tr>'+
     (AB.length?AB.map(x=>`<tr><td>${melhor===x?'🏆 ':''}${nomeAB[x.grupo]||esc(x.grupo)}</td><td>${fmt(x.pessoas)}</td><td>${fmt(x.som)} <span class="mut">(${pct(x.som,x.pessoas)})</span></td><td>${fmt(x.pitch)} <span class="mut">(${pct(x.pitch,x.pessoas)})</span></td><td class="ok">${fmt(x.checkout)} <span class="mut">(${pct(x.checkout,x.pessoas)})</span></td><td>${fmt(x.compraram)} <span class="mut">(${pct(x.compraram,x.pessoas)})</span></td></tr>`).join(''):'<tr><td colspan="6" class="mut">Ainda sem pessoas no teste neste período.</td></tr>');
+
+  // A/B test (price)
+  const PR=d.preco||[], nomePR={atual:'Preço atual (10,90 · 27 · 19,90)',novo:'Preço novo (4,99 · 29,90 · 14,90)'};
+  const TAB={atual:{basico:10.9,completo:27,upgrade:19.9},novo:{basico:4.99,completo:29.9,upgrade:14.9}};
+  const fat=x=>{const t=TAB[x.grupo]||TAB.atual;return x.comp_basico*t.basico+x.comp_completo*t.completo+x.comp_upgrade*t.upgrade};
+  const rs=v=>'R$ '+v.toFixed(2).replace('.',',');
+  const melhorPR=PR.length===2&&PR.some(x=>x.compraram)?PR.reduce((m,x)=>fat(x)/(x.pessoas||1)>fat(m)/(m.pessoas||1)?x:m):null;
+  $('#preco').innerHTML='<tr><th>Grupo</th><th>Viram a oferta</th><th>Escolheram Completo</th><th>Escolheram Básico</th><th>Aceitaram o pop-up</th><th>Clicaram em comprar</th><th>Compraram (estim.)</th><th>Faturamento (estim.)</th><th>Faturamento por pessoa</th></tr>'+
+    (PR.length?PR.map(x=>`<tr><td>${melhorPR===x?'🏆 ':''}${nomePR[x.grupo]||esc(x.grupo)}</td><td>${fmt(x.pessoas)}</td><td>${fmt(x.completo)} <span class="mut">(${pct(x.completo,x.pessoas)})</span></td><td>${fmt(x.basico)} <span class="mut">(${pct(x.basico,x.pessoas)})</span></td><td>${fmt(x.upgrade)} <span class="mut">de ${fmt(x.popup)}</span></td><td>${fmt(x.checkout)} <span class="mut">(${pct(x.checkout,x.pessoas)})</span></td><td>${fmt(x.compraram)} <span class="mut">(${x.comp_completo} C · ${x.comp_upgrade} pop-up · ${x.comp_basico} B)</span></td><td>${rs(fat(x))}</td><td class="ok">${rs(fat(x)/(x.pessoas||1))}</td></tr>`).join('')
+      :'<tr><td colspan="9" class="mut">Ainda sem dados do teste no período.</td></tr>');
 
   // A/B test (1st screen)
   const IN=d.intro||[], nomeIN={atual:'Tela atual',nova:'Tela nova'};

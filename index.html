@@ -30,6 +30,17 @@ var AB_INTRO=true, INTRO_PADRAO='atual';
   else if(s==='nova'||s==='atual'){g=s;t=true}
   else if(!localStorage.getItem('prq_sid')){g=Math.random()<.5?'nova':'atual';localStorage.setItem(k,g);t=true}
 }catch(e){}window.INTRO=g;window.INTRO_TESTE=t})();
+/* Teste A/B de preço (14/12): metade vê os preços atuais (Básico 10,90 · Completo 27 · pop-up 19,90),
+   metade vê os novos (Básico 4,99 · Completo 29,90 · pop-up 14,90). Fica salvo no aparelho (prq_preco) e vai para o painel
+   como ev='vsl', etapa='PRECO_atual' | 'PRECO_novo' (gravado quando a pessoa vê a oferta). Forçar: ?preco=novo | ?preco=atual.
+   Para encerrar: AB_PRECO=false e PRECO_PADRAO = o vencedor. */
+var AB_PRECO=true, PRECO_PADRAO='atual';
+(function(){var g=PRECO_PADRAO;try{var f=new URLSearchParams(location.search).get('preco'),k='prq_preco',s=localStorage.getItem(k);
+  if(f==='novo'||f==='atual'){g=f}
+  else if(!AB_PRECO){g=PRECO_PADRAO}
+  else if(s==='novo'||s==='atual'){g=s}
+  else{g=Math.random()<.5?'novo':'atual';localStorage.setItem(k,g)}
+}catch(e){}window.PRECO=g})();
 var AB_ENTRADA=false; // encerrado em 11/12: quiz venceu (30 x 24 pessoas, 1 x 0 venda, página com 3x mais saídas)
 (function(){var g='quiz';try{var f=new URLSearchParams(location.search).get('entrada'),k='prq_entrada';g=localStorage.getItem(k);
   if(f==='quiz'||f==='pagina'){g=f}
@@ -490,6 +501,11 @@ const CONFIG = {
   bonusImages: [1,2,3,4,5,6,7].map(n=>`images/bonos/bono-${n}.webp`),
   mockup: "images/quiz-source/mockup.webp",
 };
+// grupo 'novo' do teste de preço: ofertas "Teste preço B" criadas na Digital Hub (mesmos produtos, mesma entrega)
+if(window.PRECO==='novo'){CONFIG.planos={
+  basico:   { preco: "R$ 4,99",  checkout: "https://appdigitalhub.com.br/c/32FC1ED1" },
+  completo: { preco: "R$ 29,90", checkout: "https://appdigitalhub.com.br/c/1E3C106B" },
+  upgrade:  { preco: "R$ 14,90", checkout: "https://appdigitalhub.com.br/c/F06DC3B0" }}}
 
 const BONUSES = [
   {e:"💬",t:"Guia de Mensagens Estratégicas",v:27,d:"Mensagens prontas para falar com ela do jeito certo, sem parecer desesperado, e saber conduzir a conversa da melhor forma possível."},
@@ -633,7 +649,7 @@ function upgradePopup(){
   const m=el(`<div class="upmodal"><div class="bx">
     <span class="kicker gold">⚠️ Espera! Oferta única</span>
     <h2 style="font-size:22px;margin-top:10px">Leve o <span class="hl">Plano Completo</span> por só ${P.upgrade.preco}</h2>
-    <p class="sub" style="margin-top:8px">Por pouco mais que o Básico você recebe <b style="color:#fff">os 7 bônus + o Kit de Emergência Emocional</b>. Este desconto só aparece agora.</p>
+    <p class="sub" style="margin-top:8px">Com este desconto você leva também <b style="color:#fff">os 7 bônus + o Kit de Emergência Emocional</b>, que não vêm no Básico. Ele só aparece agora.</p>
     <div class="pv" style="display:flex;justify-content:center;align-items:baseline;gap:10px;margin:14px 0 4px"><s style="color:var(--dim);font-weight:700">${P.completo.preco}</s><b style="font-family:'Bricolage Grotesque',sans-serif;font-size:44px;color:var(--green)">${P.upgrade.preco}</b></div>
     <a class="cta pulse" data-up="1">Sim! Quero o Completo por ${P.upgrade.preco}</a>
     <button class="no" data-up="0">Não, quero só o Básico por ${P.basico.preco}</button>
@@ -1095,6 +1111,7 @@ chest(){
 salespage(){return R.offer(null,0,true)},
 offer(st,i,pg){
   const p=profile();
+  if(AB_PRECO){try{window.funil&&funil('vsl','PRECO_'+window.PRECO)}catch(e){}}
   const vsrc=pg?CONFIG.vslVideoPagina:CONFIG.vslVideo, vpos=pg?CONFIG.vslPosterPagina:CONFIG.vslPoster;
   const n=el(`<section>
     ${pg?`<div class="center"><img src="images/site/logo.webp" alt="" style="height:34px;margin:0 auto 12px;display:block" onerror="this.remove()">
