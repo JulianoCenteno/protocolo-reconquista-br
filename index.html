@@ -357,6 +357,16 @@ h2{font-size:23px;font-weight:800;margin:12px 0 8px}
 .lvl small{display:block;font-size:12px;font-weight:900;letter-spacing:.3em;color:var(--gold)}
 .lvl b{font-family:"Bricolage Grotesque",sans-serif;font-size:64px;font-weight:800;text-shadow:0 0 40px rgba(239,68,68,.8)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:57}
+.dplan{margin:10px 0 2px;padding:9px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(34,197,94,.08),rgba(34,197,94,.02));border:1px solid rgba(34,197,94,.3);text-align:left}
+.dplan .dh{font-size:12.5px;font-weight:900;color:#86efac;margin-bottom:2px}
+.dplan .li{display:flex;gap:7px;font-size:12.5px;line-height:1.35;color:#e4e4e7;margin-top:4px}.dplan .li>b{flex:none}
+.dplan .ft{font-size:11.5px;color:var(--mute);margin-top:5px;text-align:center}
+.diag{margin:10px 0 4px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.diag .dh{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:#d4d4d8;letter-spacing:.2px}.diag .dh b{color:var(--gold)}
+.diag .dc{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.diag .dc span{font-size:11px;padding:3px 8px;border-radius:99px;background:#1c1c21;color:#71717a;border:1px solid #2a2a31}
+.diag .dc span.on{background:rgba(34,197,94,.1);color:#86efac;border-color:rgba(34,197,94,.35)}
+.diag .dc span.calc{color:var(--gold);border-color:rgba(251,191,36,.4);animation:pulse 1.6s infinite}
 .stretch{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(251,191,36,.03));border:1px solid rgba(251,191,36,.35);font-size:13px;font-weight:800;color:var(--gold);animation:in .6s}
 .loopbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(251,191,36,.03));border:1px dashed rgba(251,191,36,.45);font-size:13px;color:#fde68a}
 .loopbox b{color:#fff}
@@ -541,8 +551,12 @@ const STEPS = [
    loop:'🔓 No vídeo do final: <b>o erro que quase todo homem comete</b> depois do término, e que faz ela se fechar ainda mais.',
    title:'Agora que você sabe a fase dela: está disposto a <span class="hl">parar de cometer os erros</span> que reforçam o Modo Proteção?',
    opts:[["✋","Sim, quero parar hoje mesmo"],["🧭","Sim, só preciso saber quais são"]]},
+  {id:"sonho", type:"q", level:5, xp:80,
+   mirror:a=>"Você já sabe a fase dela. Agora falta a parte mais importante do seu diagnóstico: <b>onde você quer chegar</b>.",
+   title:'Daqui a 15 dias, o que você <span class="hl">mais queria</span> que tivesse acontecido?',
+   opts:[["📲","Ela me procurar por vontade própria"],["💬","A gente voltar a conversar numa boa"],["💭","Ela sentir a minha falta de verdade"],["💑","A gente voltar a ficar juntos"]]},
   {id:"deseo", type:"q", level:5, xp:90,
-   mirror:a=>"Seu perfil <b>"+profile().name+"</b> responde muito bem aos estímulos emocionais certos.",
+   mirror:a=>"Anotado: <b>"+SONHO[a.sonho??0]+"</b>. Seu perfil <b>"+profile().name+"</b> responde muito bem aos estímulos emocionais certos.",
    title:'Além das mensagens e do seu protocolo, quer que eu te mostre como fazer ela <span class="hl">voltar a ter vontade de ficar com você</span>?',
    opts:[["❤️‍🔥","Sim, quero que ela sinta de verdade a minha falta"],["🚀","Sim, mas quero algo direto e que funcione rápido"]]},
   {id:"prueba", type:"proof", level:5},
@@ -793,6 +807,31 @@ const Q_TYPES=['q','grid'];
 function questionsLeft(i){return STEPS.slice(i+1).filter(s=>Q_TYPES.includes(s.type)).length}
 function quizPct(){const qs=STEPS.filter(s=>Q_TYPES.includes(s.type)).length;const done=STEPS.slice(0,S.i).filter(s=>Q_TYPES.includes(s.type)).length;return Math.max(10,Math.round(done/qs*100))}
 function stretchBanner(i){const l=questionsLeft(i);if(l===0)return '<div class="stretch">🏁 Última pergunta! Seu diagnóstico está a um clique</div>';if(l<=2)return `<div class="stretch">⚡ Faltam só ${l+1} perguntas para o seu diagnóstico!</div>`;return ''}
+const SONHO=["ela te procurar por vontade própria","voltarem a conversar numa boa","ela sentir a sua falta de verdade","voltarem a ficar juntos"];
+// faixa "diagnóstico sendo montado": mostra, a cada pergunta, o que já entrou no diagnóstico
+function diagStrip(i){
+  const iRes=STEPS.findIndex(s=>s.id==='resultado'),a=S.ans;
+  const P=[["Tempo",a.tiempo!=null],["Motivo",a.motivo!=null],["O que dói",a.dolor!=null],["Seu medo",a.miedo!=null],
+    [i>iRes?"Fase "+profile().fase.n:"Fase dela",i>iRes],["Objetivo",a.sonho!=null],["Compromisso",a.compromiso!=null]];
+  const ok=P.filter(p=>p[1]).length,fase=P[4];
+  return `<div class="diag"><div class="dh"><span>🧩 Montando seu diagnóstico</span><b>${ok}/${P.length}</b></div>
+    <div class="dc">${P.map(([t,d],k)=>`<span class="${d?'on':(k===4&&!d&&ok>=3?'calc':'')}">${d?'✓ ':''}${t}${k===4&&!d&&ok>=3?': calculando…':''}</span>`).join('')}</div></div>`;
+}
+// oferta: liga o diagnóstico (fase, motivo, objetivo) ao plano, antes do vídeo
+function diagPlano(p){
+  const a=S.ans,m=a.motivo??3;
+  const fx=["pressão zero a partir de hoje, enquanto ela ainda está sensível","espaço de verdade e uma mudança que ela consiga ver","pressão zero e uma mudança visível, no tempo certo"][p.fase.n-1];
+  const mx=["Término por desgaste: o plano começa limpando a imagem das brigas, sem cobrança",
+    "Erro grave: a Desculpa Invisível, para reconstruir a confiança sem ficar pedindo perdão",
+    "Ela disse que não sente o mesmo: os estímulos certos para reacender a faísca, sem pressão",
+    "Você não sabe por que ela foi: como ler os sinais que ela deixou e o que passou na cabeça dela",
+    "Foi você que terminou: como se reaproximar sem parecer inseguro"][m];
+  return `<div class="dplan"><div class="dh">🧾 Seu diagnóstico pede este plano</div>
+    <div class="li"><b>${p.fase.e}</b><span><b>Fase ${p.fase.n} (${p.fase.nome}):</b> ${fx}</span></div>
+    <div class="li"><b>${p.icon}</b><span>${mx}</span></div>
+    ${a.sonho!=null?`<div class="li"><b>🎯</b><span><b>Seu objetivo:</b> ${SONHO[a.sonho]}. A Rota de 15 Dias vai nessa direção, sem forçar nada.</span></div>`:''}
+    <p class="ft">O vídeo abaixo mostra como esse plano funciona 👇</p></div>`;
+}
 function teaserCard(){return `<div class="teaser"><div class="av">🔒</div><div><small>Seu perfil já tem nome</small><div class="blur">${profile().name}</div></div><span class="lock">✨</span></div><p class="sub" style="font-size:12px;margin-top:6px;text-align:center">Revelado ao terminar o nível 4</p>`}
 // recompensa surpresa em uma pergunta aleatória
 S.surprise=['motivo','dolor','miedo'][Math.floor(Math.random()*3)];
@@ -833,9 +872,9 @@ intro(){
     <div class="hero-logo mini"><img src="${CONFIG.logo}" alt="Protocolo da Reconquista" onerror="this.remove()"></div>
     <div><span class="kicker">⏱️ Teste grátis · 1 minuto</span></div>
     <h1>Antes de falar com ela, descubra <span class="hl">em que fase ela está</span></h1>
-    <p class="sub">6 perguntas rápidas. No fim você vê o que ela está sentindo e o erro que pode te afastar de vez.</p>
+    <p class="sub">7 perguntas rápidas. No fim você vê o que ela está sentindo e o erro que pode te afastar de vez.</p>
     <div class="q1">
-      <div class="q1-tag">Pergunta 1 de 6 · toque na sua resposta 👇</div>
+      <div class="q1-tag">Pergunta 1 de 7 · toque na sua resposta 👇</div>
       <h2>Há quanto tempo vocês <span class="hl">pararam de se falar</span>?</h2>
       <div class="opts">${q1.opts.map(([e,t])=>`<button class="opt"><span class="em">${e}</span><span class="tx">${t}</span></button>`).join('')}</div>
     </div>
@@ -844,9 +883,9 @@ intro(){
     <div class="hero-logo mini"><img src="${CONFIG.logo}" alt="Protocolo da Reconquista" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❤️‍🔥',style:'font-size:46px'}))"></div>
     <div><span class="kicker">✅ Teste gratuito · 1 minuto</span></div>
     <h1>Em que fase <span class="hl">sua ex</span> está agora?</h1>
-    <p class="sub">Responda 6 perguntas rápidas e descubra o que ela está sentindo, e o que você deve <b style="color:#fff">(e não deve)</b> fazer agora.</p>
+    <p class="sub">Responda 7 perguntas rápidas e descubra o que ela está sentindo, e o que você deve <b style="color:#fff">(e não deve)</b> fazer agora.</p>
     <div class="q1">
-      <div class="q1-tag">Pergunta 1 de 6</div>
+      <div class="q1-tag">Pergunta 1 de 7</div>
       <h2>${q1.title}</h2>
       <div class="opts">${q1.opts.map(([e,t])=>`<button class="opt"><span class="em">${e}</span><span class="tx">${t}</span></button>`).join('')}</div>
     </div>
@@ -867,6 +906,7 @@ intro(){
 q(st,i){
   const n=el(`<section>
     <div class="qmeta"><span>NÍVEL ${st.level} DE ${LEVELS}</span><span>Prêmio: <b>🪙 +${money(st.xp)}</b></span></div>
+    ${diagStrip(i)}
     ${stretchBanner(i)}
     ${st.mirror?`<div class="mirror">${st.mirror(S.ans)}</div>`:''}
     ${st.loop?`<div class="loopbox">${st.loop}</div>`:''}
@@ -880,6 +920,7 @@ q(st,i){
 },
 yes(st,i){
   const n=el(`<section>
+    ${diagStrip(i)}
     ${st.loop?`<div class="loopbox">${st.loop}</div>`:''}
     <div style="margin-top:14px"><span class="kicker gold">✋ Responda com sinceridade</span></div>
     <h2>${st.title}</h2>
@@ -891,6 +932,7 @@ yes(st,i){
 grid(st,i){
   const n=el(`<section>
     <div class="qmeta"><span>NÍVEL ${st.level} DE ${LEVELS}</span><span>Prêmio: <b>🪙 +${money(st.xp)}</b></span></div>
+    ${diagStrip(i)}
     ${stretchBanner(i)}
     ${st.mirror?`<div class="mirror">${st.mirror(S.ans)}</div>`:''}
     <h2>${st.title}</h2>
@@ -1058,7 +1100,8 @@ offer(st,i,pg){
     <p class="sub">Assista ao vídeo de 3 minutos e entenda por que tudo o que você tentou até agora afastou ela, e qual é o plano de 15 dias para desarmar essa proteção do jeito certo.</p></div>`
     :`<div class="center"><span class="kicker" style="color:var(--green);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.08)">✅ Protocolo gerado com sucesso</span>
     <h2 style="margin-top:12px">Seu plano para <span class="hl">desarmar o Modo Proteção</span> dela está pronto!</h2>
-    <p class="sub">${p.fase.e} Fase ${p.fase.n}: <b style="color:#fff">${p.fase.nome}</b> · Perfil <b style="color:#fff">${p.name}</b> · <b style="color:var(--gold)">🪙 ${money(S.xp)}</b></p></div>`}
+    <p class="sub">${p.fase.e} Fase ${p.fase.n}: <b style="color:#fff">${p.fase.nome}</b> · Perfil <b style="color:#fff">${p.name}</b> · <b style="color:var(--gold)">🪙 ${money(S.xp)}</b></p></div>
+    ${diagPlano(p)}`}
     ${CONFIG.vslEmbed?`<div class="video">${CONFIG.vslEmbed}</div>`
       :CONFIG.vslVideo?`<div class="video vsl" id="vsl"><video id="vv" src="${vsrc}" poster="${vpos||''}" width="720" height="1280" playsinline webkit-playsinline muted autoplay preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
         <div class="vsl-pa"><b>▶</b></div><div class="vsl-bar"><i></i></div>
